@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tipos de terceiros, identidades humanas e não humanas, proprietários, contratos e evidências." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Terceiros e identidades — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Tipos de terceiros, identidades humanas e não humanas, proprietários, contratos e evidências." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/terceiros-identidades/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/terceiros-identidades/" />
+  <title>Terceiros e identidades — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="terceiros-identidades">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/terceiros-identidades/" aria-current="page">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Conceitos</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Terceiros e identidades</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Terceiros e identidades</h1>
+          <p class="doc-page-description">Tipos de terceiros, identidades humanas e não humanas, proprietários, contratos e evidências.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O MiniJohnson IAM Guard governa o acesso de <strong>terceiros</strong> — pessoas e sistemas que não fazem parte do quadro próprio, mas precisam operar sistemas da empresa. A unidade de controle é a <strong>identidade</strong>: o registro que liga uma pessoa ou um serviço a um fornecedor, um contrato, um sistema, uma permissão, um proprietário e um prazo.</p>
+<p>O MVP trabalha com <strong>3 tipos de terceiros</strong>, <strong>4 fornecedores</strong> e <strong>7 identidades</strong> de demonstração: 6 humanas e 1 não humana (NHI).</p>
+<h2 id="os-tres-tipos-de-terceiros" class="anchor-heading"><a class="anchor-link" href="#os-tres-tipos-de-terceiros" aria-label="Link direto para Os três tipos de terceiros">#</a>Os três tipos de terceiros</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que cobre</th>
+<th>Fornecedores na seed</th>
+<th>Riscos típicos</th>
+<th>Controles aplicados</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Consultoria de TI &amp; Cloud</strong></td>
+<td>Projetos, migrações, administração de banco, ERP e auditoria externa</td>
+<td>TechNova Consultoria, CyberAudit Partners</td>
+<td>Acesso administrativo amplo, credenciais compartilhadas, projeto que termina e conta que continua ativa</td>
+<td>PAM com sessão gravada, TTL, dupla aprovação, revisão do proprietário</td>
+</tr>
+<tr>
+<td><strong>Manutenção Predial &amp; IoT</strong></td>
+<td>BMS/SCADA, HVAC, sensores e gateways de telemetria</td>
+<td>ClimaFrio Engenharia</td>
+<td>Acesso a sistemas operacionais e IoT, chaves de API sem rotação, impacto físico</td>
+<td>Dono de Facilities, acesso JIT, segmentação de rede, inventário de NHI</td>
+</tr>
+<tr>
+<td><strong>Suporte Técnico &amp; Service Desk</strong></td>
+<td>Atendimento N1/N2, reset de senha e filas do Jira</td>
+<td>HelpDesk Pro</td>
+<td>Reset de credenciais, excesso de filas, rotatividade alta</td>
+<td>Menor privilégio, MFA, SoD, revisão por campanha</td>
+</tr>
+</tbody></table></div>
+<p>Os tipos não são apenas rótulos: eles definem o contexto de risco, os sistemas normalmente envolvidos e o tipo de evidência esperada. O campo <code>type</code> da identidade é copiado do fornecedor no momento da solicitação.</p>
+<h2 id="inventario-de-demonstracao" class="anchor-heading"><a class="anchor-link" href="#inventario-de-demonstracao" aria-label="Link direto para Inventário de demonstração">#</a>Inventário de demonstração</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Identidade</th>
+<th>Fornecedor</th>
+<th>Sistema</th>
+<th>Permissão</th>
+<th>Proprietário</th>
+<th>Risco</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ID-001</code></td>
+<td>Lucas Ferreira</td>
+<td>TechNova</td>
+<td>BeyondTrust PAM (Banco PRD)</td>
+<td>Admin Temporário DB (JIT)</td>
+<td>Mariana Costa</td>
+<td>Médio</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td><code>ID-002</code></td>
+<td>Camila Duarte</td>
+<td>TechNova</td>
+<td>ERP SAP S/4HANA</td>
+<td>Admin Financeiro + QA</td>
+<td>Mariana Costa</td>
+<td>Alto</td>
+<td>Reduzir</td>
+</tr>
+<tr>
+<td><code>ID-003</code></td>
+<td>Marcos Vinicius</td>
+<td>ClimaFrio</td>
+<td>Sistema Predial BMS/SCADA</td>
+<td>Operador HVAC Unidade SP</td>
+<td>Roberto Almeida</td>
+<td>Crítico</td>
+<td>Revogar</td>
+</tr>
+<tr>
+<td><code>ID-004</code></td>
+<td>svc-iot-telemetry-sp</td>
+<td>ClimaFrio</td>
+<td>Gateway IoT / API Interna</td>
+<td>API Key Leitura/Escrita</td>
+<td>Roberto Almeida</td>
+<td>Médio</td>
+<td>Reduzir</td>
+</tr>
+<tr>
+<td><code>ID-005</code></td>
+<td>Juliana Ribeiro</td>
+<td>HelpDesk Pro</td>
+<td>Jira Service Management</td>
+<td>Agente N1 Atendimento</td>
+<td>Fernanda Lima</td>
+<td>Baixo</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td><code>ID-006</code></td>
+<td>Bruno Santana</td>
+<td>HelpDesk Pro</td>
+<td>Microsoft Entra ID</td>
+<td>Reset de Senha N1</td>
+<td>Fernanda Lima</td>
+<td>Alto</td>
+<td>Revogar</td>
+</tr>
+<tr>
+<td><code>ID-007</code></td>
+<td>Thiago Nogueira</td>
+<td>CyberAudit</td>
+<td>BeyondTrust PAM + Logs SIEM</td>
+<td>Leitor de Logs (Auditoria)</td>
+<td>Fernanda Lima</td>
+<td>Crítico</td>
+<td>Revogar</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-info">
+<p><strong>Leia a coluna de risco com o contexto.</strong> Na seed, todas as identidades estão com status <code>Ativo</code>; o risco e a recomendação antecipam problemas que a campanha, a varredura de órfãos e os eventos de ciclo de vida vão tratar. Não confunda “Ativo” com “saudável”.</p>
+</div><h3 id="o-que-cada-identidade-ensina" class="anchor-heading"><a class="anchor-link" href="#o-que-cada-identidade-ensina" aria-label="Link direto para O que cada identidade ensina">#</a>O que cada identidade ensina</h3>
+<ul>
+<li><strong>ID-001</strong> é o caso de uso ideal: contrato vigente, MFA, PAM JIT e uso recente. A recomendação é manter, mas a renovação continua sujeita à decisão humana.</li>
+<li><strong>ID-002</strong> tem permissão administrativa no ERP, mas o uso observado é de QA. É o exemplo clássico de <strong>excesso de privilégio</strong>: a recomendação é reduzir, não revogar.</li>
+<li><strong>ID-003</strong> tem contrato encerrado e conta ativa. É um <strong>acesso órfão</strong>, com risco crítico e recomendação de revogação imediata.</li>
+<li><strong>ID-004</strong> é uma <strong>identidade não humana</strong>: uma chave de API de telemetria, sem MFA, com permissão de leitura/escrita e rotação pendente. O tratamento é reduzir escopo e rotacionar o segredo.</li>
+<li><strong>ID-005</strong> é o caso de baixo risco: uso diário compatível com a função e MFA. Pode passar pela triagem supervisionada.</li>
+<li><strong>ID-006</strong> está inativa há 47 dias. A recomendação é revogar e abrir a discussão sobre mudança de função no fornecedor.</li>
+<li><strong>ID-007</strong> é uma conta de auditoria externa cujo projeto terminou, mas que ainda consultou logs recentemente. Outro caso de órfão, este com acesso a evidências sensíveis. O proprietário agora é Fernanda Lima, separando a operação de auditoria da decisão de segurança do CISO.</li>
+</ul>
+<h2 id="identidades-humanas-e-nao-humanas" class="anchor-heading"><a class="anchor-link" href="#identidades-humanas-e-nao-humanas" aria-label="Link direto para Identidades humanas e não humanas">#</a>Identidades humanas e não humanas</h2>
+<p>O MVP diferencia os dois casos pelo campo <code>is_nhi</code> e por alguns atributos operacionais.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Identidade humana</th>
+<th>Identidade não humana (NHI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exemplos</td>
+<td>Consultor, técnico de campo, agente de service desk</td>
+<td>Serviço, bot, conta de integração, chave de API</td>
+</tr>
+<tr>
+<td>Autenticação</td>
+<td>Senha + TOTP; MFA é pré-requisito</td>
+<td>Chave/token gerenciado; MFA interativo não se aplica</td>
+</tr>
+<tr>
+<td>Uso esperado</td>
+<td>Interativo e identificável</td>
+<td>Automatizado e frequente</td>
+</tr>
+<tr>
+<td>Dono</td>
+<td>Gestor interno do sistema</td>
+<td>Dono técnico responsável pelo serviço</td>
+</tr>
+<tr>
+<td>Riscos específicos</td>
+<td>Compartilhamento de credencial, saída sem revogação</td>
+<td>Chave sem rotação, escopo amplo, segredo em código</td>
+</tr>
+<tr>
+<td>Controles</td>
+<td>SoD, MFA, PAM, TTL, campanha</td>
+<td>Rotação, cofre de segredos, escopo mínimo, monitoração</td>
+</tr>
+</tbody></table></div>
+<p>A NHI <code>ID-004</code> representa o segundo caso: ela aparece no inventário, tem dono, contrato, sistema, permissão e recomendação, mas <strong>não passa por MFA</strong>. O motor XAI trata NHI com permissão ampla como caso de redução de escopo, não como conta humana esquecida.</p>
+<div class="callout callout-warning">
+<p><strong>Limitação do MVP.</strong> O fluxo de solicitação atual cria identidades humanas: o provisionamento grava <code>is_nhi=false</code>. A NHI de demonstração faz parte da seed. Criação e rotação de NHI pelo portal ficam para a fase 2.</p>
+</div><h2 id="proprietarios-e-responsabilidade" class="anchor-heading"><a class="anchor-link" href="#proprietarios-e-responsabilidade" aria-label="Link direto para Proprietários e responsabilidade">#</a>Proprietários e responsabilidade</h2>
+<p>Toda identidade e toda solicitação têm um <strong>proprietário interno</strong> (<code>owner_id</code>). O proprietário é quem conhece a necessidade de negócio e responde por ela:</p>
+<ul>
+<li>aprova a solicitação na etapa <code>OWNER</code>;</li>
+<li>recertifica a identidade na campanha;</li>
+<li>pode reduzir ou revogar o acesso;</li>
+<li>não pode aprovar a própria solicitação (segregação de funções);</li>
+<li>para acesso privilegiado, divide a decisão com o CISO.</li>
+</ul>
+<p>Na interface, o proprietário é escolhido entre usuários com papel <code>APPROVER</code>, <code>CISO</code> ou <code>ADMIN</code>. O backend também impede que o solicitante seja o proprietário da própria solicitação.</p>
+<p>Os sistemas da seed têm donos explícitos: Roberto Almeida responde por ERP e BMS/SCADA; Fernanda Lima responde por PAM, Entra ID, SIEM e Jira; Roberto Almeida responde por Gateway IoT. Uma mesma pessoa pode responder por mais de um sistema, mas nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.</p>
+<h2 id="contratos-a-fonte-de-verdade-temporal" class="anchor-heading"><a class="anchor-link" href="#contratos-a-fonte-de-verdade-temporal" aria-label="Link direto para Contratos: a fonte de verdade temporal">#</a>Contratos: a fonte de verdade temporal</h2>
+<p>Cada identidade está ligada a um contrato. O contrato tem código, início, fim e status (<code>Ativo</code>, <code>Encerrado</code> ou <code>Suspenso</code>). O fim do contrato é uma das condições mais importantes do modelo:</p>
+<ul>
+<li>o TTL do provisionamento é limitado pela data de término do contrato;</li>
+<li>contrato encerrado ou vencido classifica a conta ativa como <strong>órfã</strong>;</li>
+<li>o evento de <strong>fim de contrato</strong> encerra o contrato, suspende a identidade e recomenda revogação;</li>
+<li>a data de término é exibida na interface ao lado do status da identidade.</li>
+</ul>
+<p>Contratos da seed usam o padrão <code>CT-2026-00N</code>. Quando uma solicitação é provisionada, o sistema cria um contrato com o código <code>CT-&lt;ticket&gt;</code> — por exemplo, <code>CT-JIRA-5122</code>.</p>
+<h2 id="como-uma-identidade-nasce" class="anchor-heading"><a class="anchor-link" href="#como-uma-identidade-nasce" aria-label="Link direto para Como uma identidade nasce">#</a>Como uma identidade nasce</h2>
+<p>No MVP, identidades não são criadas diretamente no banco pela interface. O caminho é sempre uma <strong>solicitação</strong>:</p>
+<ol>
+<li>Um <code>SPONSOR</code>, <code>ADMIN</code> ou <code>IAM_ANALYST</code> cria a solicitação com identidade, fornecedor, sistema, permissão, justificativa, fim de contrato e proprietário.</li>
+<li>O proprietário aprova; se a permissão for privilegiada, o CISO também aprova.</li>
+<li>O provisionamento cria o contrato, gera o próximo <code>ID-00N</code>, calcula o TTL e grava a identidade com status <code>Ativo</code>, decisão <code>Pendente</code> e recomendação do agente.</li>
+<li>O evento <code>IDENTITY_PROVISIONED</code> entra na trilha de auditoria.</li>
+</ol>
+<p>O provisionamento é <strong>dry-run</strong> para Entra ID e BeyondTrust PAM: o sistema registra a intenção, o TTL e a evidência, mas não chama os tenants reais nesta fase.</p>
+<h2 id="evidencias-por-identidade" class="anchor-heading"><a class="anchor-link" href="#evidencias-por-identidade" aria-label="Link direto para Evidências por identidade">#</a>Evidências por identidade</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evidência</th>
+<th>Onde aparece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ticket da solicitação</td>
+<td><code>requests.ticket</code>, no formato <code>JIRA-5xxx</code></td>
+</tr>
+<tr>
+<td>Contrato</td>
+<td><code>contracts.code</code>, status e datas</td>
+</tr>
+<tr>
+<td>Aprovações</td>
+<td><code>approvals</code>, com etapa, decisor, justificativa e data</td>
+</tr>
+<tr>
+<td>Decisão de recertificação</td>
+<td><code>identities.decision_*</code> e evento <code>RECERTIFICATION_DECISION</code></td>
+</tr>
+<tr>
+<td>Recomendação do agente</td>
+<td><code>ai_recommendation</code>, <code>ai_reason</code> e política <code>2026.12-v1</code></td>
+</tr>
+<tr>
+<td>Sessão privilegiada</td>
+<td><code>controls</code>, <code>pam_jit</code> e eventos de PAM em dry-run</td>
+</tr>
+<tr>
+<td>Trilha imutável</td>
+<td><code>audit_log</code>, com hash chain SHA-256</td>
+</tr>
+</tbody></table></div>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/ciclo-vida/">Ciclo de vida</a> — o que acontece em cada etapa e quais eventos alteram o estado.</li>
+<li><a href="/docs/abac-ttl/">ABAC e TTL</a> — como contrato, MFA, TTL e PAM são avaliados.</li>
+<li><a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a> — como as identidades acima são revisadas.</li>
+<li><a href="/docs/dados-status/">Dados e status</a> — tabelas, enums e convenções de ID.</li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/perfis-permissoes/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Perfis e permissões</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/ciclo-vida/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Ciclo de vida</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#os-tres-tipos-de-terceiros">Os três tipos de terceiros</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#inventario-de-demonstracao">Inventário de demonstração</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-cada-identidade-ensina">O que cada identidade ensina</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#identidades-humanas-e-nao-humanas">Identidades humanas e não humanas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proprietarios-e-responsabilidade">Proprietários e responsabilidade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#contratos-a-fonte-de-verdade-temporal">Contratos: a fonte de verdade temporal</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#como-uma-identidade-nasce">Como uma identidade nasce</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#evidencias-por-identidade">Evidências por identidade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

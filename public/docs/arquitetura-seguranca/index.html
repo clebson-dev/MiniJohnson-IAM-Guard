@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Camadas, fluxo de requisição, controles de segurança, topologia e limites do MVP." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Arquitetura e segurança — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Camadas, fluxo de requisição, controles de segurança, topologia e limites do MVP." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/arquitetura-seguranca/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/arquitetura-seguranca/" />
+  <title>Arquitetura e segurança — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="arquitetura-seguranca">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/arquitetura-seguranca/" aria-current="page">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Operação</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Arquitetura e segurança</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Arquitetura e segurança</h1>
+          <p class="doc-page-description">Camadas, fluxo de requisição, controles de segurança, topologia e limites do MVP.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O MiniJohnson IAM Guard é uma aplicação web monolítica modular: um frontend estático, uma API Fastify, um PostgreSQL e um container de backup. A separação é simples de operar e suficiente para o MVP, sem introduzir filas, cache distribuído ou microsserviços.</p>
+<h2 id="visao-de-contexto" class="anchor-heading"><a class="anchor-link" href="#visao-de-contexto" aria-label="Link direto para Visão de contexto">#</a>Visão de contexto</h2>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">┌──────────────┐        HTTPS        ┌────────────────────┐
+│  Navegador   │ ──────────────────► │  Cloudflare        │
+│  (usuário)   │                     │  DNS + TLS + Tunnel│
+└──────────────┘                     └─────────┬──────────┘
+                                               │ HTTP privado
+                                               ▼
+                                    ┌────────────────────┐
+                                    │  Fastify (Node 22) │
+                                    │  API + estáticos   │
+                                    │  auth + XAI + jobs │
+                                    └─────────┬──────────┘
+                                              │ SQL
+                                              ▼
+                                    ┌────────────────────┐
+                                    │  PostgreSQL 16     │
+                                    └─────────┬──────────┘
+                                              │ pg_dump diário
+                                              ▼
+                                    ┌────────────────────┐
+                                    │  Backups locais    │
+                                    │  retenção 14 dias  │
+                                    └────────────────────┘
+</code></pre>
+    </div>
+<ul>
+<li>O navegador fala HTTPS com o domínio público.</li>
+<li>O Cloudflare termina o TLS e encaminha para a aplicação por um túnel privado.</li>
+<li>A aplicação não expõe o banco; o PostgreSQL só é acessível na rede interna do Compose.</li>
+<li>O backup roda ao lado do banco, com volume local.</li>
+</ul>
+<h2 id="componentes" class="anchor-heading"><a class="anchor-link" href="#componentes" aria-label="Link direto para Componentes">#</a>Componentes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frontend</td>
+<td>HTML, CSS compilado, JavaScript puro com ES Modules, Chart.js e Lucide locais</td>
+</tr>
+<tr>
+<td>Portal de docs</td>
+<td>Site estático gerado a partir de Markdown, servido em <code>/docs/</code></td>
+</tr>
+<tr>
+<td>Fastify</td>
+<td>Rotas REST, arquivos estáticos, autenticação, validação, XAI e jobs</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Usuários, sessões, inventário, solicitações, aprovações, avaliações e auditoria</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td><code>pg_dump</code> diário comprimido, retenção local de 14 dias</td>
+</tr>
+<tr>
+<td>Cloudflare Tunnel</td>
+<td>Publicação do app sem abrir porta pública no host</td>
+</tr>
+<tr>
+<td>Jobs</td>
+<td>TTL, varredura de órfãos e SLA, no fuso <code>America/Sao_Paulo</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="fluxo-de-uma-requisicao" class="anchor-heading"><a class="anchor-link" href="#fluxo-de-uma-requisicao" aria-label="Link direto para Fluxo de uma requisição">#</a>Fluxo de uma requisição</h2>
+<ol>
+<li>O navegador envia a requisição HTTPS ao domínio público.</li>
+<li>O Cloudflare encaminha pelo túnel para o Fastify.</li>
+<li>O Fastify aplica headers de segurança, rate limit e, para <code>/api/</code>, validação de origem.</li>
+<li>A rota verifica a sessão (<code>mj_sid</code>) e o papel RBAC.</li>
+<li>O corpo é validado com Zod; o acesso ao banco usa consultas parametrizadas.</li>
+<li>A regra de negócio roda em transação quando há mais de uma escrita.</li>
+<li>Eventos relevantes entram na trilha append-only com hash chain.</li>
+<li>A resposta JSON volta ao navegador; os arquivos estáticos são servidos pelo mesmo processo.</li>
+</ol>
+<h2 id="camadas-de-seguranca" class="anchor-heading"><a class="anchor-link" href="#camadas-de-seguranca" aria-label="Link direto para Camadas de segurança">#</a>Camadas de segurança</h2>
+<h3 id="autenticacao" class="anchor-heading"><a class="anchor-link" href="#autenticacao" aria-label="Link direto para Autenticação">#</a>Autenticação</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Controle</th>
+<th>Implementação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Senha</td>
+<td>Argon2id, com parâmetros explícitos</td>
+</tr>
+<tr>
+<td>Segundo fator</td>
+<td>TOTP de 6 dígitos, janela de tolerância de 1 período</td>
+</tr>
+<tr>
+<td>Erros</td>
+<td>Mensagem genérica para credencial inválida</td>
+</tr>
+<tr>
+<td>Rate limit</td>
+<td>10 tentativas de login por minuto por IP</td>
+</tr>
+<tr>
+<td>Sessão</td>
+<td>Token opaco de 32 bytes; banco guarda apenas SHA-256</td>
+</tr>
+<tr>
+<td>Cookie</td>
+<td><code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> atrás de HTTPS, expiração de 8h</td>
+</tr>
+<tr>
+<td>Segredo TOTP</td>
+<td>Cifrado com AES-256-GCM; chave em variável de ambiente</td>
+</tr>
+</tbody></table></div>
+<p>O <code>TOTP_ENCRYPTION_KEY</code> é obrigatório em produção e precisa ter 32 bytes em base64. Sem ele, a aplicação não inicia.</p>
+<h3 id="autorizacao" class="anchor-heading"><a class="anchor-link" href="#autorizacao" aria-label="Link direto para Autorização">#</a>Autorização</h3>
+<ul>
+<li><strong>RBAC</strong> define o que cada papel pode fazer.</li>
+<li><strong>SoD</strong> impede que o solicitante aprove ou rejeite a própria solicitação e impede que ele seja o proprietário dela.</li>
+<li><strong>Ownership</strong> limita o <code>APPROVER</code> às identidades das quais é dono.</li>
+<li><strong>Dupla aprovação</strong> exige CISO para acesso privilegiado.</li>
+<li><strong>Recertificação</strong> exige CISO para manter privilégio.</li>
+<li><strong>Triagem</strong> é restrita a <code>ADMIN</code> e <code>IAM_ANALYST</code>, e apenas para baixo risco.</li>
+</ul>
+<h3 id="entrada-e-banco" class="anchor-heading"><a class="anchor-link" href="#entrada-e-banco" aria-label="Link direto para Entrada e banco">#</a>Entrada e banco</h3>
+<ul>
+<li>Zod valida corpos de requisição, enums, datas e limites de tamanho.</li>
+<li>O corpo é limitado a 1 MB.</li>
+<li>As consultas usam parâmetros (<code>$1</code>, <code>$2</code>), não interpolação de string.</li>
+<li>Transações envolvem aprovação + provisionamento + auditoria.</li>
+<li>IDs sequenciais usam <code>pg_advisory_xact_lock</code> para evitar corrida.</li>
+<li>A hash chain usa uma trava própria para serializar a inserção.</li>
+</ul>
+<h3 id="navegador" class="anchor-heading"><a class="anchor-link" href="#navegador" aria-label="Link direto para Navegador">#</a>Navegador</h3>
+<p>Headers aplicados pelo Helmet e pela configuração da aplicação:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Content-Security-Policy</code></td>
+<td><code>default-src &#39;self&#39;</code>; <code>script-src &#39;self&#39;</code>; <code>style-src &#39;self&#39; &#39;unsafe-inline&#39;</code>; <code>img-src &#39;self&#39; data:</code>; <code>font-src &#39;self&#39;</code>; <code>connect-src &#39;self&#39;</code>; <code>frame-ancestors &#39;none&#39;</code>; <code>object-src &#39;none&#39;</code>; <code>base-uri &#39;self&#39;</code>; <code>form-action &#39;self&#39;</code></td>
+</tr>
+<tr>
+<td><code>X-Content-Type-Options</code></td>
+<td><code>nosniff</code></td>
+</tr>
+<tr>
+<td><code>Referrer-Policy</code></td>
+<td><code>strict-origin-when-cross-origin</code></td>
+</tr>
+<tr>
+<td><code>X-Frame-Options</code></td>
+<td>negado pelo Helmet</td>
+</tr>
+<tr>
+<td><code>Strict-Transport-Security</code></td>
+<td>aplicado pelo Helmet atrás de HTTPS</td>
+</tr>
+<tr>
+<td><code>Cache-Control</code></td>
+<td><code>no-cache</code> para conteúdo não-API</td>
+</tr>
+</tbody></table></div>
+<p>A CSP não permite scripts inline. O portal de documentação usa apenas arquivos externos em <code>/docs/assets/</code>; a interface principal usa módulos servidos pela própria origem. Isso reduz a superfície de XSS, mas não substitui escaping e revisão de conteúdo.</p>
+<h3 id="csrf" class="anchor-heading"><a class="anchor-link" href="#csrf" aria-label="Link direto para CSRF">#</a>CSRF</h3>
+<ul>
+<li>O cookie de sessão é <code>SameSite=Lax</code>.</li>
+<li>Mutações com header <code>Origin</code> precisam coincidir com <code>APP_ORIGIN</code> ou com o host da requisição.</li>
+<li>Requisições server-side sem <code>Origin</code> são aceitas para permitir automação e smoke tests.</li>
+<li>Não há CORS habilitado; a API é same-origin.</li>
+</ul>
+<h3 id="auditoria" class="anchor-heading"><a class="anchor-link" href="#auditoria" aria-label="Link direto para Auditoria">#</a>Auditoria</h3>
+<ul>
+<li><code>audit_log</code> é append-only por trigger.</li>
+<li>Cada evento encadeia o hash do anterior.</li>
+<li>A verificação recalcula a cadeia inteira.</li>
+<li>O CSV exporta a trilha completa.</li>
+<li>A trilha é local; WORM externo e SIEM são fase 2.</li>
+</ul>
+<h2 id="topologia-de-implantacao" class="anchor-heading"><a class="anchor-link" href="#topologia-de-implantacao" aria-label="Link direto para Topologia de implantação">#</a>Topologia de implantação</h2>
+<p>O MVP roda em um host Linux com Docker Compose:</p>
+<ul>
+<li><strong>app</strong> — construtor multi-stage; o build compila o Tailwind e gera o portal de docs; o runtime roda como usuário <code>node</code>.</li>
+<li><strong>db</strong> — PostgreSQL 16 com volume persistente e healthcheck.</li>
+<li><strong>backup</strong> — <code>pg_dump</code> diário, gzip, retenção de 14 dias.</li>
+<li><strong>cloudflared</strong> — perfil opcional para túnel gerenciado.</li>
+</ul>
+<p>A porta da aplicação deve ser publicada apenas na interface privada usada pelo túnel, nunca em uma interface pública. O banco não publica porta.</p>
+<h2 id="fronteiras-de-confianca" class="anchor-heading"><a class="anchor-link" href="#fronteiras-de-confianca" aria-label="Link direto para Fronteiras de confiança">#</a>Fronteiras de confiança</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fronteira</th>
+<th>O que cruza</th>
+<th>Controle</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Internet → Cloudflare</td>
+<td>HTTP/HTTPS público</td>
+<td>TLS, DNS, proteção de borda</td>
+</tr>
+<tr>
+<td>Cloudflare → app</td>
+<td>HTTP privado</td>
+<td>Túnel autenticado, rede privada</td>
+</tr>
+<tr>
+<td>Navegador → API</td>
+<td>JSON, cookie</td>
+<td>Sessão, CSRF, RBAC, validação</td>
+</tr>
+<tr>
+<td>App → banco</td>
+<td>SQL</td>
+<td>Rede interna, credenciais, menor privilégio</td>
+</tr>
+<tr>
+<td>App → integrações</td>
+<td>Intenção de chamada</td>
+<td>Dry-run explícito; nenhuma credencial real</td>
+</tr>
+<tr>
+<td>Operador → host</td>
+<td>Shell, Docker</td>
+<td>Acesso administrativo restrito</td>
+</tr>
+</tbody></table></div>
+<p>O portal <code>/docs/</code> é <strong>público</strong>. Ele é gerado a partir de conteúdo sanitizado e não inclui credenciais, tokens, chaves, IPs internos ou detalhes de operação sensíveis. A aplicação continua exigindo login.</p>
+<h2 id="modelo-de-ameacas-resumido" class="anchor-heading"><a class="anchor-link" href="#modelo-de-ameacas-resumido" aria-label="Link direto para Modelo de ameaças resumido">#</a>Modelo de ameaças resumido</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ameaça</th>
+<th>Mitigação</th>
+<th>Limite atual</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Força bruta / credential stuffing</td>
+<td>Rate limit, MFA, erro genérico</td>
+<td>Sem bloqueio geográfico ou CAPTCHA</td>
+</tr>
+<tr>
+<td>Roubo de sessão</td>
+<td>Cookie HttpOnly/Secure/SameSite, 8h, revogação</td>
+<td>Sem binding de dispositivo</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>SameSite + Origin</td>
+<td>Requisições sem Origin são aceitas para automação</td>
+</tr>
+<tr>
+<td>XSS</td>
+<td>CSP estrita, escaping, sem inline script</td>
+<td><code>style-src</code> permite inline</td>
+</tr>
+<tr>
+<td>SQL injection</td>
+<td>Consultas parametrizadas, Zod</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Escalonamento de privilégio</td>
+<td>RBAC, SoD, ownership, CISO</td>
+<td>Regras textuais de privilégio</td>
+</tr>
+<tr>
+<td>Adulteração da auditoria</td>
+<td>Append-only, hash chain</td>
+<td>Admin do banco pode desativar trigger</td>
+</tr>
+<tr>
+<td>Vazamento de segredo</td>
+<td>Env, AES-GCM, docs sanitizados</td>
+<td>Segredo TOTP compartilhado na demo</td>
+</tr>
+<tr>
+<td>DDoS</td>
+<td>Cloudflare, rate limit</td>
+<td>Sem plano de capacidade dedicado</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Lockfile, <code>npm ci</code>, dependências fixadas</td>
+<td>Sem CI/CD ou SBOM formal</td>
+</tr>
+<tr>
+<td>Perda de dados</td>
+<td>Backup diário local, 14 dias</td>
+<td>Sem cópia off-site</td>
+</tr>
+<tr>
+<td>Indisponibilidade</td>
+<td>Healthchecks, restart</td>
+<td>Sem HA ou réplica</td>
+</tr>
+</tbody></table></div>
+<h2 id="limitacoes-de-seguranca-do-mvp" class="anchor-heading"><a class="anchor-link" href="#limitacoes-de-seguranca-do-mvp" aria-label="Link direto para Limitações de segurança do MVP">#</a>Limitações de segurança do MVP</h2>
+<ol>
+<li><strong>TOTP compartilhado na demonstração.</strong> Todos os perfis usam o mesmo segredo. Em produção real, cada usuário precisa de um segredo individual e enrolment.</li>
+<li><strong>Sem SSO/SAML/OIDC.</strong> A autenticação é local.</li>
+<li><strong>Sem WORM externo.</strong> A cadeia prova integridade local, não custódia.</li>
+<li><strong>Sem SIEM.</strong> Não há envio contínuo de eventos.</li>
+<li><strong>Sem MFA resistente a phishing.</strong> TOTP é melhor que senha, mas não é FIDO2.</li>
+<li><strong>Sem segregação de rede avançada.</strong> O MVP depende da rede privada e do túnel.</li>
+<li><strong>Sem pentest formal.</strong> O código tem testes e smoke test, não uma certificação.</li>
+<li><strong>Sem LGPD/DPA completa.</strong> Os dados são sintéticos; uso com dados reais exige avaliação jurídica e de privacidade.</li>
+</ol>
+<h2 id="checklist-de-endurecimento" class="anchor-heading"><a class="anchor-link" href="#checklist-de-endurecimento" aria-label="Link direto para Checklist de endurecimento">#</a>Checklist de endurecimento</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <code>NODE_ENV=production</code> e <code>APP_MODE=production</code>.</li>
+<li><input disabled="" type="checkbox"> <code>TOTP_ENCRYPTION_KEY</code> forte, exclusivo e fora do repositório.</li>
+<li><input disabled="" type="checkbox"> <code>POSTGRES_PASSWORD</code> forte e exclusivo.</li>
+<li><input disabled="" type="checkbox"> <code>COOKIE_SECURE=true</code> e <code>APP_ORIGIN</code> com o domínio público exato.</li>
+<li><input disabled="" type="checkbox"> <code>DEMO_HINTS=false</code>.</li>
+<li><input disabled="" type="checkbox"> Bootstrap administrativo concluído e desativado.</li>
+<li><input disabled="" type="checkbox"> Porta do app restrita à rede do túnel.</li>
+<li><input disabled="" type="checkbox"> Banco sem porta pública.</li>
+<li><input disabled="" type="checkbox"> Backup testado e monitorado.</li>
+<li><input disabled="" type="checkbox"> <code>docker compose ps</code> e <code>/healthz</code> saudáveis.</li>
+<li><input disabled="" type="checkbox"> Hash chain verificada após o deploy.</li>
+<li><input disabled="" type="checkbox"> CSV de auditoria exportado e guardado.</li>
+<li><input disabled="" type="checkbox"> Quick Tunnel desativado em produção.</li>
+<li><input disabled="" type="checkbox"> Acesso ao host e ao <code>.env</code> restrito.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/operacao/">Deploy e operação</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+<li><a href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/dados-status/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Dados e status</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/operacao/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Deploy e operação</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#visao-de-contexto">Visão de contexto</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#componentes">Componentes</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#fluxo-de-uma-requisicao">Fluxo de uma requisição</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#camadas-de-seguranca">Camadas de segurança</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#autenticacao">Autenticação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#autorizacao">Autorização</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#entrada-e-banco">Entrada e banco</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#navegador">Navegador</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#csrf">CSRF</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditoria">Auditoria</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#topologia-de-implantacao">Topologia de implantação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#fronteiras-de-confianca">Fronteiras de confiança</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#modelo-de-ameacas-resumido">Modelo de ameaças resumido</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes-de-seguranca-do-mvp">Limitações de segurança do MVP</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#checklist-de-endurecimento">Checklist de endurecimento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

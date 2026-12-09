@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="O que é real, o que é dry-run, o que fica para a fase 2 e o histórico de versões." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Limitações e changelog — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="O que é real, o que é dry-run, o que fica para a fase 2 e o histórico de versões." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/limitacoes-changelog/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/limitacoes-changelog/" />
+  <title>Limitações e changelog — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="limitacoes-changelog">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link active" href="/docs/limitacoes-changelog/" aria-current="page">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Apêndices</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Limitações e changelog</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Limitações e changelog</h1>
+          <p class="doc-page-description">O que é real, o que é dry-run, o que fica para a fase 2 e o histórico de versões.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>5 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Esta página separa o que é real, o que é simulado e o que fica para a próxima fase. Ela existe para evitar que a demonstração seja confundida com um produto corporativo completo — e para dar à banca uma visão honesta do escopo.</p>
+<h2 id="o-que-e-real" class="anchor-heading"><a class="anchor-link" href="#o-que-e-real" aria-label="Link direto para O que é real">#</a>O que é real</h2>
+<ul>
+<li>Backend Fastify com rotas, validação Zod, transações e PostgreSQL 16.</li>
+<li>Login com Argon2id, TOTP, sessões persistidas e cookie <code>HttpOnly</code>.</li>
+<li>RBAC, segregação de funções, ownership e dupla aprovação para privilégio.</li>
+<li>Solicitações, aprovações, provisionamento, TTL e campanha persistidos.</li>
+<li>Motor ABAC executado e persistido no servidor.</li>
+<li>Agente XAI determinístico e versionado.</li>
+<li>Jobs de TTL, órfãos e SLA.</li>
+<li>Auditoria append-only com hash chain SHA-256, verificação e CSV.</li>
+<li>Portal de documentação estático, com busca, tema e navegação.</li>
+<li>Docker Compose com app, banco e backup.</li>
+<li>Testes unitários e smoke test E2E.</li>
+</ul>
+<h2 id="o-que-e-dry-run" class="anchor-heading"><a class="anchor-link" href="#o-que-e-dry-run" aria-label="Link direto para O que é dry-run">#</a>O que é dry-run</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Integração</th>
+<th>O que é simulado</th>
+<th>O que seria real na fase 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jira Service Management</td>
+<td>Criação e transição de tickets</td>
+<td>API do Jira, webhooks e SLA nativo</td>
+</tr>
+<tr>
+<td>Microsoft Entra ID</td>
+<td>Provisionamento e revogação de contas</td>
+<td>Graph API, grupos, licenças e lifecycle</td>
+</tr>
+<tr>
+<td>BeyondTrust PAM</td>
+<td>Sessão JIT, cofre e gravação</td>
+<td>Sessão real, gravação e rotação de credenciais</td>
+</tr>
+<tr>
+<td>ERP/RH</td>
+<td>Status de contrato e eventos</td>
+<td>Sincronização de admissão, demissão e mudança de função</td>
+</tr>
+<tr>
+<td>Telemetria de uso</td>
+<td><code>last_login_at</code> da seed ou simulação</td>
+<td>Logs reais de acesso e análise de comportamento</td>
+</tr>
+</tbody></table></div>
+<p>O selo <strong>Integrações dry-run</strong> aparece na interface. Nenhuma credencial corporativa real é usada no MVP.</p>
+<h2 id="limitacoes-conhecidas" class="anchor-heading"><a class="anchor-link" href="#limitacoes-conhecidas" aria-label="Link direto para Limitações conhecidas">#</a>Limitações conhecidas</h2>
+<h3 id="identidade-e-acesso" class="anchor-heading"><a class="anchor-link" href="#identidade-e-acesso" aria-label="Link direto para Identidade e acesso">#</a>Identidade e acesso</h3>
+<ol>
+<li><strong>TOTP compartilhado na demonstração.</strong> Todos os perfis usam o mesmo segredo. Em produção real, cada usuário precisa de segredo e enrolment individuais.</li>
+<li><strong>Sem SSO/SAML/OIDC.</strong> O login é local.</li>
+<li><strong>Papel <code>THIRD_PARTY</code> não usado.</strong> Existe no schema, mas não no fluxo.</li>
+<li><strong>Criação de NHI pelo portal não existe.</strong> A NHI da seed é o exemplo; o provisionamento cria identidades humanas.</li>
+<li><strong>Detecção textual de privilégio.</strong> Depende de palavras como <code>admin</code>, <code>root</code>, <code>global</code>, <code>privilegiad</code> e <code>superuser</code>.</li>
+<li><strong>Redução de permissão por regras textuais.</strong> Não há catálogo real de entitlements.</li>
+</ol>
+<h3 id="processo" class="anchor-heading"><a class="anchor-link" href="#processo" aria-label="Link direto para Processo">#</a>Processo</h3>
+<ol start="7">
+<li><strong>Status <code>Aprovada</code> e <code>Cancelada</code> não são usados.</strong> A solicitação permanece <code>Pendente</code> enquanto aguarda CISO.</li>
+<li><strong>Triagem não aplica efeito operacional.</strong> Ela grava decisão e evidência; status, permissão e TTL dependem das decisões formais e dos jobs.</li>
+<li><strong>Não há cancelamento de solicitação pela interface.</strong></li>
+<li><strong>Não há delegação de aprovação.</strong> O <code>ADMIN</code> atua como contingência.</li>
+<li><strong>Não há notificações reais.</strong> D+5 é um marco operacional; não há e-mail, Teams ou Jira real.</li>
+<li><strong>Não há reavaliação XAI em tempo real.</strong> A recomendação é persistida e atualizada por eventos.</li>
+</ol>
+<h3 id="dados-e-auditoria" class="anchor-heading"><a class="anchor-link" href="#dados-e-auditoria" aria-label="Link direto para Dados e auditoria">#</a>Dados e auditoria</h3>
+<ol start="13">
+<li><strong>WORM externo não existe.</strong> A trilha é append-only no banco, com trigger e hash chain.</li>
+<li><strong>Sem timestamp autoritativo de terceiro.</strong></li>
+<li><strong>Sem SIEM.</strong> Não há envio contínuo de eventos.</li>
+<li><strong>Backup local de 14 dias.</strong> Não há cópia off-site no MVP.</li>
+<li><strong>Sessões não têm poda agendada.</strong> A função existe, mas não está no cron.</li>
+<li><strong>Sem retenção formal de dados.</strong> Uso com dados reais exige política de retenção e LGPD.</li>
+<li><strong>CSV não é assinado digitalmente.</strong></li>
+</ol>
+<h3 id="operacao-e-seguranca" class="anchor-heading"><a class="anchor-link" href="#operacao-e-seguranca" aria-label="Link direto para Operação e segurança">#</a>Operação e segurança</h3>
+<ol start="20">
+<li><strong>Sem HA, réplica ou failover.</strong> Um host, um banco.</li>
+<li><strong>Sem CI/CD nem imagem versionada por tag.</strong></li>
+<li><strong>Sem pentest formal.</strong></li>
+<li><strong>Sem MFA resistente a phishing (FIDO2).</strong></li>
+<li><strong>Sem CAPTCHA ou bloqueio geográfico.</strong></li>
+<li><strong>Sem catálogo de integrações reais.</strong></li>
+<li><strong>Sem observabilidade dedicada.</strong> Logs do Docker e <code>/healthz</code>.</li>
+<li><strong>Sem testes de carga.</strong></li>
+<li><strong>Sem acessibilidade certificada.</strong> Há skip link, foco, contraste e responsividade, mas não uma auditoria WCAG formal.</li>
+</ol>
+<h2 id="o-que-o-produto-nao-e" class="anchor-heading"><a class="anchor-link" href="#o-que-o-produto-nao-e" aria-label="Link direto para O que o produto não é">#</a>O que o produto não é</h2>
+<ul>
+<li>Não é um IAM corporativo completo.</li>
+<li>Não é um substituto de Entra ID, Okta ou BeyondTrust.</li>
+<li>Não é uma ferramenta de detecção de ameaças em tempo real.</li>
+<li>Não é um cofre de segredos.</li>
+<li>Não é um sistema certificado ou auditado por terceiros.</li>
+<li>Não é pronto para dados pessoais reais sem avaliação jurídica, de segurança e de privacidade.</li>
+</ul>
+<h2 id="fase-2" class="anchor-heading"><a class="anchor-link" href="#fase-2" aria-label="Link direto para Fase 2">#</a>Fase 2</h2>
+<h3 id="identidade-e-acesso-1" class="anchor-heading"><a class="anchor-link" href="#identidade-e-acesso-1" aria-label="Link direto para Identidade e acesso">#</a>Identidade e acesso</h3>
+<ul>
+<li>SSO/SAML/OIDC com MFA individual.</li>
+<li>Enrolment e recovery de TOTP por usuário.</li>
+<li>FIDO2/WebAuthn.</li>
+<li>Catálogo real de entitlements.</li>
+<li>Criação e rotação de NHI.</li>
+<li>Delegação e ausência de aprovadores.</li>
+</ul>
+<h3 id="integracoes" class="anchor-heading"><a class="anchor-link" href="#integracoes" aria-label="Link direto para Integrações">#</a>Integrações</h3>
+<ul>
+<li>Jira real com webhooks e SLA nativo.</li>
+<li>Entra ID Graph para provisionamento e revogação.</li>
+<li>BeyondTrust PAM com sessão e gravação reais.</li>
+<li>ERP/RH para admissão, demissão e mudança de função.</li>
+<li>SIEM e exportação contínua.</li>
+</ul>
+<h3 id="auditoria-e-dados" class="anchor-heading"><a class="anchor-link" href="#auditoria-e-dados" aria-label="Link direto para Auditoria e dados">#</a>Auditoria e dados</h3>
+<ul>
+<li>WORM externo.</li>
+<li>Timestamp autoritativo.</li>
+<li>Assinatura digital do CSV.</li>
+<li>Retenção formal e LGPD.</li>
+<li>Cópia off-site e teste de restauração automatizado.</li>
+</ul>
+<h3 id="operacao" class="anchor-heading"><a class="anchor-link" href="#operacao" aria-label="Link direto para Operação">#</a>Operação</h3>
+<ul>
+<li>CI/CD com imagem versionada e rollback.</li>
+<li>Observabilidade (métricas, traces, alertas).</li>
+<li>HA e réplica de banco.</li>
+<li>Testes de carga e caos.</li>
+<li>Pentest e hardening contínuo.</li>
+<li>Runbooks de incidente e resposta.</li>
+</ul>
+<h3 id="produto" class="anchor-heading"><a class="anchor-link" href="#produto" aria-label="Link direto para Produto">#</a>Produto</h3>
+<ul>
+<li>Campanhas configuráveis.</li>
+<li>Notificações e lembretes.</li>
+<li>Dashboard executivo.</li>
+<li>Relatórios de conformidade.</li>
+<li>Integração com GRC.</li>
+<li>Auditoria de acessibilidade WCAG.</li>
+</ul>
+<h2 id="changelog" class="anchor-heading"><a class="anchor-link" href="#changelog" aria-label="Link direto para Changelog">#</a>Changelog</h2>
+<h3 id="v2-0-1-dezembro-2026-correcoes-de-sod-e-ownership" class="anchor-heading"><a class="anchor-link" href="#v2-0-1-dezembro-2026-correcoes-de-sod-e-ownership" aria-label="Link direto para v2.0.1 — dezembro/2026 (correções de SoD e ownership)">#</a>v2.0.1 — dezembro/2026 (correções de SoD e ownership)</h3>
+<ul>
+<li><strong>ID-007</strong>: proprietário alterado de <code>ciso</code> para <code>fernanda</code> (APPROVER), separando a operação de auditoria da decisão de segurança do CISO.</li>
+<li><strong>Ownership de sistemas críticos</strong>: ERP e BMS/SCADA agora com Roberto Almeida; PAM, Entra ID, SIEM e Jira com Fernanda Lima. Nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.</li>
+<li><strong>Recertificação de privilégio</strong>: CISO ou ADMIN agora é obrigatório para <strong>qualquer decisão</strong> (Manter, Reduzir ou Revogar) sobre identidade com permissão privilegiada. Antes era exigido apenas para &quot;Manter&quot;.</li>
+<li>Documentação atualizada em <code>campanha-sla.md</code>, <code>ciclo-vida.md</code>, <code>terceiros-identidades.md</code>, <code>solicitacoes-aprovacoes.md</code> e <code>recertificacao-excecoes.md</code>.</li>
+</ul>
+<h3 id="v2-0-0-dezembro-2026" class="anchor-heading"><a class="anchor-link" href="#v2-0-0-dezembro-2026" aria-label="Link direto para v2.0.0 — dezembro/2026">#</a>v2.0.0 — dezembro/2026</h3>
+<ul>
+<li>Backend Fastify com PostgreSQL 16, migrações e seed.</li>
+<li>Autenticação local com Argon2id, TOTP e sessões em banco.</li>
+<li>Seis abas preservadas e conectadas ao backend.</li>
+<li>Solicitações, aprovações com SoD, provisionamento com TTL e campanha.</li>
+<li>Motor ABAC, agente XAI determinístico e eventos de ciclo de vida.</li>
+<li>Varredura de órfãos, SLA D+5/D+7 e jobs agendados.</li>
+<li>Auditoria append-only com hash chain, verificação e CSV.</li>
+<li>Docker Compose com app, banco, backup e perfil de túnel.</li>
+<li>Portal de documentação em <code>/docs/</code>, com busca, tema, TOC e referência de API.</li>
+<li>Smoke test E2E e testes unitários.</li>
+</ul>
+<h3 id="v1-x-prototipo" class="anchor-heading"><a class="anchor-link" href="#v1-x-prototipo" aria-label="Link direto para v1.x — protótipo">#</a>v1.x — protótipo</h3>
+<ul>
+<li>Interface estática com seis abas.</li>
+<li>Dados em memória.</li>
+<li>Sem autenticação, banco ou auditoria persistida.</li>
+<li>Sem portal de documentação.</li>
+</ul>
+<h2 id="politica-de-versionamento" class="anchor-heading"><a class="anchor-link" href="#politica-de-versionamento" aria-label="Link direto para Política de versionamento">#</a>Política de versionamento</h2>
+<ul>
+<li><strong>Major</strong> — mudança incompatível em API, schema ou fluxo.</li>
+<li><strong>Minor</strong> — nova funcionalidade compatível.</li>
+<li><strong>Patch</strong> — correção, documentação ou ajuste interno.</li>
+</ul>
+<p>A versão atual do app é <code>2.0.0</code>; o schema é <code>2026.12.1</code>; a política XAI é <code>2026.12-v1</code>. Mudanças de política devem atualizar a versão e o changelog.</p>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/">Introdução</a></li>
+<li><a href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li>
+<li><a href="/docs/faq/">Perguntas frequentes</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/glossario/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Glossário</span>
+            </a>
+      <span></span>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-real">O que é real</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-dry-run">O que é dry-run</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes-conhecidas">Limitações conhecidas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#processo">Processo</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#dados-e-auditoria">Dados e auditoria</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao-e-seguranca">Operação e segurança</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-produto-nao-e">O que o produto não é</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#fase-2">Fase 2</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso-1">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#integracoes">Integrações</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditoria-e-dados">Auditoria e dados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao">Operação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#produto">Produto</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#changelog">Changelog</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-1-dezembro-2026-correcoes-de-sod-e-ownership">v2.0.1 — dezembro/2026 (correções de SoD e ownership)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-0-dezembro-2026">v2.0.0 — dezembro/2026</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v1-x-prototipo">v1.x — protótipo</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#politica-de-versionamento">Política de versionamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

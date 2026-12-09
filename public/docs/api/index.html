@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Autenticação, endpoints, exemplos de requisição e resposta, códigos de erro e limites." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="API REST — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Autenticação, endpoints, exemplos de requisição e resposta, códigos de erro e limites." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/api/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/api/" />
+  <title>API REST — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="api">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/api/" aria-current="page">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Referência</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">API REST</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>API REST</h1>
+          <p class="doc-page-description">Autenticação, endpoints, exemplos de requisição e resposta, códigos de erro e limites.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>9 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>A API do MiniJohnson IAM Guard é uma API HTTP/JSON servida pelo Fastify. Ela alimenta a interface e pode ser usada por scripts, testes e integrações. Nesta fase, a autenticação é por <strong>sessão em cookie</strong> e o acesso é same-origin; não há OAuth, API keys ou tokens de serviço.</p>
+<h2 id="convencoes" class="anchor-heading"><a class="anchor-link" href="#convencoes" aria-label="Link direto para Convenções">#</a>Convenções</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base</td>
+<td><code>https://minijohnsoniamguard.clebson.dev.br/api</code></td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>JSON UTF-8</td>
+</tr>
+<tr>
+<td>Autenticação</td>
+<td>Cookie de sessão <code>mj_sid</code></td>
+</tr>
+<tr>
+<td>Sessão padrão</td>
+<td>8 horas</td>
+</tr>
+<tr>
+<td>Cookies</td>
+<td><code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> atrás de HTTPS</td>
+</tr>
+<tr>
+<td>Limite de corpo</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>Rate limit global</td>
+<td>300 requisições por minuto por IP</td>
+</tr>
+<tr>
+<td>Rate limit de login</td>
+<td>10 tentativas por minuto por IP</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td>Não habilitado; same-origin</td>
+</tr>
+<tr>
+<td>Versionamento</td>
+<td>Não há prefixo de versão; mudanças incompatíveis exigem nova versão do app</td>
+</tr>
+</tbody></table></div>
+<h3 id="autenticacao" class="anchor-heading"><a class="anchor-link" href="#autenticacao" aria-label="Link direto para Autenticação">#</a>Autenticação</h3>
+<ol>
+<li>Faça <code>POST /api/auth/login</code> com e-mail, senha e código TOTP de 6 dígitos.</li>
+<li>O servidor valida Argon2id e TOTP e cria uma sessão opaca.</li>
+<li>O cookie <code>mj_sid</code> é devolvido; guarde-o no client.</li>
+<li>Envie o cookie em todas as chamadas autenticadas.</li>
+<li><code>POST /api/auth/logout</code> revoga a sessão.</li>
+</ol>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">curl -sS -c cookies.txt \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;email&quot;:&quot;seu.email@example.com&quot;,&quot;password&quot;:&quot;SUA_SENHA&quot;,&quot;token&quot;:&quot;123456&quot;}&#x27;</span> \
+  https://minijohnsoniamguard.clebson.dev.br/api/auth/login
+</code></pre>
+    </div>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">curl -sS -b cookies.txt \
+  https://minijohnsoniamguard.clebson.dev.br/api/state
+</code></pre>
+    </div>
+<p>O código TOTP muda a cada 30 segundos. Em automação, gere-o com a mesma semente cadastrada no autenticador; nunca coloque a semente no código-fonte.</p>
+<h3 id="origem-e-csrf" class="anchor-heading"><a class="anchor-link" href="#origem-e-csrf" aria-label="Link direto para Origem e CSRF">#</a>Origem e CSRF</h3>
+<p>Requisições de mutação (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) feitas pelo navegador enviam o header <code>Origin</code>. O servidor aceita a origem configurada em <code>APP_ORIGIN</code> ou a origem do próprio host. Uma origem diferente retorna <code>CSRF_ORIGIN</code>.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">curl -sS -b cookies.txt -X POST \
+  -H <span class="hljs-string">&#x27;Origin: https://minijohnsoniamguard.clebson.dev.br&#x27;</span> \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;justification&quot;:&quot;Aprovado conforme contrato e escopo.&quot;}&#x27;</span> \
+  https://minijohnsoniamguard.clebson.dev.br/api/requests/REQ-2026-001/approve
+</code></pre>
+    </div>
+<p>O cookie <code>SameSite=Lax</code> é a primeira camada; a validação de origem é a camada complementar.</p>
+<h2 id="resumo-dos-endpoints" class="anchor-heading"><a class="anchor-link" href="#resumo-dos-endpoints" aria-label="Link direto para Resumo dos endpoints">#</a>Resumo dos endpoints</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Caminho</th>
+<th>Papéis</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET</code></td>
+<td><code>/healthz</code></td>
+<td>Público</td>
+<td>Prontidão do processo (sem banco)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/health</code></td>
+<td>Público</td>
+<td>Saúde da API e do banco</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/auth/login</code></td>
+<td>Público</td>
+<td>Login com senha + TOTP</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/auth/logout</code></td>
+<td>Público</td>
+<td>Encerra a sessão</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/auth/session</code></td>
+<td>Público</td>
+<td>Usuário da sessão atual ou <code>null</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/config</code></td>
+<td>Público</td>
+<td>Modo da aplicação e configuração visível</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/state</code></td>
+<td>Autenticado</td>
+<td>Estado completo usado pela interface</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/requests</code></td>
+<td>Autenticado</td>
+<td>Lista solicitações</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/requests</code></td>
+<td><code>ADMIN</code>, <code>SPONSOR</code>, <code>IAM_ANALYST</code></td>
+<td>Cria solicitação</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/requests/:id/approve</code></td>
+<td><code>ADMIN</code>, <code>APPROVER</code>, <code>CISO</code></td>
+<td>Aprova a etapa pendente</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/requests/:id/reject</code></td>
+<td><code>ADMIN</code>, <code>APPROVER</code>, <code>CISO</code></td>
+<td>Rejeita a solicitação</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/identities/:id/decision</code></td>
+<td><code>ADMIN</code>, <code>APPROVER</code>, <code>CISO</code></td>
+<td>Recertifica uma identidade</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/campaigns/:id/triage</code></td>
+<td><code>ADMIN</code>, <code>IAM_ANALYST</code></td>
+<td>Triagem de baixo risco</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/abac/evaluate</code></td>
+<td>Autenticado</td>
+<td>Avalia os quatro atributos ABAC</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/lifecycle/events</code></td>
+<td><code>ADMIN</code>, <code>APPROVER</code>, <code>CISO</code>, <code>IAM_ANALYST</code></td>
+<td>Aplica evento de ciclo de vida</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/orphans/scan</code></td>
+<td><code>ADMIN</code>, <code>AUDITOR</code>, <code>CISO</code></td>
+<td>Consulta órfãos sem gravar evento</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/orphans/scan</code></td>
+<td><code>ADMIN</code>, <code>AUDITOR</code>, <code>CISO</code></td>
+<td>Consulta e audita a varredura</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/sla/simulate</code></td>
+<td><code>ADMIN</code>, <code>AUDITOR</code>, <code>CISO</code></td>
+<td>Simula o escalonamento D+7</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/identities</code></td>
+<td>Autenticado</td>
+<td>Lista identidades</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/audit</code></td>
+<td>Autenticado</td>
+<td>Lista eventos (<code>limit</code> até 2.000)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/audit/verify</code></td>
+<td>Autenticado</td>
+<td>Verifica a hash chain</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/audit/export.csv</code></td>
+<td>Autenticado</td>
+<td>Exporta a trilha completa em CSV</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/audit/export</code></td>
+<td>Autenticado</td>
+<td>Redireciona para o CSV</td>
+</tr>
+</tbody></table></div>
+<h2 id="detalhes" class="anchor-heading"><a class="anchor-link" href="#detalhes" aria-label="Link direto para Detalhes">#</a>Detalhes</h2>
+<h3 id="get-healthz" class="anchor-heading"><a class="anchor-link" href="#get-healthz" aria-label="Link direto para GET /healthz">#</a><code>GET /healthz</code></h3>
+<p>Verifica apenas se o processo está de pé. Não consulta o banco. Usado pelo healthcheck do container.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;production&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="get-api-health" class="anchor-heading"><a class="anchor-link" href="#get-api-health" aria-label="Link direto para GET /api/health">#</a><code>GET /api/health</code></h3>
+<p>Consulta o banco e retorna o horário do servidor.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;time&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-09T12:00:00.000Z&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="post-api-auth-login" class="anchor-heading"><a class="anchor-link" href="#post-api-auth-login" aria-label="Link direto para POST /api/auth/login">#</a><code>POST /api/auth/login</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;seu.email@example.com&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;password&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SUA_SENHA&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123456&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00000000-0000-0000-0000-000000000000&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Nome do Usuário&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;seu.email@example.com&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;APPROVER&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;roleLabel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gerente Aprovador&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gerente de TI&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;totpEnabled&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Erros de credencial são genéricos (<code>INVALID_CREDENTIALS</code>) para não revelar se o e-mail existe. O login também registra <code>AUTH_LOGIN</code> na auditoria.</p>
+<h3 id="post-api-auth-logout" class="anchor-heading"><a class="anchor-link" href="#post-api-auth-logout" aria-label="Link direto para POST /api/auth/logout">#</a><code>POST /api/auth/logout</code></h3>
+<p>Encerra a sessão, revoga o token no banco e limpa o cookie. Retorna <code>{ &quot;ok&quot;: true }</code>.</p>
+<h3 id="get-api-auth-session" class="anchor-heading"><a class="anchor-link" href="#get-api-auth-session" aria-label="Link direto para GET /api/auth/session">#</a><code>GET /api/auth/session</code></h3>
+<p>Retorna o usuário da sessão ou <code>null</code>. Não exige autenticação, mas também não cria sessão.</p>
+<h3 id="get-api-config" class="anchor-heading"><a class="anchor-link" href="#get-api-config" aria-label="Link direto para GET /api/config">#</a><code>GET /api/config</code></h3>
+<p>Retorna o modo da aplicação, o emissor TOTP e a configuração pública. <strong>Em produção, mantenha <code>DEMO_HINTS=false</code></strong>: quando habilitado, esse endpoint inclui dados de demonstração que não devem ser expostos.</p>
+<h3 id="get-api-state" class="anchor-heading"><a class="anchor-link" href="#get-api-state" aria-label="Link direto para GET /api/state">#</a><code>GET /api/state</code></h3>
+<p>É o endpoint agregado da interface. Retorna:</p>
+<ul>
+<li>usuário atual e papel;</li>
+<li>identidades;</li>
+<li>solicitações e aprovações;</li>
+<li>usuários, fornecedores e sistemas;</li>
+<li>campanha;</li>
+<li>os 400 eventos de auditoria mais recentes;</li>
+<li>metadados (<code>appMode</code>, conectores, política XAI, hora do servidor).</li>
+</ul>
+<p>A resposta é grande e muda com frequência. Para integrações, prefira os endpoints específicos.</p>
+<h3 id="get-api-requests" class="anchor-heading"><a class="anchor-link" href="#get-api-requests" aria-label="Link direto para GET /api/requests">#</a><code>GET /api/requests</code></h3>
+<p>Lista solicitações com fornecedor, sistema, proprietário, solicitante e aprovações.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requests&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REQ-2026-001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;ticket&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;JIRA-5120&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;identityName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Rafael Mendes (Consultoria Alpha)&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Pendente&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;privileged&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;approvals&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="post-api-requests" class="anchor-heading"><a class="anchor-link" href="#post-api-requests" aria-label="Link direto para POST /api/requests">#</a><code>POST /api/requests</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;identityName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Priscila Nunes (DBA)&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;vendorId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00000000-0000-0000-0000-000000000000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;systemId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00000000-0000-0000-0000-000000000000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;permission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Admin Temporário DB (JIT)&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;justification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Migração do banco de produção no fim de semana; sessão gravada e janela de 4h.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contractEndDate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-03-15&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ownerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00000000-0000-0000-0000-000000000000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;privileged&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta: <code>{ &quot;request&quot;: { ... } }</code>, com status <code>Pendente</code> e ticket gerado.</p>
+<p>Erros: <code>VALIDATION</code>, <code>CONTRACT_END</code>, <code>INVALID_REFERENCE</code>, <code>SOD_VIOLATION</code>.</p>
+<h3 id="post-api-requests-id-approve" class="anchor-heading"><a class="anchor-link" href="#post-api-requests-id-approve" aria-label="Link direto para POST /api/requests/:id/approve">#</a><code>POST /api/requests/:id/approve</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;justification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aprovado conforme contrato e escopo de menor privilégio.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta quando a etapa do proprietário é concluída e ainda falta CISO:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fullyApproved&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;awaitingCiso&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;identityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REQ-2026-002&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Pendente&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;approvals&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;stage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;OWNER&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;decision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aprovado&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;approver&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mariana Costa&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;justification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Aprovado conforme contrato e escopo de menor privilégio.&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;createdAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;09/12/2026 10:00:00&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Quando a última etapa é concluída:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fullyApproved&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;awaitingCiso&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;identityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-008&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REQ-2026-002&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Provisionada&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Erros: <code>SOD_VIOLATION</code>, <code>NOT_OWNER</code>, <code>CISO_REQUIRED</code>, <code>ALREADY_APPROVED</code>, <code>REQUEST_CLOSED</code>.</p>
+<h3 id="post-api-requests-id-reject" class="anchor-heading"><a class="anchor-link" href="#post-api-requests-id-reject" aria-label="Link direto para POST /api/requests/:id/reject">#</a><code>POST /api/requests/:id/reject</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;justification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Fora do escopo contratado; necessário renegociar o aditivo.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta: <code>{ &quot;ok&quot;: true, &quot;request&quot;: { ... } }</code>, com status <code>Rejeitada</code>.</p>
+<h3 id="post-api-identities-id-decision" class="anchor-heading"><a class="anchor-link" href="#post-api-identities-id-decision" aria-label="Link direto para POST /api/identities/:id/decision">#</a><code>POST /api/identities/:id/decision</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Reduzir&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;deadline&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;90 dias&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;justification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;O uso real é de QA; a permissão administrativa não se justifica.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;JIRA-5120 / revisão de acessos Q4&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;identity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-002&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ativo&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;permission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Operador Financeiro (somente leitura)&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;previousPermission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Admin Financeiro + QA&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;decision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Reduzir&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;validUntil&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-03-09&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Erros: <code>NOT_OWNER</code>, <code>CISO_REQUIRED</code>, <code>ALREADY_REVOKED</code>, <code>VALIDATION</code>, <code>NOT_FOUND</code>.</p>
+<h3 id="post-api-campaigns-id-triage" class="anchor-heading"><a class="anchor-link" href="#post-api-campaigns-id-triage" aria-label="Link direto para POST /api/campaigns/:id/triage">#</a><code>POST /api/campaigns/:id/triage</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;names&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Juliana Ribeiro&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1 conta(s) de baixo risco triada(s) pelo Agente.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>A triagem grava a decisão e a evidência, mas não altera status, permissão ou TTL.</p>
+<h3 id="post-api-abac-evaluate" class="anchor-heading"><a class="anchor-link" href="#post-api-abac-evaluate" aria-label="Link direto para POST /api/abac/evaluate">#</a><code>POST /api/abac/evaluate</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;contractActive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mfaValid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttlValid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pamAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;identityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-004&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;tone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;amber&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;decision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RESTRITO&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ACESSO RESTRITO (SEM PRIVILÉGIO):&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Permitido apenas em nível padrão (Jira/QA). Operações administrativas bloqueadas fora do BeyondTrust PAM.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="post-api-lifecycle-events" class="anchor-heading"><a class="anchor-link" href="#post-api-lifecycle-events" aria-label="Link direto para POST /api/lifecycle/events">#</a><code>POST /api/lifecycle/events</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fim_contrato&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;identityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-003&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Tipos: <code>fim_contrato</code>, <code>mudanca_funcao</code>, <code>inatividade</code>.</p>
+<p>Resposta: <code>{ &quot;ok&quot;: true, &quot;message&quot;: &quot;...&quot;, &quot;identity&quot;: { ... } }</code>.</p>
+<h3 id="get-api-orphans-scan" class="anchor-heading"><a class="anchor-link" href="#get-api-orphans-scan" aria-label="Link direto para GET /api/orphans/scan">#</a><code>GET /api/orphans/scan</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orphans&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-003&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Marcos Vinicius&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ativo&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Crítico&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="post-api-orphans-scan" class="anchor-heading"><a class="anchor-link" href="#post-api-orphans-scan" aria-label="Link direto para POST /api/orphans/scan">#</a><code>POST /api/orphans/scan</code></h3>
+<p>Mesma resposta, mas grava <code>ORPHAN_SCAN</code> com a lista de IDs e a contagem. Não suspende nem revoga.</p>
+<h3 id="post-api-sla-simulate" class="anchor-heading"><a class="anchor-link" href="#post-api-sla-simulate" aria-label="Link direto para POST /api/sla/simulate">#</a><code>POST /api/sla/simulate</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ok&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;names&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Camila Duarte&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Juliana Ribeiro&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Lucas Ferreira&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3 conta(s) sem revisão no prazo tiveram privilégios suspensos temporariamente e foram escalonadas para o CISO.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<h3 id="get-api-identities" class="anchor-heading"><a class="anchor-link" href="#get-api-identities" aria-label="Link direto para GET /api/identities">#</a><code>GET /api/identities</code></h3>
+<p>Lista as identidades no formato usado pela interface.</p>
+<h3 id="get-api-audit-limit-400" class="anchor-heading"><a class="anchor-link" href="#get-api-audit-limit-400" aria-label="Link direto para GET /api/audit?limit=400">#</a><code>GET /api/audit?limit=400</code></h3>
+<p>Retorna os eventos mais recentes. O limite padrão é 400 e o máximo é 2.000.</p>
+<h3 id="get-api-audit-verify" class="anchor-heading"><a class="anchor-link" href="#get-api-audit-verify" aria-label="Link direto para GET /api/audit/verify">#</a><code>GET /api/audit/verify</code></h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;valid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;checked&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;brokenAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;head&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4f0c...&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>A verificação grava <code>AUDIT_VERIFIED</code>.</p>
+<h3 id="get-api-audit-export-csv" class="anchor-heading"><a class="anchor-link" href="#get-api-audit-export-csv" aria-label="Link direto para GET /api/audit/export.csv">#</a><code>GET /api/audit/export.csv</code></h3>
+<p>Retorna <code>text/csv; charset=utf-8</code> com BOM, em anexo. Colunas: <code>ID</code>, <code>DataHoraUTC</code>, <code>Evento</code>, <code>Identidade</code>, <code>Acao</code>, <code>Ator</code>, <code>Justificativa</code>, <code>Evidencia</code>, <code>HashAnterior</code>, <code>Hash</code>.</p>
+<h2 id="formato-de-erro" class="anchor-heading"><a class="anchor-link" href="#formato-de-erro" aria-label="Link direto para Formato de erro">#</a>Formato de erro</h2>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mensagem legível.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CODIGO&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>HTTP</th>
+<th>Quando ocorre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VALIDATION</code></td>
+<td>400</td>
+<td>Corpo inválido segundo o schema Zod</td>
+</tr>
+<tr>
+<td><code>CONTRACT_END</code></td>
+<td>400</td>
+<td>Data de contrato ausente, inválida ou passada</td>
+</tr>
+<tr>
+<td><code>INVALID_REFERENCE</code></td>
+<td>400</td>
+<td>Fornecedor, sistema ou proprietário inexistente</td>
+</tr>
+<tr>
+<td><code>INVALID_LOGIN</code></td>
+<td>400</td>
+<td>Corpo de login incompleto</td>
+</tr>
+<tr>
+<td><code>INVALID_CREDENTIALS</code></td>
+<td>401</td>
+<td>E-mail, senha ou TOTP inválidos</td>
+</tr>
+<tr>
+<td><code>UNAUTHENTICATED</code></td>
+<td>401</td>
+<td>Sessão ausente, expirada ou revogada</td>
+</tr>
+<tr>
+<td><code>FORBIDDEN</code></td>
+<td>403</td>
+<td>Papel sem permissão para a operação</td>
+</tr>
+<tr>
+<td><code>SOD_VIOLATION</code></td>
+<td>403</td>
+<td>Conflito de segregação de funções</td>
+</tr>
+<tr>
+<td><code>NOT_OWNER</code></td>
+<td>403</td>
+<td>Aprovador não é o proprietário</td>
+</tr>
+<tr>
+<td><code>CISO_REQUIRED</code></td>
+<td>403</td>
+<td>Etapa privilegiada sem CISO</td>
+</tr>
+<tr>
+<td><code>CSRF_ORIGIN</code></td>
+<td>403</td>
+<td>Origem da mutação não permitida</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td>Recurso inexistente</td>
+</tr>
+<tr>
+<td><code>REQUEST_CLOSED</code></td>
+<td>409</td>
+<td>Solicitação já concluída</td>
+</tr>
+<tr>
+<td><code>ALREADY_APPROVED</code></td>
+<td>409</td>
+<td>Etapas já registradas</td>
+</tr>
+<tr>
+<td><code>ALREADY_REVOKED</code></td>
+<td>409</td>
+<td>Identidade já revogada</td>
+</tr>
+<tr>
+<td>—</td>
+<td>429</td>
+<td>Rate limit excedido</td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>500</td>
+<td>Erro interno; em produção a mensagem é genérica</td>
+</tr>
+</tbody></table></div>
+<h2 id="limites-e-comportamento" class="anchor-heading"><a class="anchor-link" href="#limites-e-comportamento" aria-label="Link direto para Limites e comportamento">#</a>Limites e comportamento</h2>
+<ul>
+<li><strong>Sem paginação</strong> para identidades, solicitações e estado. A auditoria tem <code>limit</code>.</li>
+<li><strong>Sem idempotency key</strong>. Repetir uma criação pode gerar outra solicitação.</li>
+<li><strong>Sem versionamento de API</strong>. Fixe a versão do app no cliente.</li>
+<li><strong>Sem CORS</strong>. A API é para a mesma origem da interface.</li>
+<li><strong>Sem token de serviço</strong>. Automação precisa manter uma sessão e renovar o TOTP.</li>
+<li><strong>Sem chamadas reais</strong> a Jira, Entra ID, PAM ou ERP.</li>
+<li><strong>Erros 500</strong> não expõem detalhes em produção.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/dados-status/">Dados e status</a></li>
+<li><a href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li>
+<li><a href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/guia-recertificacao/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Recertificação e exceções</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/dados-status/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Dados e status</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#convencoes">Convenções</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#autenticacao">Autenticação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#origem-e-csrf">Origem e CSRF</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#resumo-dos-endpoints">Resumo dos endpoints</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#detalhes">Detalhes</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-healthz">GET /healthz</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-health">GET /api/health</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-login">POST /api/auth/login</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-logout">POST /api/auth/logout</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-auth-session">GET /api/auth/session</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-config">GET /api/config</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-state">GET /api/state</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-requests">GET /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests">POST /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-approve">POST /api/requests/:id/approve</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-reject">POST /api/requests/:id/reject</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-identities-id-decision">POST /api/identities/:id/decision</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-campaigns-id-triage">POST /api/campaigns/:id/triage</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-abac-evaluate">POST /api/abac/evaluate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-lifecycle-events">POST /api/lifecycle/events</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-orphans-scan">GET /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-orphans-scan">POST /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-sla-simulate">POST /api/sla/simulate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-identities">GET /api/identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-limit-400">GET /api/audit?limit=400</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-verify">GET /api/audit/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-export-csv">GET /api/audit/export.csv</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#formato-de-erro">Formato de erro</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limites-e-comportamento">Limites e comportamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

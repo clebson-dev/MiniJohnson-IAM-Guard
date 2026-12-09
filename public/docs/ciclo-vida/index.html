@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="As seis etapas do ciclo de vida, eventos de mudança, provisionamento com TTL e revogação." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ciclo de vida — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="As seis etapas do ciclo de vida, eventos de mudança, provisionamento com TTL e revogação." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/ciclo-vida/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/ciclo-vida/" />
+  <title>Ciclo de vida — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="ciclo-vida">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link active" href="/docs/ciclo-vida/" aria-current="page">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Conceitos</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Ciclo de vida</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Ciclo de vida</h1>
+          <p class="doc-page-description">As seis etapas do ciclo de vida, eventos de mudança, provisionamento com TTL e revogação.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O ciclo de vida do acesso é o eixo do produto: cada identidade percorre seis etapas, da solicitação à revogação, e cada transição deixa evidência. O objetivo é impedir que o acesso concedido para um projeto continue existindo depois que o projeto, o contrato ou a necessidade acabou.</p>
+<h2 id="as-seis-etapas" class="anchor-heading"><a class="anchor-link" href="#as-seis-etapas" aria-label="Link direto para As seis etapas">#</a>As seis etapas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Etapa</th>
+<th>O que acontece</th>
+<th>Evidência gerada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Solicitação</strong></td>
+<td>O solicitante descreve a necessidade, o fornecedor, o sistema, a permissão, o fim do contrato e o proprietário. O ticket Jira é simulado.</td>
+<td><code>REQUEST_CREATED</code>, ticket <code>JIRA-5xxx</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Aprovação</strong></td>
+<td>O proprietário aprova a necessidade de negócio. Acesso privilegiado exige também o CISO. O solicitante não pode aprovar a própria solicitação.</td>
+<td><code>APPROVAL_STAGE</code>, <code>REQUEST_APPROVED</code>, registro em <code>approvals</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Provisionamento</strong></td>
+<td>O sistema cria o contrato, gera a identidade, calcula o TTL e aplica o menor privilégio. Entra ID e PAM estão em dry-run.</td>
+<td><code>IDENTITY_PROVISIONED</code>, identidade com <code>valid_until</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Uso monitorado</strong></td>
+<td>MFA, sessão PAM gravada (simulada), telemetria de último login e avaliação ABAC.</td>
+<td><code>ABAC_EVALUATION</code>, <code>PAM_SESSION</code>, <code>last_login_at</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Recertificação</strong></td>
+<td>Campanha periódica, recomendação explicável do agente e decisão humana: manter, reduzir ou revogar.</td>
+<td><code>RECERTIFICATION_DECISION</code>, <code>XAI_TRIAGE</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Revogação e auditoria</strong></td>
+<td>A identidade é revogada ou suspensa, o TTL termina e a trilha é verificada e exportada.</td>
+<td><code>LIFECYCLE_EVENT</code>, <code>TTL_EXPIRED</code>, <code>SLA_ESCALATION</code>, <code>AUDIT_VERIFIED</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="etapa-1-solicitacao" class="anchor-heading"><a class="anchor-link" href="#etapa-1-solicitacao" aria-label="Link direto para Etapa 1 — Solicitação">#</a>Etapa 1 — Solicitação</h2>
+<p>A solicitação é a porta de entrada. O formulário coleta:</p>
+<ul>
+<li>nome da identidade (o terceiro ou serviço);</li>
+<li>fornecedor e sistema;</li>
+<li>permissão solicitada;</li>
+<li>justificativa de negócio (mínimo de 10 caracteres);</li>
+<li>data de término do contrato, obrigatoriamente futura;</li>
+<li>proprietário interno;</li>
+<li>indicação de acesso privilegiado.</li>
+</ul>
+<p>O backend valida os campos com Zod, confere se fornecedor, sistema e proprietário existem, e bloqueia a autossegregação. O ticket é gerado em sequência (<code>JIRA-5xxx</code>) e a solicitação nasce como <code>Pendente</code>.</p>
+<p><strong>Privilégio não é apenas uma caixa marcada.</strong> O backend também detecta palavras como <code>admin</code>, <code>root</code>, <code>global</code>, <code>privilegiad</code> e <code>superuser</code> na permissão. Se qualquer uma aparecer, a solicitação é tratada como privilegiada e exigirá a etapa CISO.</p>
+<h2 id="etapa-2-aprovacao" class="anchor-heading"><a class="anchor-link" href="#etapa-2-aprovacao" aria-label="Link direto para Etapa 2 — Aprovação">#</a>Etapa 2 — Aprovação</h2>
+<p>A primeira aprovação é sempre do <strong>proprietário interno</strong>. A regra é:</p>
+<ol>
+<li>Se o solicitante for o aprovador, a operação é bloqueada com <code>SOD_VIOLATION</code>.</li>
+<li>Se a solicitação ainda não tem aprovação <code>OWNER</code>, somente o proprietário — ou um <code>ADMIN</code> como contingência — pode aprovar.</li>
+<li>Se a solicitação é privilegiada e já tem <code>OWNER</code>, a próxima etapa é do <code>CISO</code> (ou <code>ADMIN</code>).</li>
+<li>Quando todas as aprovações exigidas existem, o provisionamento acontece na mesma transação.</li>
+</ol>
+<p>O status da solicitação continua <code>Pendente</code> enquanto a etapa CISO estiver aberta; a interface mostra <strong>“Aguardando CISO”</strong>. O histórico em <code>approvals</code> é a fonte de verdade para saber o que falta.</p>
+<p>Rejeitar encerra a solicitação como <code>Rejeitada</code>, sem provisionamento. A justificativa é obrigatória.</p>
+<h2 id="etapa-3-provisionamento-com-ttl" class="anchor-heading"><a class="anchor-link" href="#etapa-3-provisionamento-com-ttl" aria-label="Link direto para Etapa 3 — Provisionamento com TTL">#</a>Etapa 3 — Provisionamento com TTL</h2>
+<p>Quando a solicitação é totalmente aprovada, o sistema executa uma transação de provisionamento:</p>
+<ol>
+<li>Gera o próximo ID sequencial (<code>ID-001</code>, <code>ID-002</code>, ...) com trava de concorrência.</li>
+<li>Cria o contrato <code>CT-&lt;ticket&gt;</code>, com início hoje e fim igual à data informada na solicitação.</li>
+<li>Calcula o TTL como <strong>o menor valor entre o fim do contrato e 90 dias a partir de hoje</strong>.</li>
+<li>Cria a identidade com status <code>Ativo</code>, decisão <code>Pendente</code>, campanha <code>CAMP-Q4-2026</code>, risco e recomendação calculados pelo agente.</li>
+<li>Atualiza a solicitação para <code>Provisionada</code> e grava o vínculo <code>provisioned_identity_id</code>.</li>
+<li>Registra <code>IDENTITY_PROVISIONED</code> na auditoria, com o TTL e os conectores em dry-run.</li>
+</ol>
+<h3 id="exemplo-de-ttl" class="anchor-heading"><a class="anchor-link" href="#exemplo-de-ttl" aria-label="Link direto para Exemplo de TTL">#</a>Exemplo de TTL</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fim do contrato</th>
+<th>Hoje + 90 dias</th>
+<th>TTL aplicado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2027-06-30</td>
+<td>2027-03-09</td>
+<td>2027-03-09</td>
+</tr>
+<tr>
+<td>2027-01-15</td>
+<td>2027-03-09</td>
+<td>2027-01-15</td>
+</tr>
+</tbody></table></div>
+<p>O TTL é uma data (<code>valid_until</code>), não uma duração textual. A interface pode exibir “90 dias (até dd/mm/aaaa)”, mas o valor persistido é a data-limite.</p>
+<h2 id="etapa-4-uso-monitorado" class="anchor-heading"><a class="anchor-link" href="#etapa-4-uso-monitorado" aria-label="Link direto para Etapa 4 — Uso monitorado">#</a>Etapa 4 — Uso monitorado</h2>
+<p>No uso, o acesso é observado por sinais:</p>
+<ul>
+<li><strong>MFA</strong> — validade da autenticação forte;</li>
+<li><strong>PAM</strong> — sessão privilegiada autorizada e gravada (simulada);</li>
+<li><strong>TTL</strong> — a janela de validade ainda está aberta;</li>
+<li><strong>contrato</strong> — o vínculo contratual continua ativo;</li>
+<li><strong>último login</strong> — a conta está sendo usada ou ficou inativa.</li>
+</ul>
+<p>O simulador ABAC transforma esses sinais em uma decisão (<code>PERMITIDO</code>, <code>RESTRITO</code>, <code>DESAFIO_MFA</code> ou <code>NEGADO</code>) e persiste a avaliação em <code>abac_evaluations</code>.</p>
+<h2 id="etapa-5-recertificacao" class="anchor-heading"><a class="anchor-link" href="#etapa-5-recertificacao" aria-label="Link direto para Etapa 5 — Recertificação">#</a>Etapa 5 — Recertificação</h2>
+<p>A campanha revisa as identidades com recomendação do agente e decisão humana. As opções são:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Efeito no estado</th>
+<th>Permissão</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Manter</strong></td>
+<td><code>Ativo</code></td>
+<td>Mantida</td>
+<td>Renovado por 90 dias</td>
+</tr>
+<tr>
+<td><strong>Reduzir</strong></td>
+<td><code>Ativo</code></td>
+<td>Substituída pela versão reduzida; a anterior vai para <code>previous_permission</code></td>
+<td>Renovado por 90 dias</td>
+</tr>
+<tr>
+<td><strong>Revogar</strong></td>
+<td><code>Revogado</code></td>
+<td>Mantida para histórico</td>
+<td>Encerrado no dia</td>
+</tr>
+</tbody></table></div>
+<p>A decisão exige justificativa (mínimo de 10 caracteres) e evidência (mínimo de 3 caracteres). O acesso privilegiado tem uma regra adicional: <strong>qualquer decisão (Manter, Reduzir ou Revogar) exige <code>CISO</code> ou <code>ADMIN</code></strong>; o proprietário sozinho não pode decidir sobre privilégio, nem mesmo para reduzir ou revogar.</p>
+<h2 id="etapa-6-revogacao-e-auditoria" class="anchor-heading"><a class="anchor-link" href="#etapa-6-revogacao-e-auditoria" aria-label="Link direto para Etapa 6 — Revogação e auditoria">#</a>Etapa 6 — Revogação e auditoria</h2>
+<p>A revogação pode chegar por quatro caminhos:</p>
+<ol>
+<li><strong>Decisão humana</strong> na campanha (<code>Revogar</code>).</li>
+<li><strong>Evento de fim de contrato</strong>, que suspende a conta e recomenda revogação.</li>
+<li><strong>SLA D+7</strong>, que suspende contas pendentes de revisão.</li>
+<li><strong>Expiração de TTL</strong>, que suspende contas vencidas no job diário.</li>
+</ol>
+<p>A revogação em si é registrada como intenção de negócio. Entra ID e PAM não são chamados de verdade nesta fase; o evento, o estado e a evidência ficam no banco e na trilha.</p>
+<h2 id="eventos-de-ciclo-de-vida" class="anchor-heading"><a class="anchor-link" href="#eventos-de-ciclo-de-vida" aria-label="Link direto para Eventos de ciclo de vida">#</a>Eventos de ciclo de vida</h2>
+<p>A rota <code>POST /api/lifecycle/events</code> aplica três eventos. Todos exigem identidade existente, gravam <code>LIFECYCLE_EVENT</code> e usam o conector ERP/RH em dry-run.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>O que altera</th>
+<th>Estado resultante</th>
+<th>Recomendação</th>
+<th>Prazo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fim_contrato</code></td>
+<td>Contrato vira <code>Encerrado</code>, termina ontem; identidade suspensa, TTL encerrado hoje</td>
+<td><code>Suspenso</code></td>
+<td><code>Revogar</code>, risco <code>Crítico</code></td>
+<td>Imediato</td>
+</tr>
+<tr>
+<td><code>mudanca_funcao</code></td>
+<td>Identidade suspensa e campanha extraordinária aberta</td>
+<td><code>Suspenso</code></td>
+<td><code>Reduzir</code>, risco <code>Alto</code></td>
+<td>48 horas</td>
+</tr>
+<tr>
+<td><code>inatividade</code></td>
+<td>Último login retrocedido para 45 dias; identidade suspensa</td>
+<td><code>Suspenso</code></td>
+<td><code>Revogar</code>, risco <code>Alto</code></td>
+<td>Imediato</td>
+</tr>
+</tbody></table></div>
+<p>O evento de inatividade é uma <strong>simulação de telemetria</strong>: ele altera <code>last_login_at</code> para demonstrar a reação do fluxo. Em produção, esse sinal viria do ERP/RH ou do fornecedor.</p>
+<h3 id="permissoes" class="anchor-heading"><a class="anchor-link" href="#permissoes" aria-label="Link direto para Permissões">#</a>Permissões</h3>
+<p>Podem disparar eventos: <code>ADMIN</code>, <code>CISO</code>, <code>IAM_ANALYST</code> e <code>APPROVER</code> proprietário da identidade. Um <code>APPROVER</code> que não é dono recebe <code>NOT_OWNER</code>.</p>
+<h2 id="rotinas-automaticas" class="anchor-heading"><a class="anchor-link" href="#rotinas-automaticas" aria-label="Link direto para Rotinas automáticas">#</a>Rotinas automáticas</h2>
+<p>Os jobs rodam no fuso <code>America/Sao_Paulo</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>Job</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>06:00</td>
+<td>Expiração de TTL</td>
+<td>Marca como <code>Suspenso</code> toda identidade <code>Ativo</code> com <code>valid_until</code> anterior a hoje e audita <code>TTL_EXPIRED</code>.</td>
+</tr>
+<tr>
+<td>06:15</td>
+<td>Varredura de órfãos</td>
+<td>Identifica contas ativas com contrato encerrado/vencido ou inatividade acima de 30 dias e audita <code>ORPHAN_SCAN_SCHEDULED</code>. A varredura agendada <strong>não suspende</strong> sozinha.</td>
+</tr>
+<tr>
+<td>06:30</td>
+<td>SLA D+7</td>
+<td>Depois do prazo da campanha, suspende identidades pendentes e ativas e audita <code>SLA_ESCALATION_SCHEDULED</code>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="maquina-de-estados-da-identidade" class="anchor-heading"><a class="anchor-link" href="#maquina-de-estados-da-identidade" aria-label="Link direto para Máquina de estados da identidade">#</a>Máquina de estados da identidade</h2>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">                 evento / SLA / TTL
+       Ativo ───────────────────────► Suspenso
+         │                              │
+         │ decisão Revogar              │ decisão Manter/Reduzir
+         ▼                              ▼
+      Revogado ◄────────────────────── Ativo
+         ▲
+         └── decisão Revogar (de Suspenso)
+</code></pre>
+    </div>
+<ul>
+<li><code>Ativo</code>: acesso válido e dentro do TTL.</li>
+<li><code>Suspenso</code>: bloqueado preventivamente por evento, SLA ou TTL.</li>
+<li><code>Revogado</code>: encerrado por decisão; estado terminal para novas decisões.</li>
+<li><code>Expirado</code>: existe no schema, mas o job atual grava <code>Suspenso</code>. Trate <code>Expirado</code> como reservado.</li>
+</ul>
+<h2 id="o-que-o-ciclo-de-vida-nao-faz" class="anchor-heading"><a class="anchor-link" href="#o-que-o-ciclo-de-vida-nao-faz" aria-label="Link direto para O que o ciclo de vida não faz">#</a>O que o ciclo de vida não faz</h2>
+<ul>
+<li>Não chama Entra ID, Jira, PAM ou ERP de verdade.</li>
+<li>Não revoga credenciais no provedor; registra a intenção e o estado local.</li>
+<li>Não aplica a decisão da triagem automática de baixo risco como mudança operacional; a triagem grava a decisão e a evidência, e as decisões formais aplicam o efeito.</li>
+<li>Não reavalia a recomendação XAI em tempo real; ela é calculada no provisionamento/seed e atualizada pelos eventos.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/abac-ttl/">ABAC e TTL</a></li>
+<li><a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li>
+<li><a href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/terceiros-identidades/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Terceiros e identidades</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/abac-ttl/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">ABAC e TTL</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#as-seis-etapas">As seis etapas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-1-solicitacao">Etapa 1 — Solicitação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-2-aprovacao">Etapa 2 — Aprovação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-3-provisionamento-com-ttl">Etapa 3 — Provisionamento com TTL</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#exemplo-de-ttl">Exemplo de TTL</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-4-uso-monitorado">Etapa 4 — Uso monitorado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-5-recertificacao">Etapa 5 — Recertificação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#etapa-6-revogacao-e-auditoria">Etapa 6 — Revogação e auditoria</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#eventos-de-ciclo-de-vida">Eventos de ciclo de vida</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#permissoes">Permissões</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#rotinas-automaticas">Rotinas automáticas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#maquina-de-estados-da-identidade">Máquina de estados da identidade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-ciclo-de-vida-nao-faz">O que o ciclo de vida não faz</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

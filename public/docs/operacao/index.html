@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Docker Compose, Cloudflare Tunnel, backup, restauração, jobs, logs e diagnóstico." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Deploy e operação — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Docker Compose, Cloudflare Tunnel, backup, restauração, jobs, logs e diagnóstico." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/operacao/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/operacao/" />
+  <title>Deploy e operação — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="operacao">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link active" href="/docs/operacao/" aria-current="page">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Operação</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Deploy e operação</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Deploy e operação</h1>
+          <p class="doc-page-description">Docker Compose, Cloudflare Tunnel, backup, restauração, jobs, logs e diagnóstico.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Este guia é para quem opera a plataforma: subir o ambiente, atualizar, verificar saúde, fazer backup, restaurar, diagnosticar e manter a segurança. Ele não publica credenciais, chaves, tokens de túnel nem endereços internos.</p>
+<h2 id="pre-requisitos" class="anchor-heading"><a class="anchor-link" href="#pre-requisitos" aria-label="Link direto para Pré-requisitos">#</a>Pré-requisitos</h2>
+<ul>
+<li>Linux com Docker Engine e Docker Compose v2.</li>
+<li>Domínio público e túnel Cloudflare configurado para o app.</li>
+<li>PostgreSQL 16 (imagem do Compose).</li>
+<li>Acesso administrativo restrito ao host.</li>
+<li><code>.env</code> preenchido e protegido.</li>
+<li>Backup local com espaço suficiente para 14 dias.</li>
+</ul>
+<h2 id="variaveis-de-ambiente" class="anchor-heading"><a class="anchor-link" href="#variaveis-de-ambiente" aria-label="Link direto para Variáveis de ambiente">#</a>Variáveis de ambiente</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variável</th>
+<th align="center">Obrigatória</th>
+<th>Padrão</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NODE_ENV</code></td>
+<td align="center">Sim</td>
+<td><code>development</code></td>
+<td>Use <code>production</code> no deploy</td>
+</tr>
+<tr>
+<td><code>APP_MODE</code></td>
+<td align="center">Não</td>
+<td><code>production</code></td>
+<td><code>production</code> desabilita recursos de demonstração</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td align="center">Não</td>
+<td><code>3000</code></td>
+<td>Porta interna do Fastify</td>
+</tr>
+<tr>
+<td><code>HOST</code></td>
+<td align="center">Não</td>
+<td><code>0.0.0.0</code></td>
+<td>Bind interno do container</td>
+</tr>
+<tr>
+<td><code>APP_BIND_IP</code></td>
+<td align="center">Não</td>
+<td><code>127.0.0.1</code></td>
+<td>Interface do host publicada pelo Compose</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td align="center">Sim</td>
+<td>—</td>
+<td>Montada pelo Compose a partir do <code>POSTGRES_PASSWORD</code></td>
+</tr>
+<tr>
+<td><code>POSTGRES_PASSWORD</code></td>
+<td align="center">Sim</td>
+<td>—</td>
+<td>Senha forte; não reutilize</td>
+</tr>
+<tr>
+<td><code>TOTP_ENCRYPTION_KEY</code></td>
+<td align="center">Sim</td>
+<td>—</td>
+<td>32 bytes em base64; gere com <code>openssl rand -base64 32</code></td>
+</tr>
+<tr>
+<td><code>COOKIE_SECURE</code></td>
+<td align="center">Não</td>
+<td><code>true</code></td>
+<td><code>true</code> atrás de HTTPS</td>
+</tr>
+<tr>
+<td><code>APP_ORIGIN</code></td>
+<td align="center">Sim</td>
+<td>vazio</td>
+<td>Origem pública exata, com <code>https://</code></td>
+</tr>
+<tr>
+<td><code>TRUST_PROXY</code></td>
+<td align="center">Não</td>
+<td><code>true</code></td>
+<td>Necessário atrás do túnel</td>
+</tr>
+<tr>
+<td><code>SESSION_HOURS</code></td>
+<td align="center">Não</td>
+<td><code>8</code></td>
+<td>Duração da sessão</td>
+</tr>
+<tr>
+<td><code>TOTP_ISSUER</code></td>
+<td align="center">Não</td>
+<td><code>MiniJohnson IAM Guard</code></td>
+<td>Nome exibido no autenticador</td>
+</tr>
+<tr>
+<td><code>DEMO_HINTS</code></td>
+<td align="center">Não</td>
+<td><code>false</code></td>
+<td><strong>Mantenha <code>false</code> em produção</strong></td>
+</tr>
+<tr>
+<td><code>LOG_LEVEL</code></td>
+<td align="center">Não</td>
+<td><code>info</code></td>
+<td>Use <code>info</code> ou <code>warn</code> em produção</td>
+</tr>
+<tr>
+<td><code>JOBS_ENABLED</code></td>
+<td align="center">Não</td>
+<td><code>true</code></td>
+<td>Habilita TTL, órfãos e SLA</td>
+</tr>
+<tr>
+<td><code>AUTO_MIGRATE</code></td>
+<td align="center">Não</td>
+<td><code>true</code></td>
+<td>Migrações idempotentes no start</td>
+</tr>
+<tr>
+<td><code>FORCE_SEED</code></td>
+<td align="center">Não</td>
+<td><code>false</code></td>
+<td>Destrutivo; exige confirmação explícita</td>
+</tr>
+<tr>
+<td><code>ALLOW_DESTRUCTIVE_SEED</code></td>
+<td align="center">Não</td>
+<td><code>false</code></td>
+<td>Trava adicional em produção</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-danger">
+<p><strong>Nunca versione o <code>.env</code>.</strong> Ele contém a senha do banco, a chave de criptografia TOTP e credenciais de bootstrap. Guarde em cofre ou armazenamento seguro, com acesso restrito. Variáveis exclusivas de demonstração não são documentadas neste portal público.</p>
+</div><h2 id="primeiro-deploy" class="anchor-heading"><a class="anchor-link" href="#primeiro-deploy" aria-label="Link direto para Primeiro deploy">#</a>Primeiro deploy</h2>
+<ol>
+<li>Copie o projeto para o host.</li>
+<li>Crie o <code>.env</code> a partir do exemplo e preencha os segredos.</li>
+<li>Proteja o arquivo: <code>chmod 600 .env</code>.</li>
+<li>Suba os serviços:</li>
+</ol>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">docker compose up -d --build
+</code></pre>
+    </div>
+<p>O build executa:</p>
+<ul>
+<li><code>npm ci</code> em um estágio com dependências de build;</li>
+<li>compilação do Tailwind;</li>
+<li>cópia dos assets locais;</li>
+<li>geração do portal <code>/docs/</code> a partir de <code>docs-site/</code>;</li>
+<li>runtime enxuto com dependências de produção.</li>
+</ul>
+<ol start="5">
+<li>Verifique a saúde:</li>
+</ol>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">curl -fsS http://127.0.0.1:3000/healthz
+</code></pre>
+    </div>
+<ol start="6">
+<li>Configure o túnel para apontar para a aplicação na rede privada.</li>
+<li>Acesse o domínio público, faça login e valide o portal <code>/docs/</code>.</li>
+<li>Verifique a hash chain e exporte um CSV inicial.</li>
+</ol>
+<h3 id="servicos-do-compose" class="anchor-heading"><a class="anchor-link" href="#servicos-do-compose" aria-label="Link direto para Serviços do Compose">#</a>Serviços do Compose</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app</code></td>
+<td>Fastify, frontend, docs, jobs e healthcheck</td>
+</tr>
+<tr>
+<td><code>db</code></td>
+<td>PostgreSQL 16 com volume persistente</td>
+</tr>
+<tr>
+<td><code>backup</code></td>
+<td>Dump diário, compressão e retenção de 14 dias</td>
+</tr>
+<tr>
+<td><code>cloudflared</code></td>
+<td>Perfil opcional para túnel gerenciado</td>
+</tr>
+</tbody></table></div>
+<p>O <code>app</code> só inicia depois do <code>db</code> saudável. O <code>backup</code> depende do <code>app</code> saudável para não gerar dump de um ambiente quebrado.</p>
+<h2 id="atualizacao" class="anchor-heading"><a class="anchor-link" href="#atualizacao" aria-label="Link direto para Atualização">#</a>Atualização</h2>
+<ol>
+<li><strong>Faça backup antes.</strong></li>
+<li>Verifique se há mudanças de schema ou variáveis.</li>
+<li>Reconstrua e suba:</li>
+</ol>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">docker compose build app
+docker compose up -d app
+</code></pre>
+    </div>
+<ol start="4">
+<li>Acompanhe o start:</li>
+</ol>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">docker compose logs -f app
+</code></pre>
+    </div>
+<ol start="5">
+<li>Valide:<ul>
+<li><code>/healthz</code>;</li>
+<li>login com MFA;</li>
+<li>uma página de docs;</li>
+<li><code>GET /api/audit/verify</code>;</li>
+<li>uma operação de leitura e uma de escrita em ambiente de teste.</li>
+</ul>
+</li>
+</ol>
+<p>As migrações são idempotentes (<code>CREATE TABLE IF NOT EXISTS</code>, <code>CREATE OR REPLACE FUNCTION</code>). Ainda assim, mudanças destrutivas exigem janela e backup.</p>
+<h3 id="rollback" class="anchor-heading"><a class="anchor-link" href="#rollback" aria-label="Link direto para Rollback">#</a>Rollback</h3>
+<p>Não há pipeline de CI/CD nem imagem versionada por tag no MVP. O rollback é operacional:</p>
+<ol>
+<li>pare o app;</li>
+<li>restaure a versão anterior do código;</li>
+<li>restaure o banco, se o schema mudou;</li>
+<li>reconstrua a imagem;</li>
+<li>valide a hash chain e o login.</li>
+</ol>
+<p>Guarde o CSV de auditoria antes de qualquer rollback com restauração de banco.</p>
+<h2 id="jobs" class="anchor-heading"><a class="anchor-link" href="#jobs" aria-label="Link direto para Jobs">#</a>Jobs</h2>
+<p>Os jobs rodam no fuso <code>America/Sao_Paulo</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>Job</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>06:00</td>
+<td>TTL</td>
+<td>Suspende identidades ativas com <code>valid_until</code> vencido</td>
+</tr>
+<tr>
+<td>06:15</td>
+<td>Órfãos</td>
+<td>Identifica e audita contas órfãs; não suspende sozinho</td>
+</tr>
+<tr>
+<td>06:30</td>
+<td>SLA D+7</td>
+<td>Suspende pendentes da campanha após o marco</td>
+</tr>
+</tbody></table></div>
+<p>Para desabilitar temporariamente: <code>JOBS_ENABLED=false</code>. Use com cautela; o TTL deixa de ser aplicado automaticamente.</p>
+<h2 id="backup" class="anchor-heading"><a class="anchor-link" href="#backup" aria-label="Link direto para Backup">#</a>Backup</h2>
+<p>O container <code>backup</code> executa um loop diário:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">pg_dump -&gt; gzip -&gt; /backups/minijohnson-AAAAmmdd-HHMMSS.sql.gz
+find /backups -mtime +14 -delete
+</code></pre>
+    </div>
+<p>Boas práticas:</p>
+<ul>
+<li>monitore espaço em disco;</li>
+<li>valide o gzip (<code>gzip -t</code>);</li>
+<li>confira o tamanho dos arquivos (um dump vazio é sinal de falha);</li>
+<li>teste a restauração em ambiente separado;</li>
+<li>copie o dump para fora do host (fase 2, mas recomendado desde já);</li>
+<li>registre a data do último backup testado.</li>
+</ul>
+<h3 id="restauracao" class="anchor-heading"><a class="anchor-link" href="#restauracao" aria-label="Link direto para Restauração">#</a>Restauração</h3>
+<p>Procedimento geral:</p>
+<ol>
+<li>Avise os usuários e pare o app para evitar escritas.</li>
+<li>Guarde um CSV da auditoria atual, se possível.</li>
+<li>Descomprima o dump e restaure no banco.</li>
+<li>Suba o app.</li>
+<li>Verifique <code>/healthz</code>, login, dados e hash chain.</li>
+<li>Exporte um novo CSV.</li>
+</ol>
+<p>A seed não sobrescreve um banco populado sem confirmação explícita. Ainda assim, a restauração é destrutiva para os dados posteriores ao dump.</p>
+<div class="callout callout-warning">
+<p><strong>Backup não testado não é backup.</strong> A retenção de 14 dias é local. Perda do host, ransomware ou corrupção do volume podem atingir o banco e os backups. A cópia off-site e o WORM são prioridades da fase 2.</p>
+</div><h2 id="diagnostico" class="anchor-heading"><a class="anchor-link" href="#diagnostico" aria-label="Link direto para Diagnóstico">#</a>Diagnóstico</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Verifique</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>502</code> no domínio</td>
+<td><code>docker compose ps</code>, logs do app, túnel</td>
+<td>Suba o app; confira a origem do túnel</td>
+</tr>
+<tr>
+<td><code>/healthz</code> falha</td>
+<td>processo, porta, logs</td>
+<td>Reinicie o app; veja o erro de inicialização</td>
+</tr>
+<tr>
+<td>Login em loop</td>
+<td><code>COOKIE_SECURE</code>, <code>APP_ORIGIN</code>, HTTPS</td>
+<td>Ajuste a origem e o cookie</td>
+</tr>
+<tr>
+<td><code>UNAUTHENTICATED</code> constante</td>
+<td>expiração, relógio, cookie</td>
+<td>Faça login; confira o horário do host</td>
+</tr>
+<tr>
+<td>TOTP inválido</td>
+<td>relógio do celular, segredo</td>
+<td>Sincronize o relógio; reconfigura o autenticador</td>
+</tr>
+<tr>
+<td>Banco unhealthy</td>
+<td>volume, senha, logs do <code>db</code></td>
+<td>Confira <code>POSTGRES_PASSWORD</code> e espaço</td>
+</tr>
+<tr>
+<td>429</td>
+<td>rate limit</td>
+<td>Aguarde a janela; revise automação</td>
+</tr>
+<tr>
+<td>Hash chain inválida</td>
+<td>restauração, alteração manual</td>
+<td>Investigue; preserve o CSV; não “conserte” o passado</td>
+</tr>
+<tr>
+<td>Backup vazio</td>
+<td>logs do <code>backup</code>, permissões</td>
+<td>Corrija e gere um dump manual</td>
+</tr>
+</tbody></table></div>
+<h3 id="logs" class="anchor-heading"><a class="anchor-link" href="#logs" aria-label="Link direto para Logs">#</a>Logs</h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">bash</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-bash">docker compose ps
+docker compose logs -f app
+docker compose logs -f db
+docker compose logs -f backup
+</code></pre>
+    </div>
+<p>Em produção, <code>disableRequestLogging</code> reduz o ruído. Erros 500 são registrados no log do app, mas a resposta ao cliente é genérica.</p>
+<h2 id="seguranca-operacional" class="anchor-heading"><a class="anchor-link" href="#seguranca-operacional" aria-label="Link direto para Segurança operacional">#</a>Segurança operacional</h2>
+<ul>
+<li>Mantenha o <code>.env</code> com permissão <code>600</code>.</li>
+<li>Não publique a porta do banco.</li>
+<li>Restrinja a porta do app à rede do túnel.</li>
+<li>Use firewall no host.</li>
+<li>Rotacione <code>TOTP_ENCRYPTION_KEY</code> com procedimento de reencriptação (fase 2) ou recadastre os TOTPs.</li>
+<li>Conclua o bootstrap administrativo e desative o mecanismo de setup.</li>
+<li>Mantenha <code>DEMO_HINTS=false</code>.</li>
+<li>Remova o Quick Tunnel de fallback quando o túnel definitivo estiver estável.</li>
+<li>Monitore disco, CPU e memória.</li>
+<li>Atualize dependências com revisão e teste.</li>
+<li>Faça backup antes de atualizar.</li>
+<li>Verifique a hash chain após mudanças.</li>
+</ul>
+<h2 id="reset-da-demonstracao" class="anchor-heading"><a class="anchor-link" href="#reset-da-demonstracao" aria-label="Link direto para Reset da demonstração">#</a>Reset da demonstração</h2>
+<p>A restauração da seed é um procedimento <strong>destrutivo</strong> e não está disponível como botão na interface de produção. Ela deve ser executada apenas pelo operador, com backup, confirmação explícita e ciência de que usuários, solicitações, identidades e auditoria serão recriados.</p>
+<p>Em produção, o modo <code>production</code> e a trava <code>ALLOW_DESTRUCTIVE_SEED</code> impedem recriações acidentais. O procedimento detalhado fica na documentação operacional interna, não neste portal público.</p>
+<h2 id="checklist-de-go-live" class="anchor-heading"><a class="anchor-link" href="#checklist-de-go-live" aria-label="Link direto para Checklist de go-live">#</a>Checklist de go-live</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <code>.env</code> completo e protegido.</li>
+<li><input disabled="" type="checkbox"> <code>NODE_ENV=production</code>, <code>APP_MODE=production</code>.</li>
+<li><input disabled="" type="checkbox"> <code>TOTP_ENCRYPTION_KEY</code> e <code>POSTGRES_PASSWORD</code> fortes.</li>
+<li><input disabled="" type="checkbox"> <code>COOKIE_SECURE=true</code> e <code>APP_ORIGIN</code> exato.</li>
+<li><input disabled="" type="checkbox"> <code>DEMO_HINTS=false</code>; bootstrap administrativo concluído e desativado.</li>
+<li><input disabled="" type="checkbox"> App atrás de HTTPS, com HSTS e CSP.</li>
+<li><input disabled="" type="checkbox"> Porta do app restrita; banco sem porta pública.</li>
+<li><input disabled="" type="checkbox"> <code>/healthz</code> saudável.</li>
+<li><input disabled="" type="checkbox"> Login com TOTP validado.</li>
+<li><input disabled="" type="checkbox"> Portal <code>/docs/</code> validado.</li>
+<li><input disabled="" type="checkbox"> Hash chain verificada.</li>
+<li><input disabled="" type="checkbox"> Backup gerado, comprimido e testado.</li>
+<li><input disabled="" type="checkbox"> CSV exportado e guardado.</li>
+<li><input disabled="" type="checkbox"> Jobs habilitados.</li>
+<li><input disabled="" type="checkbox"> Túnel definitivo ativo; Quick Tunnel desativado.</li>
+<li><input disabled="" type="checkbox"> Runbook e contatos de incidente definidos.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+<li><a href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/arquitetura-seguranca/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Arquitetura e segurança</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/faq/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Perguntas frequentes</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#pre-requisitos">Pré-requisitos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#variaveis-de-ambiente">Variáveis de ambiente</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#primeiro-deploy">Primeiro deploy</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#servicos-do-compose">Serviços do Compose</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#atualizacao">Atualização</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#rollback">Rollback</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#jobs">Jobs</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#backup">Backup</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#restauracao">Restauração</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#diagnostico">Diagnóstico</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#logs">Logs</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#seguranca-operacional">Segurança operacional</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#reset-da-demonstracao">Reset da demonstração</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#checklist-de-go-live">Checklist de go-live</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

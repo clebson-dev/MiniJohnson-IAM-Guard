@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Como criar uma solicitação, aprovar nas etapas de proprietário e CISO e acompanhar o provisionamento." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Solicitações e aprovações — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Como criar uma solicitação, aprovar nas etapas de proprietário e CISO e acompanhar o provisionamento." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/guia-solicitacoes/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/guia-solicitacoes/" />
+  <title>Solicitações e aprovações — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="guia-solicitacoes">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/guia-solicitacoes/" aria-current="page">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Guias</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Solicitações e aprovações</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Solicitações e aprovações</h1>
+          <p class="doc-page-description">Como criar uma solicitação, aprovar nas etapas de proprietário e CISO e acompanhar o provisionamento.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>5 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Este guia cobre o caminho completo de uma solicitação de acesso: criação, aprovação do proprietário, aprovação do CISO para acesso privilegiado, rejeição e provisionamento. O fluxo é o mesmo na interface e na API; a diferença é o canal.</p>
+<h2 id="antes-de-comecar" class="anchor-heading"><a class="anchor-link" href="#antes-de-comecar" aria-label="Link direto para Antes de começar">#</a>Antes de começar</h2>
+<p>Confirme:</p>
+<ul>
+<li>o <strong>fornecedor</strong> e o <strong>sistema</strong> existem no inventário;</li>
+<li>a <strong>data de término do contrato</strong> está no futuro;</li>
+<li>o <strong>proprietário interno</strong> é quem responde pela necessidade de negócio;</li>
+<li>você não é o proprietário da própria solicitação;</li>
+<li>a permissão pedida é a mínima necessária.</li>
+</ul>
+<p>Quem pode criar: <code>ADMIN</code>, <code>SPONSOR</code> e <code>IAM_ANALYST</code>. Quem aprova: o proprietário (<code>APPROVER</code>), <code>ADMIN</code> como contingência e <code>CISO</code> na etapa privilegiada.</p>
+<h2 id="criar-uma-solicitacao" class="anchor-heading"><a class="anchor-link" href="#criar-uma-solicitacao" aria-label="Link direto para Criar uma solicitação">#</a>Criar uma solicitação</h2>
+<ol>
+<li>Entre na plataforma com MFA.</li>
+<li>Clique em <strong>Nova Solicitação (Jira)</strong> no cabeçalho.</li>
+<li>Preencha os campos.</li>
+<li>Revise a indicação de acesso privilegiado.</li>
+<li>Envie.</li>
+</ol>
+<h3 id="campos-e-validacoes" class="anchor-heading"><a class="anchor-link" href="#campos-e-validacoes" aria-label="Link direto para Campos e validações">#</a>Campos e validações</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Regra</th>
+<th>Erro se falhar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nome da identidade</td>
+<td>3 a 160 caracteres</td>
+<td><code>VALIDATION</code></td>
+</tr>
+<tr>
+<td>Fornecedor</td>
+<td>UUID existente</td>
+<td><code>INVALID_REFERENCE</code></td>
+</tr>
+<tr>
+<td>Sistema</td>
+<td>UUID existente</td>
+<td><code>INVALID_REFERENCE</code></td>
+</tr>
+<tr>
+<td>Permissão</td>
+<td>3 a 200 caracteres</td>
+<td><code>VALIDATION</code></td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>10 a 2.000 caracteres</td>
+<td><code>VALIDATION</code></td>
+</tr>
+<tr>
+<td>Fim do contrato</td>
+<td>Data <code>AAAA-MM-DD</code> futura</td>
+<td><code>CONTRACT_END</code></td>
+</tr>
+<tr>
+<td>Proprietário</td>
+<td>Usuário ativo, diferente do solicitante</td>
+<td><code>SOD_VIOLATION</code> / <code>INVALID_REFERENCE</code></td>
+</tr>
+<tr>
+<td>Privilegiado</td>
+<td>Booleano opcional; também detectado pela permissão</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>O ticket é gerado automaticamente no padrão <code>JIRA-5xxx</code>, e a solicitação nasce com status <code>Pendente</code>.</p>
+<h3 id="como-o-privilegio-e-detectado" class="anchor-heading"><a class="anchor-link" href="#como-o-privilegio-e-detectado" aria-label="Link direto para Como o privilégio é detectado">#</a>Como o privilégio é detectado</h3>
+<p>A solicitação é privilegiada se:</p>
+<ul>
+<li>a caixa “acesso privilegiado” estiver marcada; <strong>ou</strong></li>
+<li>a permissão contiver <code>admin</code>, <code>root</code>, <code>global</code>, <code>privilegiad</code> ou <code>superuser</code> (sem diferenciar maiúsculas e minúsculas).</li>
+</ul>
+<p>A detecção textual é uma salvaguarda, não um catálogo de entitlements. Se a permissão for ambígua, marque a caixa manualmente.</p>
+<h2 id="aprovar-como-proprietario" class="anchor-heading"><a class="anchor-link" href="#aprovar-como-proprietario" aria-label="Link direto para Aprovar como proprietário">#</a>Aprovar como proprietário</h2>
+<ol>
+<li>Abra <strong>Campanha de Recertificação</strong>.</li>
+<li>Localize a solicitação na fila de aprovações.</li>
+<li>Confira fornecedor, sistema, permissão, justificativa, contrato e solicitante.</li>
+<li>Clique em <strong>Aprovar</strong>.</li>
+<li>Registre a justificativa (mínimo de 5 caracteres).</li>
+</ol>
+<p>O backend verifica:</p>
+<ul>
+<li>a solicitação existe e não está concluída;</li>
+<li>o aprovador não é o solicitante;</li>
+<li>a etapa pendente é a do proprietário;</li>
+<li>o aprovador é o proprietário ou um <code>ADMIN</code>.</li>
+</ul>
+<p>Se a solicitação for privilegiada, após a aprovação do proprietário a interface mostra <strong>“Aguardando CISO”</strong>. O status do registro continua <code>Pendente</code>; a etapa é inferida pelo histórico de aprovações.</p>
+<h2 id="aprovar-como-ciso" class="anchor-heading"><a class="anchor-link" href="#aprovar-como-ciso" aria-label="Link direto para Aprovar como CISO">#</a>Aprovar como CISO</h2>
+<ol>
+<li>Confirme que a etapa do proprietário já foi registrada.</li>
+<li>Revise o contexto e a justificativa.</li>
+<li>Clique em <strong>Aprovar (CISO)</strong>.</li>
+<li>Registre a justificativa.</li>
+</ol>
+<p>Somente <code>CISO</code> ou <code>ADMIN</code> podem registrar essa etapa. Um <code>APPROVER</code> que tenta aprovar a etapa CISO recebe <code>CISO_REQUIRED</code>.</p>
+<p>Quando a última aprovação exigida é registrada, o provisionamento acontece na mesma transação. A resposta inclui <code>fullyApproved: true</code>, o <code>identityId</code> criado e a solicitação atualizada como <code>Provisionada</code>.</p>
+<h2 id="rejeitar" class="anchor-heading"><a class="anchor-link" href="#rejeitar" aria-label="Link direto para Rejeitar">#</a>Rejeitar</h2>
+<p>A rejeição encerra a solicitação sem provisionar:</p>
+<ol>
+<li>Localize a solicitação.</li>
+<li>Clique em <strong>Rejeitar</strong>.</li>
+<li>Informe o motivo (mínimo de 5 caracteres).</li>
+</ol>
+<p>Regras:</p>
+<ul>
+<li>na etapa do proprietário, somente o proprietário ou <code>ADMIN</code> rejeita;</li>
+<li>na etapa CISO, somente <code>CISO</code> ou <code>ADMIN</code> rejeita;</li>
+<li>o solicitante não pode rejeitar a própria solicitação;</li>
+<li>solicitações já concluídas retornam <code>REQUEST_CLOSED</code>.</li>
+</ul>
+<p>A solicitação vai para <code>Rejeitada</code> e o evento <code>REQUEST_REJECTED</code> é auditado.</p>
+<h2 id="o-que-o-provisionamento-cria" class="anchor-heading"><a class="anchor-link" href="#o-que-o-provisionamento-cria" aria-label="Link direto para O que o provisionamento cria">#</a>O que o provisionamento cria</h2>
+<p>Quando a solicitação é totalmente aprovada:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artefato</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Contrato</td>
+<td><code>CT-&lt;ticket&gt;</code>, início hoje, fim informado na solicitação</td>
+</tr>
+<tr>
+<td>Identidade</td>
+<td>Próximo <code>ID-00N</code>, status <code>Ativo</code>, decisão <code>Pendente</code></td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Menor valor entre fim do contrato e hoje + 90 dias</td>
+</tr>
+<tr>
+<td>Permissão</td>
+<td>A solicitada, com controles de menor privilégio</td>
+</tr>
+<tr>
+<td>Campanha</td>
+<td><code>CAMP-Q4-2026</code></td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td><code>IDENTITY_PROVISIONED</code> com TTL, conectores e modo dry-run</td>
+</tr>
+<tr>
+<td>Solicitação</td>
+<td><code>Provisionada</code> + vínculo com a identidade</td>
+</tr>
+</tbody></table></div>
+<p>O provisionamento não chama Entra ID nem PAM de verdade. Ele registra a intenção, o contrato, o TTL e a evidência.</p>
+<h2 id="exemplo-completo-acesso-privilegiado" class="anchor-heading"><a class="anchor-link" href="#exemplo-completo-acesso-privilegiado" aria-label="Link direto para Exemplo completo: acesso privilegiado">#</a>Exemplo completo: acesso privilegiado</h2>
+<p><strong>Cenário:</strong> <code>REQ-2026-002</code> — Priscila Nunes (DBA), TechNova, PAM, permissão <code>Admin Temporário DB (JIT)</code>, proprietária Mariana Costa, solicitante Clebson Johnson.</p>
+<ol>
+<li><strong>Clebson (SPONSOR)</strong> cria a solicitação. O sistema detecta <code>Admin</code> na permissão e marca <code>privileged=true</code>.</li>
+<li><strong>Mariana (APPROVER e proprietária)</strong> aprova a etapa <code>OWNER</code>. A solicitação continua <code>Pendente</code>, agora aguardando CISO.</li>
+<li><strong>Carlos (CISO)</strong> aprova a etapa <code>CISO</code>.</li>
+<li>O sistema provisiona:<ul>
+<li>contrato <code>CT-JIRA-5121</code>;</li>
+<li>próxima identidade livre (<code>ID-008</code> na seed);</li>
+<li>TTL limitado ao fim do contrato ou a 90 dias;</li>
+<li>status <code>Ativo</code>, decisão <code>Pendente</code>;</li>
+<li>evento <code>IDENTITY_PROVISIONED</code>.</li>
+</ul>
+</li>
+<li>A solicitação vira <code>Provisionada</code> e aparece na campanha.</li>
+</ol>
+<p>Se Mariana tentasse fazer a segunda aprovação, receberia <code>CISO_REQUIRED</code>. Se Clebson tentasse aprovar a própria solicitação, receberia <code>SOD_VIOLATION</code>.</p>
+<p><strong>Regra de privilégio estendida (recertificação):</strong> qualquer decisão sobre uma identidade com permissão privilegiada — Manter, Reduzir ou Revogar — exige o CISO ou o ADMIN. O proprietário sozinho não pode decidir sobre privilégio, nem mesmo para reduzir ou revogar.</p>
+<h2 id="acompanhar-o-estado" class="anchor-heading"><a class="anchor-link" href="#acompanhar-o-estado" aria-label="Link direto para Acompanhar o estado">#</a>Acompanhar o estado</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Onde olhar</th>
+<th>O que mostra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lista de aprovações</td>
+<td>Etapas <code>OWNER</code> e <code>CISO</code>, decisores, justificativas e datas</td>
+</tr>
+<tr>
+<td>Status da solicitação</td>
+<td><code>Pendente</code>, <code>Provisionada</code> ou <code>Rejeitada</code></td>
+</tr>
+<tr>
+<td>Identidade provisionada</td>
+<td>Status, TTL, dono, risco e recomendação</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td><code>REQUEST_CREATED</code>, <code>APPROVAL_STAGE</code>, <code>REQUEST_APPROVED</code>, <code>IDENTITY_PROVISIONED</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="erros-comuns" class="anchor-heading"><a class="anchor-link" href="#erros-comuns" aria-label="Link direto para Erros comuns">#</a>Erros comuns</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Causa</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SOD_VIOLATION</code></td>
+<td>Solicitante tentou aprovar ou rejeitar a própria solicitação</td>
+<td>Peça a outro aprovador</td>
+</tr>
+<tr>
+<td><code>NOT_OWNER</code></td>
+<td><code>APPROVER</code> não é o proprietário da etapa</td>
+<td>Use o proprietário correto</td>
+</tr>
+<tr>
+<td><code>CISO_REQUIRED</code></td>
+<td>Etapa privilegiada tentada por quem não é CISO/ADMIN</td>
+<td>Solicite a aprovação do CISO</td>
+</tr>
+<tr>
+<td><code>ALREADY_APPROVED</code></td>
+<td>Todas as etapas já foram registradas</td>
+<td>A solicitação já foi provisionada</td>
+</tr>
+<tr>
+<td><code>REQUEST_CLOSED</code></td>
+<td>Solicitação rejeitada ou já provisionada</td>
+<td>Crie uma nova solicitação</td>
+</tr>
+<tr>
+<td><code>CONTRACT_END</code></td>
+<td>Data ausente, inválida ou passada</td>
+<td>Informe uma data futura</td>
+</tr>
+<tr>
+<td><code>INVALID_REFERENCE</code></td>
+<td>Fornecedor, sistema ou proprietário inexistente</td>
+<td>Atualize a página e selecione novamente</td>
+</tr>
+</tbody></table></div>
+<h2 id="checklist" class="anchor-heading"><a class="anchor-link" href="#checklist" aria-label="Link direto para Checklist">#</a>Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> A permissão é a mínima necessária.</li>
+<li><input disabled="" type="checkbox"> O fim do contrato é real e está no futuro.</li>
+<li><input disabled="" type="checkbox"> O proprietário é quem responde pelo sistema.</li>
+<li><input disabled="" type="checkbox"> O solicitante não é o aprovador.</li>
+<li><input disabled="" type="checkbox"> O acesso privilegiado está marcado ou é detectável pela permissão.</li>
+<li><input disabled="" type="checkbox"> A justificativa explica a necessidade de negócio.</li>
+<li><input disabled="" type="checkbox"> A aprovação CISO foi registrada quando exigida.</li>
+<li><input disabled="" type="checkbox"> A identidade provisionada aparece com TTL e recomendação.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+<li><a href="/docs/ciclo-vida/">Ciclo de vida</a></li>
+<li><a href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+<li><a href="/docs/api/">API REST</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/auditoria/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Auditoria e evidências</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/guia-recertificacao/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Recertificação e exceções</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#antes-de-comecar">Antes de começar</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#criar-uma-solicitacao">Criar uma solicitação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#campos-e-validacoes">Campos e validações</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#como-o-privilegio-e-detectado">Como o privilégio é detectado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#aprovar-como-proprietario">Aprovar como proprietário</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#aprovar-como-ciso">Aprovar como CISO</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#rejeitar">Rejeitar</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-provisionamento-cria">O que o provisionamento cria</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exemplo-completo-acesso-privilegiado">Exemplo completo: acesso privilegiado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#acompanhar-o-estado">Acompanhar o estado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#erros-comuns">Erros comuns</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#checklist">Checklist</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tabelas, relacionamentos, enums de status, convenções de ID e rastreabilidade." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Dados e status — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Tabelas, relacionamentos, enums de status, convenções de ID e rastreabilidade." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/dados-status/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/dados-status/" />
+  <title>Dados e status — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="dados-status">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link active" href="/docs/dados-status/" aria-current="page">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Referência</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Dados e status</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Dados e status</h1>
+          <p class="doc-page-description">Tabelas, relacionamentos, enums de status, convenções de ID e rastreabilidade.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Esta página descreve o modelo de dados do MVP, as convenções de identificadores e os estados que a interface e as APIs usam. O schema é aplicado por <code>server/schema.sql</code> de forma idempotente; o seed cria a base de demonstração.</p>
+<h2 id="visao-geral" class="anchor-heading"><a class="anchor-link" href="#visao-geral" aria-label="Link direto para Visão geral">#</a>Visão geral</h2>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">users ──┬── sessions
+        ├── systems (owner)
+        ├── identities (owner)
+        ├── requests (requester / owner)
+        └── approvals
+
+vendors ──┬── contracts ──── identities
+          └── requests
+
+systems ───── identities
+          └── requests
+
+campaigns ─── identities
+
+requests ─── approvals
+         └── identities (provisionada)
+
+identities ─── abac_evaluations
+           └── audit_log
+
+audit_log (append-only, hash chain)
+app_meta (metadados de schema/seed)
+</code></pre>
+    </div>
+<h2 id="tabelas" class="anchor-heading"><a class="anchor-link" href="#tabelas" aria-label="Link direto para Tabelas">#</a>Tabelas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Papel</th>
+<th>Chave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>users</code></td>
+<td>Contas humanas da plataforma, com papel e TOTP</td>
+<td><code>uuid</code></td>
+</tr>
+<tr>
+<td><code>sessions</code></td>
+<td>Sessões opacas; guarda o hash do token</td>
+<td><code>token_hash</code></td>
+</tr>
+<tr>
+<td><code>vendors</code></td>
+<td>Fornecedores terceiros e seu tipo</td>
+<td><code>uuid</code></td>
+</tr>
+<tr>
+<td><code>contracts</code></td>
+<td>Contratos por fornecedor, com vigência e status</td>
+<td><code>uuid</code></td>
+</tr>
+<tr>
+<td><code>systems</code></td>
+<td>Sistemas internos, criticidade e proprietário</td>
+<td><code>uuid</code></td>
+</tr>
+<tr>
+<td><code>campaigns</code></td>
+<td>Campanhas de recertificação e marcos de SLA</td>
+<td><code>text</code></td>
+</tr>
+<tr>
+<td><code>identities</code></td>
+<td>Identidades humanas e NHI</td>
+<td><code>text</code> (<code>ID-00N</code>)</td>
+</tr>
+<tr>
+<td><code>requests</code></td>
+<td>Solicitações de acesso e ticket Jira</td>
+<td><code>text</code> (<code>REQ-...</code>)</td>
+</tr>
+<tr>
+<td><code>approvals</code></td>
+<td>Etapas <code>OWNER</code> e <code>CISO</code> de cada solicitação</td>
+<td><code>bigserial</code></td>
+</tr>
+<tr>
+<td><code>abac_evaluations</code></td>
+<td>Avaliações ABAC persistidas</td>
+<td><code>bigserial</code></td>
+</tr>
+<tr>
+<td><code>audit_log</code></td>
+<td>Trilha append-only com hash chain</td>
+<td><code>bigserial</code></td>
+</tr>
+<tr>
+<td><code>app_meta</code></td>
+<td>Versão do schema e metadados do seed</td>
+<td><code>text</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="users" class="anchor-heading"><a class="anchor-link" href="#users" aria-label="Link direto para users">#</a><code>users</code></h3>
+<p>Campos principais: <code>name</code>, <code>email</code> (único), <code>password_hash</code>, <code>role</code>, <code>title</code>, <code>totp_secret</code>, <code>totp_enabled</code>, <code>disabled</code>, <code>created_at</code>.</p>
+<p>O hash de senha usa <strong>Argon2id</strong> com memória de 19.456 KiB, 2 iterações e paralelismo 1. O segredo TOTP é cifrado com AES-256-GCM antes de ser gravado.</p>
+<h3 id="sessions" class="anchor-heading"><a class="anchor-link" href="#sessions" aria-label="Link direto para sessions">#</a><code>sessions</code></h3>
+<p>O token opaco fica apenas no cookie; o banco guarda <code>sha256(token)</code> em <code>token_hash</code>. Campos: <code>user_id</code>, <code>created_at</code>, <code>expires_at</code>, <code>ip</code>, <code>user_agent</code>, <code>revoked_at</code>.</p>
+<p>A sessão padrão dura 8 horas (<code>SESSION_HOURS</code>). Sessões expiradas ou revogadas são rejeitadas na resolução. Não há job de limpeza agendado no MVP; a função de poda existe, mas não está no cron.</p>
+<h3 id="vendors-e-contracts" class="anchor-heading"><a class="anchor-link" href="#vendors-e-contracts" aria-label="Link direto para vendors e contracts">#</a><code>vendors</code> e <code>contracts</code></h3>
+<p><code>vendors</code> guarda nome, tipo e contato. <code>contracts</code> guarda fornecedor, código único, início, fim e status (<code>Ativo</code>, <code>Encerrado</code>, <code>Suspenso</code>).</p>
+<p>O status do contrato e a data de fim alimentam:</p>
+<ul>
+<li>o TTL do provisionamento;</li>
+<li>a classificação de órfãos;</li>
+<li>o evento de fim de contrato;</li>
+<li>o texto de status exibido na identidade.</li>
+</ul>
+<h3 id="systems" class="anchor-heading"><a class="anchor-link" href="#systems" aria-label="Link direto para systems">#</a><code>systems</code></h3>
+<p>Nome, descrição, criticidade (<code>Baixa</code>, <code>Média</code>, <code>Alta</code>, <code>Crítica</code>) e proprietário (<code>owner_id</code>). O proprietário do sistema é o candidato natural a aprovador da identidade.</p>
+<h3 id="identities" class="anchor-heading"><a class="anchor-link" href="#identities" aria-label="Link direto para identities">#</a><code>identities</code></h3>
+<p>É a tabela central. Campos relevantes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code> / <code>code</code></td>
+<td><code>ID-001</code>...</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Nome da pessoa ou serviço</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Tipo do terceiro, copiado do fornecedor</td>
+</tr>
+<tr>
+<td><code>permission</code></td>
+<td>Permissão atual</td>
+</tr>
+<tr>
+<td><code>previous_permission</code></td>
+<td>Permissão anterior após uma redução</td>
+</tr>
+<tr>
+<td><code>controls</code></td>
+<td>Descrição dos controles aplicados</td>
+</tr>
+<tr>
+<td><code>owner_id</code></td>
+<td>Proprietário interno</td>
+</tr>
+<tr>
+<td><code>contract_id</code></td>
+<td>Contrato associado</td>
+</tr>
+<tr>
+<td><code>last_login_at</code></td>
+<td>Telemetria de último acesso</td>
+</tr>
+<tr>
+<td><code>mfa</code> / <code>pam_jit</code> / <code>is_nhi</code></td>
+<td>Atributos de controle</td>
+</tr>
+<tr>
+<td><code>risk</code></td>
+<td>Risco atual</td>
+</tr>
+<tr>
+<td><code>ai_recommendation</code> / <code>ai_reason</code></td>
+<td>Recomendação do agente e motivo</td>
+</tr>
+<tr>
+<td><code>decision</code> / <code>decision_*</code></td>
+<td>Decisão humana, prazo, justificativa, evidência e autor</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Estado operacional</td>
+</tr>
+<tr>
+<td><code>valid_from</code> / <code>valid_until</code></td>
+<td>Janela de validade (TTL)</td>
+</tr>
+<tr>
+<td><code>campaign_id</code></td>
+<td>Campanha de recertificação</td>
+</tr>
+</tbody></table></div>
+<h3 id="requests" class="anchor-heading"><a class="anchor-link" href="#requests" aria-label="Link direto para requests">#</a><code>requests</code></h3>
+<p>Guarda a solicitação e o ticket. Campos: <code>requester_id</code>, <code>identity_name</code>, <code>vendor_id</code>, <code>system_id</code>, <code>type</code>, <code>permission</code>, <code>justification</code>, <code>contract_end_date</code>, <code>owner_id</code>, <code>privileged</code>, <code>status</code>, <code>provisioned_identity_id</code>, timestamps.</p>
+<p>O <code>type</code> é copiado do fornecedor no momento da criação. O ticket é único (<code>JIRA-5xxx</code>).</p>
+<h3 id="approvals" class="anchor-heading"><a class="anchor-link" href="#approvals" aria-label="Link direto para approvals">#</a><code>approvals</code></h3>
+<p>Cada linha registra uma etapa:</p>
+<ul>
+<li><code>stage</code>: <code>OWNER</code> ou <code>CISO</code>;</li>
+<li><code>decision</code>: <code>Aprovado</code> ou <code>Rejeitado</code>;</li>
+<li><code>approver_id</code>, <code>justification</code>, <code>created_at</code>.</li>
+</ul>
+<p>A existência de uma aprovação <code>OWNER</code> é o que libera a etapa CISO. A existência das duas (quando privilegiada) é o que libera o provisionamento.</p>
+<h3 id="abac-evaluations" class="anchor-heading"><a class="anchor-link" href="#abac-evaluations" aria-label="Link direto para abac_evaluations">#</a><code>abac_evaluations</code></h3>
+<p>Guarda <code>identity_id</code> (opcional), <code>actor_id</code>, <code>attributes</code> (JSONB), <code>decision</code>, <code>reason</code> e <code>created_at</code>. É o histórico do simulador e das avaliações persistidas.</p>
+<h3 id="audit-log" class="anchor-heading"><a class="anchor-link" href="#audit-log" aria-label="Link direto para audit_log">#</a><code>audit_log</code></h3>
+<p>Trilha append-only com <code>event_type</code>, rótulos de identidade e ator, ação, justificativa, evidência, <code>payload</code> JSONB, <code>prev_hash</code> e <code>hash</code>.</p>
+<p>Um trigger bloqueia <code>UPDATE</code> e <code>DELETE</code>. A inserção usa trava de advisory para manter a cadeia serializada.</p>
+<h3 id="app-meta" class="anchor-heading"><a class="anchor-link" href="#app-meta" aria-label="Link direto para app_meta">#</a><code>app_meta</code></h3>
+<p>Metadados chave-valor: <code>schema_version</code>, <code>seed_version</code>, <code>demo_seed_at</code>. O schema atual é <code>2026.12.1</code>.</p>
+<h2 id="enums-e-estados" class="anchor-heading"><a class="anchor-link" href="#enums-e-estados" aria-label="Link direto para Enums e estados">#</a>Enums e estados</h2>
+<h3 id="papeis-users-role" class="anchor-heading"><a class="anchor-link" href="#papeis-users-role" aria-label="Link direto para Papéis ( users.role )">#</a>Papéis (<code>users.role</code>)</h3>
+<p><code>ADMIN</code>, <code>SPONSOR</code>, <code>THIRD_PARTY</code>, <code>IAM_ANALYST</code>, <code>APPROVER</code>, <code>AUDITOR</code>, <code>CISO</code>.</p>
+<p><code>THIRD_PARTY</code> existe no schema, mas não é usado pela seed nem pelo fluxo atual.</p>
+<h3 id="status-de-contrato" class="anchor-heading"><a class="anchor-link" href="#status-de-contrato" aria-label="Link direto para Status de contrato">#</a>Status de contrato</h3>
+<p><code>Ativo</code>, <code>Encerrado</code>, <code>Suspenso</code>.</p>
+<h3 id="criticidade-de-sistema" class="anchor-heading"><a class="anchor-link" href="#criticidade-de-sistema" aria-label="Link direto para Criticidade de sistema">#</a>Criticidade de sistema</h3>
+<p><code>Baixa</code>, <code>Média</code>, <code>Alta</code>, <code>Crítica</code>.</p>
+<h3 id="status-de-campanha" class="anchor-heading"><a class="anchor-link" href="#status-de-campanha" aria-label="Link direto para Status de campanha">#</a>Status de campanha</h3>
+<p><code>Planejada</code>, <code>Em andamento</code>, <code>Concluída</code>, <code>Encerrada</code>.</p>
+<h3 id="status-de-identidade" class="anchor-heading"><a class="anchor-link" href="#status-de-identidade" aria-label="Link direto para Status de identidade">#</a>Status de identidade</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Significado</th>
+<th>Como chega</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ativo</code></td>
+<td>Acesso válido e dentro do TTL</td>
+<td>Provisionamento, decisão Manter/Reduzir</td>
+</tr>
+<tr>
+<td><code>Suspenso</code></td>
+<td>Bloqueado preventivamente</td>
+<td>Evento de ciclo, TTL, SLA</td>
+</tr>
+<tr>
+<td><code>Revogado</code></td>
+<td>Encerrado por decisão</td>
+<td>Decisão Revogar</td>
+</tr>
+<tr>
+<td><code>Expirado</code></td>
+<td>Reservado no schema</td>
+<td>O job atual grava <code>Suspenso</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="risco" class="anchor-heading"><a class="anchor-link" href="#risco" aria-label="Link direto para Risco">#</a>Risco</h3>
+<p><code>Baixo</code>, <code>Médio</code>, <code>Alto</code>, <code>Crítico</code>.</p>
+<h3 id="recomendacao-do-agente" class="anchor-heading"><a class="anchor-link" href="#recomendacao-do-agente" aria-label="Link direto para Recomendação do agente">#</a>Recomendação do agente</h3>
+<p><code>Manter</code>, <code>Reduzir</code>, <code>Revogar</code>.</p>
+<h3 id="decisao-de-recertificacao" class="anchor-heading"><a class="anchor-link" href="#decisao-de-recertificacao" aria-label="Link direto para Decisão de recertificação">#</a>Decisão de recertificação</h3>
+<p><code>Pendente</code>, <code>Manter</code>, <code>Reduzir</code>, <code>Revogar</code>.</p>
+<h3 id="status-de-solicitacao" class="anchor-heading"><a class="anchor-link" href="#status-de-solicitacao" aria-label="Link direto para Status de solicitação">#</a>Status de solicitação</h3>
+<p><code>Pendente</code>, <code>Aprovada</code>, <code>Rejeitada</code>, <code>Provisionada</code>, <code>Cancelada</code>.</p>
+<p>No fluxo atual:</p>
+<ul>
+<li><code>Pendente</code> cobre “aguardando proprietário” e “aguardando CISO”;</li>
+<li><code>Provisionada</code> é o sucesso;</li>
+<li><code>Rejeitada</code> é o encerramento sem provisionamento;</li>
+<li><code>Aprovada</code> e <code>Cancelada</code> são reservados e não usados.</li>
+</ul>
+<h3 id="etapas-e-decisoes-de-aprovacao" class="anchor-heading"><a class="anchor-link" href="#etapas-e-decisoes-de-aprovacao" aria-label="Link direto para Etapas e decisões de aprovação">#</a>Etapas e decisões de aprovação</h3>
+<p><code>stage</code>: <code>OWNER</code>, <code>CISO</code>.
+<code>decision</code>: <code>Aprovado</code>, <code>Rejeitado</code>.</p>
+<h2 id="convencoes-de-identificadores" class="anchor-heading"><a class="anchor-link" href="#convencoes-de-identificadores" aria-label="Link direto para Convenções de identificadores">#</a>Convenções de identificadores</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entidade</th>
+<th>Formato</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Usuário, fornecedor, sistema, contrato</td>
+<td>UUID</td>
+<td><code>00000000-...</code></td>
+</tr>
+<tr>
+<td>Identidade</td>
+<td><code>ID-00N</code></td>
+<td><code>ID-001</code></td>
+</tr>
+<tr>
+<td>Solicitação</td>
+<td><code>REQ-AAAA-00N</code></td>
+<td><code>REQ-2026-001</code></td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td><code>JIRA-5xxx</code></td>
+<td><code>JIRA-5120</code></td>
+</tr>
+<tr>
+<td>Campanha</td>
+<td><code>CAMP-Q4-2026</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Contrato de seed</td>
+<td><code>CT-2026-00N</code></td>
+<td><code>CT-2026-001</code></td>
+</tr>
+<tr>
+<td>Contrato provisionado</td>
+<td><code>CT-&lt;ticket&gt;</code></td>
+<td><code>CT-JIRA-5122</code></td>
+</tr>
+<tr>
+<td>Evento de auditoria</td>
+<td><code>bigserial</code></td>
+<td><code>1</code>, <code>2</code>, ...</td>
+</tr>
+</tbody></table></div>
+<p>Os IDs de identidade e solicitação são gerados com trava de concorrência e preenchimento com zeros. A sequência é legível para a banca e para o suporte.</p>
+<h2 id="baseline-da-seed" class="anchor-heading"><a class="anchor-link" href="#baseline-da-seed" aria-label="Link direto para Baseline da seed">#</a>Baseline da seed</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entidade</th>
+<th>Quantidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Usuários</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Fornecedores</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Tipos de terceiros</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Sistemas</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Contratos</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Campanhas</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Identidades</td>
+<td>7 (6 humanas + 1 NHI)</td>
+</tr>
+<tr>
+<td>Solicitações</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Aprovações</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Eventos de auditoria iniciais</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Avaliações ABAC</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>Depois de uma demonstração, os números mudam. A restauração da seed exige operação explícita e não está disponível como botão na interface de produção.</p>
+<h2 id="campos-derivados-na-api" class="anchor-heading"><a class="anchor-link" href="#campos-derivados-na-api" aria-label="Link direto para Campos derivados na API">#</a>Campos derivados na API</h2>
+<p>Alguns campos não existem no banco; são calculados para a interface:</p>
+<ul>
+<li><code>contractStatus</code> — “Ativo (até ...)” ou “Encerrado em ...”, a partir do contrato;</li>
+<li><code>lastLogin</code> — texto relativo (“Hoje”, “Há 3 dias”, “Nunca”);</li>
+<li><code>owner</code> — nome e cargo do proprietário;</li>
+<li><code>roleLabel</code> — rótulo legível do papel;</li>
+<li><code>deadline</code> — prazo textual da decisão;</li>
+<li><code>approvals</code> — histórico agregado por solicitação.</li>
+</ul>
+<p>Relatórios e integrações devem usar os campos persistidos, não os rótulos de exibição.</p>
+<h2 id="indices-e-integridade" class="anchor-heading"><a class="anchor-link" href="#indices-e-integridade" aria-label="Link direto para Índices e integridade">#</a>Índices e integridade</h2>
+<p>O schema cria índices para:</p>
+<ul>
+<li>sessões por usuário e expiração;</li>
+<li>identidades por campanha, status e proprietário;</li>
+<li>solicitações por status;</li>
+<li>aprovações por solicitação;</li>
+<li>auditoria por data e identidade.</li>
+</ul>
+<p>As chaves estrangeiras ligam identidades a fornecedores, sistemas, contratos e proprietários; solicitações a solicitante, fornecedor, sistema e proprietário; aprovações a solicitações e usuários.</p>
+<h2 id="retencao" class="anchor-heading"><a class="anchor-link" href="#retencao" aria-label="Link direto para Retenção">#</a>Retenção</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Retenção no MVP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Auditoria</td>
+<td>Sem expiração automática</td>
+</tr>
+<tr>
+<td>Sessões</td>
+<td>Expiração de 8h; sem poda agendada</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>14 dias locais</td>
+</tr>
+<tr>
+<td>Logs da interface</td>
+<td>400 eventos mais recentes</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Gerado sob demanda; guarde fora do host</td>
+</tr>
+</tbody></table></div>
+<p>A retenção formal, o WORM e a cópia off-site são fase 2.</p>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/api/">API REST</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+<li><a href="/docs/operacao/">Deploy e operação</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/api/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">API REST</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/arquitetura-seguranca/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Arquitetura e segurança</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#visao-geral">Visão geral</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#tabelas">Tabelas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#users">users</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sessions">sessions</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#vendors-e-contracts">vendors e contracts</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#systems">systems</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identities">identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#requests">requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#approvals">approvals</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#abac-evaluations">abac_evaluations</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#audit-log">audit_log</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#app-meta">app_meta</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#enums-e-estados">Enums e estados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#papeis-users-role">Papéis ( users.role )</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-contrato">Status de contrato</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#criticidade-de-sistema">Criticidade de sistema</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-campanha">Status de campanha</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-identidade">Status de identidade</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#risco">Risco</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#recomendacao-do-agente">Recomendação do agente</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#decisao-de-recertificacao">Decisão de recertificação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-solicitacao">Status de solicitação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#etapas-e-decisoes-de-aprovacao">Etapas e decisões de aprovação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#convencoes-de-identificadores">Convenções de identificadores</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#baseline-da-seed">Baseline da seed</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#campos-derivados-na-api">Campos derivados na API</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#indices-e-integridade">Índices e integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#retencao">Retenção</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

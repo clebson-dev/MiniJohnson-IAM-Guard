@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Como decidir na campanha, aplicar triagem de baixo risco, tratar órfãos e exportar evidências." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Recertificação e exceções — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Como decidir na campanha, aplicar triagem de baixo risco, tratar órfãos e exportar evidências." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/guia-recertificacao/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/guia-recertificacao/" />
+  <title>Recertificação e exceções — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="guia-recertificacao">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link active" href="/docs/guia-recertificacao/" aria-current="page">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Guias</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Recertificação e exceções</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Recertificação e exceções</h1>
+          <p class="doc-page-description">Como decidir na campanha, aplicar triagem de baixo risco, tratar órfãos e exportar evidências.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Este guia cobre a operação da campanha: revisar a fila, decidir com evidência, aplicar a triagem de baixo risco, tratar órfãos, simular o SLA e exportar a trilha. Ele foi escrito para quem vai operar a plataforma na banca e para quem precisa reproduzir o fluxo depois.</p>
+<h2 id="antes-de-decidir" class="anchor-heading"><a class="anchor-link" href="#antes-de-decidir" aria-label="Link direto para Antes de decidir">#</a>Antes de decidir</h2>
+<p>Confira:</p>
+<ul>
+<li>a identidade pertence à campanha <code>CAMP-Q4-2026</code>;</li>
+<li>o contrato está vigente e a data de término faz sentido;</li>
+<li>o último login e a permissão atual são compatíveis com a função;</li>
+<li>a recomendação do agente foi lida;</li>
+<li>você é o proprietário da identidade ou tem papel <code>CISO</code>/<code>ADMIN</code>;</li>
+<li>existe uma evidência real para a decisão.</li>
+</ul>
+<h2 id="a-fila-da-campanha" class="anchor-heading"><a class="anchor-link" href="#a-fila-da-campanha" aria-label="Link direto para A fila da campanha">#</a>A fila da campanha</h2>
+<p>A aba <strong>Campanha de Recertificação</strong> mostra:</p>
+<ul>
+<li>identidades com decisão <code>Pendente</code>;</li>
+<li>risco, recomendação e motivo do agente;</li>
+<li>contrato, sistema, permissão e proprietário;</li>
+<li>histórico de aprovações de solicitações;</li>
+<li>ações disponíveis para o seu papel.</li>
+</ul>
+<p>Filtros e ordenação são locais; não alteram o estado no servidor.</p>
+<h2 id="decidir" class="anchor-heading"><a class="anchor-link" href="#decidir" aria-label="Link direto para Decidir">#</a>Decidir</h2>
+<ol>
+<li>Abra a identidade.</li>
+<li>Leia a recomendação e o motivo.</li>
+<li>Compare com o contrato e o uso.</li>
+<li>Escolha <strong>Manter</strong>, <strong>Reduzir</strong> ou <strong>Revogar</strong>.</li>
+<li>Informe o prazo, a justificativa e a evidência.</li>
+<li>Confirme.</li>
+</ol>
+<h3 id="campos-da-decisao" class="anchor-heading"><a class="anchor-link" href="#campos-da-decisao" aria-label="Link direto para Campos da decisão">#</a>Campos da decisão</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Regra</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ação</td>
+<td><code>Manter</code>, <code>Reduzir</code> ou <code>Revogar</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>2 a 120 caracteres</td>
+<td>Texto informativo; o TTL efetivo é calculado pelo backend</td>
+</tr>
+<tr>
+<td>Justificativa</td>
+<td>10 a 2.000 caracteres</td>
+<td>Explique o porquê, não repita a recomendação</td>
+</tr>
+<tr>
+<td>Evidência</td>
+<td>3 a 300 caracteres</td>
+<td>Ticket, log, contrato ou referência verificável</td>
+</tr>
+</tbody></table></div>
+<h3 id="efeitos" class="anchor-heading"><a class="anchor-link" href="#efeitos" aria-label="Link direto para Efeitos">#</a>Efeitos</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Status</th>
+<th>Permissão</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manter</td>
+<td><code>Ativo</code></td>
+<td>Mantida</td>
+<td>Hoje + 90 dias</td>
+</tr>
+<tr>
+<td>Reduzir</td>
+<td><code>Ativo</code></td>
+<td>Reduzida</td>
+<td>Hoje + 90 dias</td>
+</tr>
+<tr>
+<td>Revogar</td>
+<td><code>Revogado</code></td>
+<td>Mantida no histórico</td>
+<td>Hoje</td>
+</tr>
+</tbody></table></div>
+<p>A decisão é gravada em <code>identities</code> e auditada como <code>RECERTIFICATION_DECISION</code>, com permissão anterior, nova permissão, status e TTL.</p>
+<h2 id="regras-por-papel" class="anchor-heading"><a class="anchor-link" href="#regras-por-papel" aria-label="Link direto para Regras por papel">#</a>Regras por papel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Pode decidir?</th>
+<th>Restrições</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>APPROVER</code></td>
+<td>Sim, nas suas identidades</td>
+<td>Só é dono; qualquer decisão sobre privilégio exige CISO</td>
+</tr>
+<tr>
+<td><code>CISO</code></td>
+<td>Sim, em qualquer identidade</td>
+<td>Obrigatório para qualquer decisão sobre privilégio</td>
+</tr>
+<tr>
+<td><code>ADMIN</code></td>
+<td>Sim, em qualquer identidade</td>
+<td>Contingência operacional</td>
+</tr>
+<tr>
+<td><code>IAM_ANALYST</code></td>
+<td>Não na decisão formal</td>
+<td>Pode aplicar triagem de baixo risco</td>
+</tr>
+<tr>
+<td><code>AUDITOR</code></td>
+<td>Não</td>
+<td>Consulta, verifica e exporta</td>
+</tr>
+<tr>
+<td><code>SPONSOR</code></td>
+<td>Não</td>
+<td>Consulta o estado</td>
+</tr>
+</tbody></table></div>
+<h2 id="exemplos-de-decisao" class="anchor-heading"><a class="anchor-link" href="#exemplos-de-decisao" aria-label="Link direto para Exemplos de decisão">#</a>Exemplos de decisão</h2>
+<h3 id="id-002-reduzir-excesso-de-privilegio" class="anchor-heading"><a class="anchor-link" href="#id-002-reduzir-excesso-de-privilegio" aria-label="Link direto para ID-002 — reduzir excesso de privilégio">#</a>ID-002 — reduzir excesso de privilégio</h3>
+<p><strong>Contexto:</strong> Camila Duarte tem <code>Admin Financeiro + QA</code> no ERP, mas o uso observado é de QA. A recomendação é <code>Reduzir</code>, risco alto.</p>
+<p><strong>Decisão:</strong> Mariana Costa (proprietária) escolhe <strong>Reduzir</strong>, com evidência do ticket de revisão e justificativa de menor privilégio.</p>
+<p><strong>Resultado:</strong></p>
+<ul>
+<li>status <code>Ativo</code>;</li>
+<li>permissão <code>Operador Financeiro (somente leitura)</code>;</li>
+<li>permissão anterior preservada em <code>previous_permission</code>;</li>
+<li>TTL renovado por 90 dias;</li>
+<li>evento <code>RECERTIFICATION_DECISION</code> com <code>action: &quot;Reduzir&quot;</code>.</li>
+</ul>
+<h3 id="id-003-revogar-acesso-orfao" class="anchor-heading"><a class="anchor-link" href="#id-003-revogar-acesso-orfao" aria-label="Link direto para ID-003 — revogar acesso órfão">#</a>ID-003 — revogar acesso órfão</h3>
+<p><strong>Contexto:</strong> Marcos Vinicius tem contrato encerrado, mas a conta continua ativa. A recomendação é <code>Revogar</code>, risco crítico.</p>
+<p><strong>Decisão:</strong> Roberto Almeida (proprietário) escolhe <strong>Revogar</strong>, com evidência do encerramento do contrato.</p>
+<p><strong>Resultado:</strong></p>
+<ul>
+<li>status <code>Revogado</code>;</li>
+<li>TTL encerrado hoje;</li>
+<li>permissão mantida para histórico;</li>
+<li>novas decisões retornam <code>ALREADY_REVOKED</code>.</li>
+</ul>
+<h3 id="id-004-reduzir-escopo-de-nhi" class="anchor-heading"><a class="anchor-link" href="#id-004-reduzir-escopo-de-nhi" aria-label="Link direto para ID-004 — reduzir escopo de NHI">#</a>ID-004 — reduzir escopo de NHI</h3>
+<p><strong>Contexto:</strong> <code>svc-iot-telemetry-sp</code> tem chave de API com leitura/escrita ampla e rotação pendente. A recomendação é <code>Reduzir</code>, risco médio.</p>
+<p><strong>Decisão:</strong> Roberto Almeida escolhe <strong>Reduzir</strong>, com evidência da revisão de escopo e do plano de rotação.</p>
+<p><strong>Resultado:</strong></p>
+<ul>
+<li>status <code>Ativo</code>;</li>
+<li>permissão <code>Leitura restrita</code>;</li>
+<li>TTL renovado por 90 dias;</li>
+<li>a rotação real da chave continua sendo uma ação de fase 2 (o PAM está em dry-run).</li>
+</ul>
+<h3 id="id-001-manter-acesso-privilegiado" class="anchor-heading"><a class="anchor-link" href="#id-001-manter-acesso-privilegiado" aria-label="Link direto para ID-001 — manter acesso privilegiado">#</a>ID-001 — manter acesso privilegiado</h3>
+<p><strong>Contexto:</strong> Lucas Ferreira tem <code>Admin Temporário DB (JIT)</code>, contrato vigente e uso recente. A recomendação é <code>Manter</code>.</p>
+<p><strong>Decisão:</strong> como a permissão é privilegiada, <strong>qualquer decisão</strong> (Manter, Reduzir ou Revogar) exige <code>CISO</code> ou <code>ADMIN</code>. Mariana (proprietária) pode decidir sobre identidades não privilegiadas, mas para esta identidade o CISO deve registrar a decisão com justificativa e evidência da sessão PAM.</p>
+<p><strong>Resultado:</strong></p>
+<ul>
+<li>status <code>Ativo</code>;</li>
+<li>permissão mantida;</li>
+<li>TTL renovado por 90 dias;</li>
+<li>decisão auditada com dupla responsabilidade.</li>
+</ul>
+<h2 id="triagem-de-baixo-risco" class="anchor-heading"><a class="anchor-link" href="#triagem-de-baixo-risco" aria-label="Link direto para Triagem de baixo risco">#</a>Triagem de baixo risco</h2>
+<p>A triagem é uma ferramenta de eficiência, não uma autorização geral.</p>
+<ol>
+<li>Entre como <code>ADMIN</code> ou <code>IAM_ANALYST</code>.</li>
+<li>Abra a campanha.</li>
+<li>Clique em <strong>Triagem de baixo risco</strong>.</li>
+<li>Confirme a ação.</li>
+</ol>
+<p>O backend seleciona identidades da campanha com:</p>
+<ul>
+<li><code>decision = &#39;Pendente&#39;</code>;</li>
+<li><code>risk = &#39;Baixo&#39;</code>.</li>
+</ul>
+<p>Para cada uma:</p>
+<ul>
+<li>grava a recomendação do agente como decisão;</li>
+<li>usa a justificativa <code>[Auto-Triagem IA] &lt;motivo&gt;</code>;</li>
+<li>usa a evidência <code>XAI-AUTO-&lt;ID&gt;</code>;</li>
+<li>registra o ator “Agente IA (Supervisionado)”;</li>
+<li>grava <code>XAI_TRIAGE</code> com a política e o modo <code>supervised</code>.</li>
+</ul>
+<p>A triagem <strong>não altera</strong> status, permissão ou TTL. Ela apenas registra a decisão e a evidência. O efeito operacional precisa passar pelo fluxo formal ou por um job.</p>
+<p>Na seed, a candidata é <strong>ID-005 (Juliana Ribeiro)</strong>.</p>
+<h2 id="tratar-orfaos" class="anchor-heading"><a class="anchor-link" href="#tratar-orfaos" aria-label="Link direto para Tratar órfãos">#</a>Tratar órfãos</h2>
+<h3 id="consultar" class="anchor-heading"><a class="anchor-link" href="#consultar" aria-label="Link direto para Consultar">#</a>Consultar</h3>
+<p><code>GET /api/orphans/scan</code> retorna as identidades ativas com:</p>
+<ul>
+<li>contrato encerrado;</li>
+<li>contrato vencido;</li>
+<li>último login acima de 30 dias.</li>
+</ul>
+<p>A consulta não grava evento.</p>
+<h3 id="registrar-a-varredura" class="anchor-heading"><a class="anchor-link" href="#registrar-a-varredura" aria-label="Link direto para Registrar a varredura">#</a>Registrar a varredura</h3>
+<p><code>POST /api/orphans/scan</code> faz a mesma consulta e grava <code>ORPHAN_SCAN</code>, com a lista de IDs e a contagem. A varredura não suspende nem revoga.</p>
+<h3 id="decidir-sobre-o-orfao" class="anchor-heading"><a class="anchor-link" href="#decidir-sobre-o-orfao" aria-label="Link direto para Decidir sobre o órfão">#</a>Decidir sobre o órfão</h3>
+<ol>
+<li>Confirme o motivo (contrato ou inatividade).</li>
+<li>Fale com o proprietário e, se necessário, com o fornecedor.</li>
+<li>Registre a decisão na campanha.</li>
+<li>Se o contrato acabou, use também o evento de fim de contrato para encerrar o vínculo.</li>
+<li>Exporte a evidência.</li>
+</ol>
+<h2 id="simular-o-sla" class="anchor-heading"><a class="anchor-link" href="#simular-o-sla" aria-label="Link direto para Simular o SLA">#</a>Simular o SLA</h2>
+<p>A aba de Auditoria permite simular o escalonamento D+7. A rota:</p>
+<ul>
+<li>seleciona todas as identidades com decisão <code>Pendente</code> e status diferente de <code>Revogado</code>;</li>
+<li>suspende as que estão <code>Ativo</code>;</li>
+<li>audita <code>SLA_ESCALATION</code>;</li>
+<li>retorna quantidade e nomes.</li>
+</ul>
+<p>A simulação é útil para demonstrar o efeito, mas é mais abrangente que o job agendado: ela não se limita à campanha nem verifica a data. Use com consciência de que o estado é alterado de verdade.</p>
+<h2 id="exportar-evidencias" class="anchor-heading"><a class="anchor-link" href="#exportar-evidencias" aria-label="Link direto para Exportar evidências">#</a>Exportar evidências</h2>
+<ol>
+<li>Abra <strong>Auditoria &amp; Exceções</strong>.</li>
+<li>Clique em <strong>Exportar CSV</strong>.</li>
+<li>Guarde o arquivo com a data.</li>
+<li>Verifique a hash chain antes e depois de mudanças relevantes.</li>
+</ol>
+<p>O CSV inclui todos os eventos, não apenas os 400 exibidos na tela.</p>
+<h2 id="erros-comuns" class="anchor-heading"><a class="anchor-link" href="#erros-comuns" aria-label="Link direto para Erros comuns">#</a>Erros comuns</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Causa</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NOT_OWNER</code></td>
+<td><code>APPROVER</code> não é dono da identidade</td>
+<td>Use o proprietário correto</td>
+</tr>
+<tr>
+<td><code>CISO_REQUIRED</code></td>
+<td>Tentou decidir sobre acesso privilegiado sem CISO/ADMIN</td>
+<td>Solicite a decisão do CISO para qualquer ação em privilégio</td>
+</tr>
+<tr>
+<td><code>ALREADY_REVOKED</code></td>
+<td>A identidade já foi revogada</td>
+<td>Não há nova decisão</td>
+</tr>
+<tr>
+<td><code>VALIDATION</code></td>
+<td>Justificativa, evidência ou prazo inválidos</td>
+<td>Corrija os campos</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>Identidade inexistente</td>
+<td>Atualize a página</td>
+</tr>
+</tbody></table></div>
+<h2 id="checklist" class="anchor-heading"><a class="anchor-link" href="#checklist" aria-label="Link direto para Checklist">#</a>Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> A identidade é da campanha correta.</li>
+<li><input disabled="" type="checkbox"> O contrato e o uso foram conferidos.</li>
+<li><input disabled="" type="checkbox"> A recomendação foi lida e contextualizada.</li>
+<li><input disabled="" type="checkbox"> A decisão tem justificativa e evidência reais.</li>
+<li><input disabled="" type="checkbox"> Acesso privilegiado (qualquer decisão: Manter, Reduzir ou Revogar) tem CISO.</li>
+<li><input disabled="" type="checkbox"> A triagem foi usada apenas para baixo risco.</li>
+<li><input disabled="" type="checkbox"> Órfãos foram tratados ou escalados.</li>
+<li><input disabled="" type="checkbox"> O SLA foi simulado apenas quando necessário.</li>
+<li><input disabled="" type="checkbox"> A hash chain foi verificada.</li>
+<li><input disabled="" type="checkbox"> O CSV foi exportado e guardado.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li>
+<li><a href="/docs/xai/">Agente XAI</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+<li><a href="/docs/api/">API REST</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/guia-solicitacoes/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Solicitações e aprovações</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/api/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">API REST</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#antes-de-decidir">Antes de decidir</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#a-fila-da-campanha">A fila da campanha</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#decidir">Decidir</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#campos-da-decisao">Campos da decisão</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#efeitos">Efeitos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#regras-por-papel">Regras por papel</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exemplos-de-decisao">Exemplos de decisão</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#id-002-reduzir-excesso-de-privilegio">ID-002 — reduzir excesso de privilégio</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#id-003-revogar-acesso-orfao">ID-003 — revogar acesso órfão</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#id-004-reduzir-escopo-de-nhi">ID-004 — reduzir escopo de NHI</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#id-001-manter-acesso-privilegiado">ID-001 — manter acesso privilegiado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#triagem-de-baixo-risco">Triagem de baixo risco</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#tratar-orfaos">Tratar órfãos</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#consultar">Consultar</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#registrar-a-varredura">Registrar a varredura</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#decidir-sobre-o-orfao">Decidir sobre o órfão</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#simular-o-sla">Simular o SLA</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exportar-evidencias">Exportar evidências</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#erros-comuns">Erros comuns</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#checklist">Checklist</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

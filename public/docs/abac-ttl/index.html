@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Os quatro atributos de decisão, a ordem de avaliação e o papel do TTL e do PAM." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ABAC e TTL — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Os quatro atributos de decisão, a ordem de avaliação e o papel do TTL e do PAM." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/abac-ttl/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/abac-ttl/" />
+  <title>ABAC e TTL — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="abac-ttl">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link active" href="/docs/abac-ttl/" aria-current="page">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Conceitos</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">ABAC e TTL</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>ABAC e TTL</h1>
+          <p class="doc-page-description">Os quatro atributos de decisão, a ordem de avaliação e o papel do TTL e do PAM.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O controle de acesso do MiniJohnson IAM Guard combina duas camadas:</p>
+<ul>
+<li><strong>RBAC</strong> — o papel do usuário define quais operações ele pode executar.</li>
+<li><strong>ABAC</strong> — atributos do acesso (contrato, MFA, TTL e PAM) definem se a sessão pode continuar ou qual o seu nível de restrição.</li>
+</ul>
+<p>O RBAC responde “quem pode fazer o quê”. O ABAC responde “em que condições o acesso é permitido”. Um usuário com o papel correto ainda pode ser negado se o contrato terminou, o TTL venceu ou o MFA não foi validado.</p>
+<h2 id="os-quatro-atributos" class="anchor-heading"><a class="anchor-link" href="#os-quatro-atributos" aria-label="Link direto para Os quatro atributos">#</a>Os quatro atributos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Pergunta</th>
+<th>Fonte no MVP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>contractActive</code></td>
+<td>O contrato está vigente?</td>
+<td><code>contracts.status</code> e <code>contracts.ends_on</code></td>
+</tr>
+<tr>
+<td><code>mfaValid</code></td>
+<td>A autenticação forte foi confirmada?</td>
+<td><code>identities.mfa</code> e sessão do usuário</td>
+</tr>
+<tr>
+<td><code>ttlValid</code></td>
+<td>A janela de validade está aberta?</td>
+<td><code>identities.valid_until</code></td>
+</tr>
+<tr>
+<td><code>pamAccess</code></td>
+<td>A sessão privilegiada foi autorizada pelo PAM?</td>
+<td><code>identities.pam_jit</code> e metadados do PAM</td>
+</tr>
+</tbody></table></div>
+<h2 id="ordem-de-avaliacao" class="anchor-heading"><a class="anchor-link" href="#ordem-de-avaliacao" aria-label="Link direto para Ordem de avaliação">#</a>Ordem de avaliação</h2>
+<p>A política é determinística e aplica os atributos nesta ordem:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">1. Contrato inativo OU TTL vencido  -&gt; NEGADO
+2. MFA inválido                     -&gt; DESAFIO_MFA
+3. PAM não autorizado               -&gt; RESTRITO
+4. Todos os anteriores válidos      -&gt; PERMITIDO
+</code></pre>
+    </div>
+<p>A ordem importa. Contrato e TTL formam o <strong>primeiro portão</strong>: se qualquer um falhar, nem MFA nem PAM recuperam o acesso. MFA vem antes de PAM: uma sessão privilegiada sem autenticação forte não é liberada. PAM é o último atributo porque ele não bloqueia o acesso padrão — apenas impede operações privilegiadas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th align="center">Contrato</th>
+<th align="center">MFA</th>
+<th align="center">TTL</th>
+<th align="center">PAM</th>
+<th>Decisão</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acesso completo</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td><code>PERMITIDO</code></td>
+</tr>
+<tr>
+<td>Sessão padrão, sem privilégio</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td><code>RESTRITO</code></td>
+</tr>
+<tr>
+<td>MFA não confirmado</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td><code>DESAFIO_MFA</code></td>
+</tr>
+<tr>
+<td>Contrato encerrado</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td><code>NEGADO</code></td>
+</tr>
+<tr>
+<td>TTL vencido</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td><code>NEGADO</code></td>
+</tr>
+<tr>
+<td>Contrato encerrado e MFA inválido</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td><code>NEGADO</code></td>
+</tr>
+<tr>
+<td>Tudo inválido</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td><code>NEGADO</code></td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-warning">
+<p><strong>PAM não é MFA.</strong> O atributo <code>pamAccess</code> representa a autorização da sessão privilegiada no PAM. Ele não substitui autenticação forte. Se o MFA falhar, a decisão é <code>DESAFIO_MFA</code> mesmo com PAM autorizado.</p>
+</div><h2 id="o-que-cada-decisao-significa" class="anchor-heading"><a class="anchor-link" href="#o-que-cada-decisao-significa" aria-label="Link direto para O que cada decisão significa">#</a>O que cada decisão significa</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Tom</th>
+<th>Interpretação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NEGADO</code></td>
+<td>Vermelho</td>
+<td>O acesso deve ser bloqueado; o motivo é contrato encerrado ou TTL expirado.</td>
+</tr>
+<tr>
+<td><code>DESAFIO_MFA</code></td>
+<td>Âmbar</td>
+<td>O contrato e o TTL estão válidos, mas falta autenticação forte.</td>
+</tr>
+<tr>
+<td><code>RESTRITO</code></td>
+<td>Âmbar</td>
+<td>O acesso padrão é permitido; operações administrativas exigem PAM.</td>
+</tr>
+<tr>
+<td><code>PERMITIDO</code></td>
+<td>Verde</td>
+<td>Todos os atributos estão válidos, incluindo a sessão privilegiada.</td>
+</tr>
+</tbody></table></div>
+<h2 id="como-avaliar-pela-api" class="anchor-heading"><a class="anchor-link" href="#como-avaliar-pela-api" aria-label="Link direto para Como avaliar pela API">#</a>Como avaliar pela API</h2>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">http</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-http">POST /api/abac/evaluate
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>mj_sid=&lt;sessão&gt;
+</code></pre>
+    </div>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;contractActive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mfaValid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttlValid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pamAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;identityId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID-004&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;tone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;amber&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;decision&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;RESTRITO&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ACESSO RESTRITO (SEM PRIVILÉGIO):&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Permitido apenas em nível padrão (Jira/QA). Operações administrativas bloqueadas fora do BeyondTrust PAM.&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>O campo <code>identityId</code> é opcional. Quando informado, a avaliação é associada à identidade; quando omitido, o evento aparece como “Simulador ABAC”.</p>
+<p>Toda avaliação é persistida em <code>abac_evaluations</code> e auditada como <code>ABAC_EVALUATION</code>, inclusive as negadas. O payload registra os quatro atributos, o resultado e a política <code>ABAC-2026.12</code>.</p>
+<h2 id="onde-o-abac-atua-no-mvp" class="anchor-heading"><a class="anchor-link" href="#onde-o-abac-atua-no-mvp" aria-label="Link direto para Onde o ABAC atua no MVP">#</a>Onde o ABAC atua no MVP</h2>
+<p>O motor é executado no servidor, não no navegador. No MVP, ele aparece em três lugares:</p>
+<ol>
+<li><strong>Simulador da aba Ciclo de Vida &amp; ABAC</strong> — avalia os quatro atributos e mostra a decisão.</li>
+<li><strong>Provisionamento</strong> — o contrato e o TTL são aplicados, e a identidade nasce com os atributos e a recomendação do agente.</li>
+<li><strong>Ciclo de vida e jobs</strong> — contrato, TTL, inatividade e SLA alteram o estado e alimentam as avaliações seguintes.</li>
+</ol>
+<div class="callout callout-info">
+<p><strong>Escopo honesto.</strong> O ABAC do MVP é uma política de avaliação e evidência, não um <em>policy enforcement point</em> em cada endpoint. A autorização das rotas usa sessão, RBAC, SoD e validações de negócio. O ABAC é aplicado no provisionamento, no simulador e nos eventos de ciclo de vida. A integração com um PEP externo é fase 2.</p>
+</div><h2 id="ttl-a-validade-do-acesso" class="anchor-heading"><a class="anchor-link" href="#ttl-a-validade-do-acesso" aria-label="Link direto para TTL: a validade do acesso">#</a>TTL: a validade do acesso</h2>
+<p>TTL é o tempo máximo que um acesso pode existir sem nova decisão. No MVP:</p>
+<ul>
+<li>o provisionamento aplica <strong>90 dias ou o fim do contrato, o que vier primeiro</strong>;</li>
+<li>a decisão <strong>Manter</strong> ou <strong>Reduzir</strong> renova o TTL por 90 dias;</li>
+<li>a decisão <strong>Revogar</strong> encerra o TTL no dia;</li>
+<li>o evento <strong>fim de contrato</strong> encerra o TTL no dia;</li>
+<li>o job diário de TTL suspende identidades vencidas.</li>
+</ul>
+<h3 id="calculo-no-provisionamento" class="anchor-heading"><a class="anchor-link" href="#calculo-no-provisionamento" aria-label="Link direto para Cálculo no provisionamento">#</a>Cálculo no provisionamento</h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">validade_pelo_contrato = contract_end_date
+validade_maxima        = hoje + 90 dias
+valid_until            = menor(validade_pelo_contrato, validade_maxima)
+</code></pre>
+    </div>
+<p>O TTL não substitui o contrato. Uma renovação humana de 90 dias pode ultrapassar o fim do contrato; nesse caso, o contrato continua sendo uma condição separada e a identidade pode ser classificada como órfã. A decisão de manter não “ressuscita” um contrato encerrado.</p>
+<h3 id="o-que-acontece-quando-o-ttl-vence" class="anchor-heading"><a class="anchor-link" href="#o-que-acontece-quando-o-ttl-vence" aria-label="Link direto para O que acontece quando o TTL vence">#</a>O que acontece quando o TTL vence</h3>
+<p>O job das 06:00 (America/Sao_Paulo) executa:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">sql</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-sql"><span class="hljs-keyword">UPDATE</span> identities
+   <span class="hljs-keyword">SET</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Suspenso&#x27;</span>
+ <span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Ativo&#x27;</span>
+   <span class="hljs-keyword">AND</span> valid_until <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NOT NULL</span>
+   <span class="hljs-keyword">AND</span> valid_until <span class="hljs-operator">&lt;</span> <span class="hljs-built_in">current_date</span>;
+</code></pre>
+    </div>
+<p>O evento <code>TTL_EXPIRED</code> é gravado com a quantidade de identidades afetadas. A identidade não é apagada; ela fica suspensa e disponível para decisão.</p>
+<p>O simulador ABAC também considera <code>ttlValid=false</code> como <code>NEGADO</code>, mesmo que o job ainda não tenha rodado. A data é comparada considerando o fim do dia no fuso de São Paulo.</p>
+<h2 id="exemplos-praticos" class="anchor-heading"><a class="anchor-link" href="#exemplos-praticos" aria-label="Link direto para Exemplos práticos">#</a>Exemplos práticos</h2>
+<h3 id="consultor-com-contrato-ativo-e-pam" class="anchor-heading"><a class="anchor-link" href="#consultor-com-contrato-ativo-e-pam" aria-label="Link direto para Consultor com contrato ativo e PAM">#</a>Consultor com contrato ativo e PAM</h3>
+<p>Contrato até 2027, MFA validado, TTL até 2027 e sessão PAM autorizada. Resultado: <code>PERMITIDO</code>. A sessão pode executar operações privilegiadas, com gravação simulada.</p>
+<h3 id="analista-de-service-desk-sem-pam" class="anchor-heading"><a class="anchor-link" href="#analista-de-service-desk-sem-pam" aria-label="Link direto para Analista de service desk sem PAM">#</a>Analista de service desk sem PAM</h3>
+<p>Contrato ativo, MFA válido e TTL vigente, mas sem PAM. Resultado: <code>RESTRITO</code>. Ele continua atendendo N1/N2 no Jira, mas não executa operações administrativas.</p>
+<h3 id="contrato-encerrado" class="anchor-heading"><a class="anchor-link" href="#contrato-encerrado" aria-label="Link direto para Contrato encerrado">#</a>Contrato encerrado</h3>
+<p>O contrato terminou ontem. Mesmo com MFA e PAM, o resultado é <code>NEGADO</code>. O evento de fim de contrato deve suspender a conta e recomendar revogação.</p>
+<h3 id="nhi-sem-mfa" class="anchor-heading"><a class="anchor-link" href="#nhi-sem-mfa" aria-label="Link direto para NHI sem MFA">#</a>NHI sem MFA</h3>
+<p>A NHI <code>ID-004</code> não tem MFA interativo. No modelo, uma NHI não é autenticada por TOTP; o controle equivalente é rotação de chave e escopo mínimo. O XAI trata o caso como redução de escopo. Não use o simulador para “aprovar” uma NHI apenas marcando MFA: a decisão precisa refletir o controle real.</p>
+<h2 id="erros-comuns" class="anchor-heading"><a class="anchor-link" href="#erros-comuns" aria-label="Link direto para Erros comuns">#</a>Erros comuns</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Suposição</th>
+<th>Realidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Tenho papel ADMIN, então o ABAC libera.”</td>
+<td>O RBAC autoriza a operação, mas o ABAC pode negar por contrato ou TTL.</td>
+</tr>
+<tr>
+<td>“MFA válido compensa contrato encerrado.”</td>
+<td>Não. Contrato e TTL são o primeiro portão.</td>
+</tr>
+<tr>
+<td>“PAM autorizado dispensa MFA.”</td>
+<td>Não. MFA vem antes de PAM.</td>
+</tr>
+<tr>
+<td>“Renovei o TTL, então o contrato está renovado.”</td>
+<td>São condições diferentes; o contrato continua valendo.</td>
+</tr>
+<tr>
+<td>“A avaliação é só visual.”</td>
+<td>Ela é executada e persistida no servidor, com auditoria.</td>
+</tr>
+<tr>
+<td>“O job de TTL revoga a identidade.”</td>
+<td>Ele suspende; a revogação é uma decisão ou um evento de ciclo de vida.</td>
+</tr>
+</tbody></table></div>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/ciclo-vida/">Ciclo de vida</a></li>
+<li><a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li>
+<li><a href="/docs/api/">API REST</a></li>
+<li><a href="/docs/dados-status/">Dados e status</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/ciclo-vida/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Ciclo de vida</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/campanha-sla/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Campanha, SLA e órfãos</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#os-quatro-atributos">Os quatro atributos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#ordem-de-avaliacao">Ordem de avaliação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-cada-decisao-significa">O que cada decisão significa</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#como-avaliar-pela-api">Como avaliar pela API</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#onde-o-abac-atua-no-mvp">Onde o ABAC atua no MVP</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#ttl-a-validade-do-acesso">TTL: a validade do acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#calculo-no-provisionamento">Cálculo no provisionamento</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-acontece-quando-o-ttl-vence">O que acontece quando o TTL vence</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exemplos-praticos">Exemplos práticos</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#consultor-com-contrato-ativo-e-pam">Consultor com contrato ativo e PAM</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#analista-de-service-desk-sem-pam">Analista de service desk sem PAM</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#contrato-encerrado">Contrato encerrado</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#nhi-sem-mfa">NHI sem MFA</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#erros-comuns">Erros comuns</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

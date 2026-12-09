@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+demo/
+backups/
+public/vendor/
+public/fonts/
+public/src/css/tailwind.css
+*.log
+.DS_Store

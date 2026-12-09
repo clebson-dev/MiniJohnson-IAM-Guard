@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acesso à plataforma MiniJohnson IAM Guard — certificação e recertificação de acessos de terceiros." />
+  <meta name="theme-color" content="#D71600" />
+  <title>Entrar — MiniJohnson IAM Guard</title>
+  <link rel="stylesheet" href="/src/css/tailwind.css" />
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/src/css/styles.css" />
+</head>
+<body class="login-page">
+  <div class="login-grid">
+    <aside class="login-aside">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&amp;</span>
+        <div class="brand-copy">
+          <div class="brand-name">MiniJohnson <span class="brand-suffix">IAM Guard</span></div>
+          <div class="brand-tagline">Third-Party Access Governance</div>
+        </div>
+      </div>
+
+      <div class="login-aside-body">
+        <p class="login-eyebrow">Certificação &amp; Recertificação</p>
+        <h1 class="login-title">
+          Certificação e recertificação de acessos de terceiros com evidência auditável.
+        </h1>
+        <p class="login-copy">
+          Do ticket à revogação: ABAC, TTL, dupla aprovação para privilégios, agente XAI supervisionado e trilha append-only com hash chain.
+        </p>
+
+        <ul class="login-list">
+          <li><span class="login-list-icon"><i data-lucide="lock-keyhole" class="w-3.5 h-3.5"></i></span> Login local com Argon2id + TOTP obrigatório</li>
+          <li><span class="login-list-icon"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i></span> Ciclo de vida completo com estado persistido</li>
+          <li><span class="login-list-icon"><i data-lucide="scale" class="w-3.5 h-3.5"></i></span> Segregação de funções e dupla aprovação</li>
+          <li><span class="login-list-icon"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i></span> Auditoria imutável com verificação de integridade</li>
+        </ul>
+      </div>
+
+      <div class="login-aside-footer">
+        MVP 2.0 • Dados sintéticos • Integrações Jira/Entra/PAM/ERP em dry-run claramente identificadas.
+      </div>
+    </aside>
+
+    <main class="login-main">
+      <div class="login-main-inner">
+        <div class="login-mobile-brand">
+          <span class="brand-mark" aria-hidden="true">&amp;</span>
+          <div class="brand-copy">
+            <div class="brand-name">MiniJohnson</div>
+            <div class="brand-tagline">Access Governance</div>
+          </div>
+        </div>
+
+        <div class="login-card">
+          <h2 class="login-card-title">Acessar a plataforma</h2>
+          <p class="login-card-subtitle">Autenticação nominal com segundo fator obrigatório.</p>
+
+          <div id="login-error" class="alert alert-danger hidden login-error"></div>
+
+          <form id="login-form" method="post" action="/api/auth/login" class="login-form">
+            <div>
+              <label for="login-email" class="field-label">E-mail corporativo</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" required
+                class="input input-lg"
+                placeholder="nome@minijohnson.local" />
+            </div>
+            <div>
+              <label for="login-password" class="field-label">Senha</label>
+              <div class="relative">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8"
+                  class="input input-lg pr-11"
+                  placeholder="••••••••••••" />
+                <button type="button" id="toggle-password" class="password-toggle" aria-label="Mostrar senha">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label for="login-token" class="field-label">Código TOTP (6 dígitos)</label>
+              <input id="login-token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
+                class="input input-lg mono tracking-[0.35em]"
+                placeholder="000000" />
+              <p class="field-hint">Abra o aplicativo autenticador e informe o código atual.</p>
+            </div>
+
+            <button type="submit" id="login-submit" class="btn btn-primary btn-lg btn-block login-submit">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Entrar com MFA</span>
+            </button>
+          </form>
+
+          <div id="demo-hints" class="hidden login-demo">
+            <div class="login-demo-title">Acesso de demonstração</div>
+            <p class="field-hint">Senha: <code id="demo-password" class="mono rounded bg-surface px-1">—</code> • Use o TOTP configurado para a banca.</p>
+            <div id="demo-accounts" class="login-demo-list"></div>
+            <p class="field-hint">Clique em uma conta para preencher o e-mail. O mesmo segredo TOTP é usado por todos os perfis apenas nesta demonstração.</p>
+          </div>
+        </div>
+
+        <p class="login-footer">
+          Sessão com cookie HttpOnly • CSRF por origem • Rate limit no login
+        </p>
+        <p class="text-center">
+          <a href="/docs/" target="_blank" rel="noopener" class="login-docs-link">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            Documentação da plataforma
+          </a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/src/js/login.js"></script>
+</body>
+</html>

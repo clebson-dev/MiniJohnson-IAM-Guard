@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trilha append-only, hash chain SHA-256, verificação de integridade e exportação CSV." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Auditoria e evidências — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Trilha append-only, hash chain SHA-256, verificação de integridade e exportação CSV." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/auditoria/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/auditoria/" />
+  <title>Auditoria e evidências — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="auditoria">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link active" href="/docs/auditoria/" aria-current="page">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Conceitos</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Auditoria e evidências</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Auditoria e evidências</h1>
+          <p class="doc-page-description">Trilha append-only, hash chain SHA-256, verificação de integridade e exportação CSV.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>5 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>A auditoria do MiniJohnson IAM Guard foi desenhada para responder a quatro perguntas:</p>
+<ol>
+<li><strong>Quem</strong> fez a ação?</li>
+<li><strong>O quê</strong> foi feito, em qual identidade e com qual justificativa?</li>
+<li><strong>Quando</strong> aconteceu?</li>
+<li><strong>Como provar</strong> que o registro não foi alterado depois?</li>
+</ol>
+<p>A resposta é uma trilha <strong>append-only</strong> com encadeamento de hashes SHA-256. Cada evento contém o hash do evento anterior, formando uma corrente verificável do primeiro ao último registro.</p>
+<h2 id="modelo-da-trilha" class="anchor-heading"><a class="anchor-link" href="#modelo-da-trilha" aria-label="Link direto para Modelo da trilha">#</a>Modelo da trilha</h2>
+<p>A tabela <code>audit_log</code> guarda:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Sequência crescente</td>
+</tr>
+<tr>
+<td><code>event_time</code></td>
+<td>Data e hora do evento (<code>timestamptz</code>)</td>
+</tr>
+<tr>
+<td><code>event_type</code></td>
+<td>Tipo técnico, como <code>REQUEST_CREATED</code></td>
+</tr>
+<tr>
+<td><code>identity_id</code> / <code>identity_label</code></td>
+<td>Identidade afetada e rótulo legível</td>
+</tr>
+<tr>
+<td><code>actor_id</code> / <code>actor_label</code></td>
+<td>Usuário ou sistema que agiu</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>Descrição da ação</td>
+</tr>
+<tr>
+<td><code>justification</code></td>
+<td>Motivo declarado</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>Ticket, log, contrato ou referência</td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>Dados estruturados do evento (JSONB)</td>
+</tr>
+<tr>
+<td><code>prev_hash</code></td>
+<td>Hash do evento anterior</td>
+</tr>
+<tr>
+<td><code>hash</code></td>
+<td>Hash deste evento</td>
+</tr>
+</tbody></table></div>
+<p>A tabela tem um trigger que rejeita <code>UPDATE</code> e <code>DELETE</code>. O acesso à aplicação é somente inserção e leitura; a correção de um erro deve ser feita por um novo evento, nunca por alteração do passado.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">sql</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> audit_log_no_update
+  BEFORE <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">OR</span> <span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">ON</span> audit_log
+  <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span> <span class="hljs-keyword">EXECUTE</span> <span class="hljs-keyword">FUNCTION</span> audit_log_append_only();
+</code></pre>
+    </div>
+<h2 id="como-o-hash-e-calculado" class="anchor-heading"><a class="anchor-link" href="#como-o-hash-e-calculado" aria-label="Link direto para Como o hash é calculado">#</a>Como o hash é calculado</h2>
+<p>Cada evento é serializado de forma canônica, com chaves ordenadas, e o hash cobre o conteúdo e o hash anterior:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">hash = SHA-256(stableStringify({
+  eventTime, eventType, identityId, identityLabel, actorId, actorLabel,
+  action, justification, evidence, payload, prevHash
+}))
+</code></pre>
+    </div>
+<p>O primeiro evento usa <code>prevHash = &quot;GENESIS&quot;</code>. A inserção usa <code>pg_advisory_xact_lock</code> para serializar a cadeia e evitar que duas transações leiam o mesmo “último hash”.</p>
+<p>Isso significa que:</p>
+<ul>
+<li>alterar qualquer campo de um evento quebra o hash dele;</li>
+<li>remover um evento quebra o encadeamento do próximo;</li>
+<li>inserir um evento no meio quebra a sequência;</li>
+<li>a verificação recalcula a cadeia inteira e aponta o primeiro registro divergente.</li>
+</ul>
+<h2 id="verificacao-de-integridade" class="anchor-heading"><a class="anchor-link" href="#verificacao-de-integridade" aria-label="Link direto para Verificação de integridade">#</a>Verificação de integridade</h2>
+<p><code>GET /api/audit/verify</code> recalcula todos os eventos e retorna:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;valid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;checked&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;brokenAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;head&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4f0c...e9a1&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<ul>
+<li><code>valid</code> — a cadeia está íntegra;</li>
+<li><code>checked</code> — quantos registros foram verificados;</li>
+<li><code>total</code> — total de registros;</li>
+<li><code>brokenAt</code> — ID do primeiro registro divergente, ou <code>null</code>;</li>
+<li><code>head</code> — hash do último registro.</li>
+</ul>
+<p>A própria verificação gera um evento <code>AUDIT_VERIFIED</code>, com o resultado. Se a gravação desse evento falhar, a resposta da verificação não é bloqueada; o erro é registrado no log da aplicação.</p>
+<div class="callout callout-warning">
+<p><strong>Integridade não é o mesmo que custódia.</strong> A hash chain prova que a trilha local não foi alterada sem detectação. Ela não impede que um administrador com acesso ao banco desative o trigger, e não prova que o banco não foi substituído por outro. WORM externo, timestamp autoritativo e SIEM ficam para a fase 2.</p>
+</div><h2 id="eventos-principais" class="anchor-heading"><a class="anchor-link" href="#eventos-principais" aria-label="Link direto para Eventos principais">#</a>Eventos principais</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Eventos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticação</td>
+<td><code>AUTH_LOGIN</code>, <code>AUTH_LOGOUT</code></td>
+</tr>
+<tr>
+<td>Solicitações</td>
+<td><code>REQUEST_CREATED</code>, <code>APPROVAL_STAGE</code>, <code>REQUEST_APPROVED</code>, <code>REQUEST_REJECTED</code></td>
+</tr>
+<tr>
+<td>Provisionamento</td>
+<td><code>IDENTITY_PROVISIONED</code></td>
+</tr>
+<tr>
+<td>Ciclo de vida</td>
+<td><code>LIFECYCLE_EVENT</code>, <code>TTL_EXPIRED</code></td>
+</tr>
+<tr>
+<td>ABAC</td>
+<td><code>ABAC_EVALUATION</code></td>
+</tr>
+<tr>
+<td>Recertificação</td>
+<td><code>RECERTIFICATION_DECISION</code>, <code>XAI_TRIAGE</code></td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td><code>ORPHAN_SCAN</code>, <code>ORPHAN_SCAN_SCHEDULED</code>, <code>SLA_ESCALATION</code>, <code>SLA_ESCALATION_SCHEDULED</code>, <code>AUDIT_VERIFIED</code></td>
+</tr>
+<tr>
+<td>Integrações</td>
+<td><code>PAM_SESSION</code>, <code>CAMPAIGN_STARTED</code></td>
+</tr>
+</tbody></table></div>
+<p>Cada evento tem um <code>payload</code> próprio. Exemplos:</p>
+<ul>
+<li><code>REQUEST_CREATED</code> — <code>requestId</code>, <code>privileged</code>, <code>contractEndDate</code>, conector e modo dry-run;</li>
+<li><code>IDENTITY_PROVISIONED</code> — <code>requestId</code>, <code>validUntil</code>, conectores e modo;</li>
+<li><code>RECERTIFICATION_DECISION</code> — ação, permissão anterior, nova permissão, status e TTL;</li>
+<li><code>SLA_ESCALATION</code> — IDs pendentes, quantidade e conector;</li>
+<li><code>ABAC_EVALUATION</code> — atributos, resultado e política.</li>
+</ul>
+<h2 id="exportacao-csv" class="anchor-heading"><a class="anchor-link" href="#exportacao-csv" aria-label="Link direto para Exportação CSV">#</a>Exportação CSV</h2>
+<p><code>GET /api/audit/export.csv</code> exporta <strong>todos</strong> os eventos, em ordem crescente, com BOM UTF-8 para abrir corretamente no Excel. As colunas são:</p>
+<p><code>ID</code>, <code>DataHoraUTC</code>, <code>Evento</code>, <code>Identidade</code>, <code>Acao</code>, <code>Ator</code>, <code>Justificativa</code>, <code>Evidencia</code>, <code>HashAnterior</code>, <code>Hash</code>.</p>
+<p>O CSV é a evidência portátil para a banca, auditoria interna ou armazenamento externo. Ele não substitui o banco, mas permite provar a trilha mesmo fora do ambiente.</p>
+<h2 id="o-que-fica-visivel-na-interface" class="anchor-heading"><a class="anchor-link" href="#o-que-fica-visivel-na-interface" aria-label="Link direto para O que fica visível na interface">#</a>O que fica visível na interface</h2>
+<ul>
+<li>A aba <strong>Auditoria &amp; Exceções</strong> carrega os 400 eventos mais recentes.</li>
+<li>A API <code>GET /api/audit?limit=N</code> aceita até 2.000 eventos.</li>
+<li>A exportação CSV traz a trilha completa.</li>
+<li>A verificação de integridade mostra o resultado e o “head” da cadeia.</li>
+<li>A varredura de órfãos e a simulação de SLA geram eventos visíveis.</li>
+</ul>
+<h2 id="quem-pode-acessar" class="anchor-heading"><a class="anchor-link" href="#quem-pode-acessar" aria-label="Link direto para Quem pode acessar">#</a>Quem pode acessar</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Papéis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Consultar a trilha</td>
+<td>Todos os autenticados</td>
+</tr>
+<tr>
+<td>Verificar a hash chain</td>
+<td>Todos os autenticados</td>
+</tr>
+<tr>
+<td>Exportar CSV</td>
+<td>Todos os autenticados</td>
+</tr>
+<tr>
+<td>Varrer órfãos</td>
+<td><code>ADMIN</code>, <code>AUDITOR</code>, <code>CISO</code></td>
+</tr>
+<tr>
+<td>Simular SLA</td>
+<td><code>ADMIN</code>, <code>AUDITOR</code>, <code>CISO</code></td>
+</tr>
+</tbody></table></div>
+<p>O auditor pode consultar, verificar e exportar, mas não aprovar, recertificar ou alterar o estado. Essa separação é intencional.</p>
+<h2 id="evidencias-por-criterio-da-banca" class="anchor-heading"><a class="anchor-link" href="#evidencias-por-criterio-da-banca" aria-label="Link direto para Evidências por critério da banca">#</a>Evidências por critério da banca</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Onde provar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3 tipos de terceiros</td>
+<td><code>vendors.type</code> e a matriz terceiro × sistema</td>
+</tr>
+<tr>
+<td>7 identidades (6 humanas + 1 NHI)</td>
+<td><code>identities</code>, com <code>is_nhi</code></td>
+</tr>
+<tr>
+<td>Ciclo de 6 etapas</td>
+<td>Eventos de solicitação, aprovação, provisionamento, uso, recertificação e revogação</td>
+</tr>
+<tr>
+<td>4 atributos ABAC</td>
+<td><code>abac_evaluations.attributes</code></td>
+</tr>
+<tr>
+<td>TTL</td>
+<td><code>valid_until</code>, eventos <code>TTL_EXPIRED</code> e decisões</td>
+</tr>
+<tr>
+<td>Campanha</td>
+<td><code>campaigns</code> e <code>RECERTIFICATION_DECISION</code></td>
+</tr>
+<tr>
+<td>SLA D+5/D+7</td>
+<td><code>SLA_ESCALATION</code> e <code>SLA_ESCALATION_SCHEDULED</code></td>
+</tr>
+<tr>
+<td>Órfãos</td>
+<td><code>ORPHAN_SCAN</code> e a lista de identidades ativas com contrato vencido</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td><code>audit_log</code> com hash chain e CSV</td>
+</tr>
+<tr>
+<td>Decisão humana</td>
+<td><code>decision_by</code>, justificativa, evidência e evento correspondente</td>
+</tr>
+</tbody></table></div>
+<h2 id="boas-praticas-operacionais" class="anchor-heading"><a class="anchor-link" href="#boas-praticas-operacionais" aria-label="Link direto para Boas práticas operacionais">#</a>Boas práticas operacionais</h2>
+<ol>
+<li><strong>Exporte antes de mudanças grandes.</strong> O CSV é uma cópia portátil da trilha.</li>
+<li><strong>Verifique depois de restaurar um backup.</strong> Restaurações podem alterar a ordem ou o conteúdo.</li>
+<li><strong>Guarde o CSV fora do host da aplicação.</strong> O backup local não protege contra perda do host.</li>
+<li><strong>Não edite o banco.</strong> Correções devem ser novos eventos.</li>
+<li><strong>Monitore falhas de verificação.</strong> Uma divergência é um incidente de integridade.</li>
+<li><strong>Teste a restauração.</strong> Backup que nunca foi restaurado não é evidência de recuperação.</li>
+</ol>
+<h2 id="limitacoes" class="anchor-heading"><a class="anchor-link" href="#limitacoes" aria-label="Link direto para Limitações">#</a>Limitações</h2>
+<ul>
+<li>A trilha é append-only <strong>no banco</strong>, não em mídia WORM externa.</li>
+<li>Não há timestamp autoritativo de terceiro.</li>
+<li>Não há envio contínuo para SIEM.</li>
+<li>O backup é local, com retenção de 14 dias; cópia off-site é fase 2.</li>
+<li>O CSV não é assinado digitalmente.</li>
+<li>A auditoria cobre o que a aplicação registra; ações feitas diretamente no banco ou nos sistemas integrados não são capturadas nesta fase.</li>
+</ul>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li>
+<li><a href="/docs/operacao/">Deploy e operação</a></li>
+<li><a href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/xai/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Agente XAI</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/guia-solicitacoes/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Solicitações e aprovações</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#modelo-da-trilha">Modelo da trilha</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#como-o-hash-e-calculado">Como o hash é calculado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#verificacao-de-integridade">Verificação de integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#eventos-principais">Eventos principais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exportacao-csv">Exportação CSV</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fica-visivel-na-interface">O que fica visível na interface</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#quem-pode-acessar">Quem pode acessar</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#evidencias-por-criterio-da-banca">Evidências por critério da banca</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#boas-praticas-operacionais">Boas práticas operacionais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes">Limitações</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

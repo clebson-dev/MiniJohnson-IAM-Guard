@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Respostas objetivas sobre escopo, dry-run, MFA, auditoria, dados e limitações." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Perguntas frequentes — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Respostas objetivas sobre escopo, dry-run, MFA, auditoria, dados e limitações." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/faq/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/faq/" />
+  <title>Perguntas frequentes — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="faq">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/faq/" aria-current="page">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Apêndices</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Perguntas frequentes</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Perguntas frequentes</h1>
+          <p class="doc-page-description">Respostas objetivas sobre escopo, dry-run, MFA, auditoria, dados e limitações.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>6 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Respostas curtas para as dúvidas mais comuns de quem vai usar, avaliar ou operar a plataforma.</p>
+<h2 id="produto-e-escopo" class="anchor-heading"><a class="anchor-link" href="#produto-e-escopo" aria-label="Link direto para Produto e escopo">#</a>Produto e escopo</h2>
+<h3 id="o-que-e-o-minijohnson-iam-guard" class="anchor-heading"><a class="anchor-link" href="#o-que-e-o-minijohnson-iam-guard" aria-label="Link direto para O que é o MiniJohnson IAM Guard?">#</a>O que é o MiniJohnson IAM Guard?</h3>
+<p>Uma plataforma de governança, certificação e recertificação de acessos de terceiros. Ela organiza o ciclo da identidade — solicitação, aprovação, provisionamento com TTL, uso monitorado, recertificação e revogação — com evidência auditável.</p>
+<h3 id="quem-usa-a-plataforma" class="anchor-heading"><a class="anchor-link" href="#quem-usa-a-plataforma" aria-label="Link direto para Quem usa a plataforma?">#</a>Quem usa a plataforma?</h3>
+<p>Sponsors e solicitantes abrem pedidos; gerentes aprovam; o CISO aprova acesso privilegiado; analistas IAM operam a triagem; auditores consultam e exportam evidências; administradores garantem a continuidade.</p>
+<h3 id="preciso-instalar-algo" class="anchor-heading"><a class="anchor-link" href="#preciso-instalar-algo" aria-label="Link direto para Preciso instalar algo?">#</a>Preciso instalar algo?</h3>
+<p>Não. A plataforma é web e funciona no navegador. Você precisa de um aplicativo autenticador TOTP no celular para o segundo fator.</p>
+<h3 id="quais-sao-as-seis-abas" class="anchor-heading"><a class="anchor-link" href="#quais-sao-as-seis-abas" aria-label="Link direto para Quais são as seis abas?">#</a>Quais são as seis abas?</h3>
+<ol>
+<li>Visão Geral &amp; Tese</li>
+<li>Inventário &amp; Matriz</li>
+<li>Ciclo de Vida &amp; ABAC</li>
+<li>Campanha de Recertificação</li>
+<li>Auditoria &amp; Exceções</li>
+<li>Roteiro da Banca</li>
+</ol>
+<p>A documentação é um portal separado em <code>/docs/</code>, não uma sétima aba.</p>
+<h3 id="o-sistema-funciona-no-celular" class="anchor-heading"><a class="anchor-link" href="#o-sistema-funciona-no-celular" aria-label="Link direto para O sistema funciona no celular?">#</a>O sistema funciona no celular?</h3>
+<p>Sim. A interface e o portal são responsivos. O portal usa um menu lateral em drawer e a aplicação mantém a navegação por abas.</p>
+<h2 id="acesso-e-mfa" class="anchor-heading"><a class="anchor-link" href="#acesso-e-mfa" aria-label="Link direto para Acesso e MFA">#</a>Acesso e MFA</h2>
+<h3 id="por-que-preciso-de-totp" class="anchor-heading"><a class="anchor-link" href="#por-que-preciso-de-totp" aria-label="Link direto para Por que preciso de TOTP?">#</a>Por que preciso de TOTP?</h3>
+<p>Porque senha sozinha não é suficiente para acesso a terceiros. O TOTP adiciona um segundo fator e reduz o risco de credencial comprometida.</p>
+<h3 id="o-codigo-totp-nao-funciona-o-que-fazer" class="anchor-heading"><a class="anchor-link" href="#o-codigo-totp-nao-funciona-o-que-fazer" aria-label="Link direto para O código TOTP não funciona. O que fazer?">#</a>O código TOTP não funciona. O que fazer?</h3>
+<p>Confira o relógio do celular, gere um código novo e tente novamente. O servidor aceita uma janela de tolerância de um período. Se continuar falhando, peça ao administrador para reconfigurar o autenticador.</p>
+<h3 id="posso-usar-sso-ou-login-corporativo" class="anchor-heading"><a class="anchor-link" href="#posso-usar-sso-ou-login-corporativo" aria-label="Link direto para Posso usar SSO ou login corporativo?">#</a>Posso usar SSO ou login corporativo?</h3>
+<p>Ainda não. O MVP usa autenticação local com Argon2id e TOTP. SSO/SAML/OIDC e MFA individual por usuário são fase 2.</p>
+<h3 id="a-senha-fica-gravada" class="anchor-heading"><a class="anchor-link" href="#a-senha-fica-gravada" aria-label="Link direto para A senha fica gravada?">#</a>A senha fica gravada?</h3>
+<p>Não em texto puro. O banco guarda um hash Argon2id. O segredo TOTP é cifrado com AES-256-GCM antes de ser persistido.</p>
+<h2 id="uso-e-decisoes" class="anchor-heading"><a class="anchor-link" href="#uso-e-decisoes" aria-label="Link direto para Uso e decisões">#</a>Uso e decisões</h2>
+<h3 id="o-que-e-dry-run" class="anchor-heading"><a class="anchor-link" href="#o-que-e-dry-run" aria-label="Link direto para O que é dry-run?">#</a>O que é dry-run?</h3>
+<p>É uma integração simulada de forma explícita. Jira, Entra ID, BeyondTrust PAM e ERP/RH estão modelados, mas nenhuma chamada real é feita nesta fase. A interface mostra o selo <strong>Integrações dry-run</strong>.</p>
+<h3 id="os-dados-sao-reais" class="anchor-heading"><a class="anchor-link" href="#os-dados-sao-reais" aria-label="Link direto para Os dados são reais?">#</a>Os dados são reais?</h3>
+<p>Não. A demonstração usa dados sintéticos. Não há dados de clientes, credenciais corporativas ou produção real no ambiente público.</p>
+<h3 id="o-agente-decide-sozinho" class="anchor-heading"><a class="anchor-link" href="#o-agente-decide-sozinho" aria-label="Link direto para O agente decide sozinho?">#</a>O agente decide sozinho?</h3>
+<p>Não. O agente XAI é determinístico e apenas recomenda <code>Manter</code>, <code>Reduzir</code> ou <code>Revogar</code>, com o motivo. A decisão é humana, exige justificativa e evidência, e é auditada.</p>
+<h3 id="o-que-e-a-triagem-de-baixo-risco" class="anchor-heading"><a class="anchor-link" href="#o-que-e-a-triagem-de-baixo-risco" aria-label="Link direto para O que é a triagem de baixo risco?">#</a>O que é a triagem de baixo risco?</h3>
+<p>É uma exceção supervisionada: <code>ADMIN</code> ou <code>IAM_ANALYST</code> pode registrar a recomendação do agente para identidades de risco baixo e decisão pendente. A triagem não altera status, permissão ou TTL; ela grava a decisão e a evidência.</p>
+<h3 id="o-que-acontece-se-o-gestor-nao-decidir" class="anchor-heading"><a class="anchor-link" href="#o-que-acontece-se-o-gestor-nao-decidir" aria-label="Link direto para O que acontece se o gestor não decidir?">#</a>O que acontece se o gestor não decidir?</h3>
+<p>No marco D+7 da campanha, o job de SLA suspende as identidades pendentes e ativas. A suspensão é preventiva; a identidade continua disponível para decisão. Também é possível simular o escalonamento pela interface.</p>
+<h3 id="por-que-minha-aprovacao-foi-negada" class="anchor-heading"><a class="anchor-link" href="#por-que-minha-aprovacao-foi-negada" aria-label="Link direto para Por que minha aprovação foi negada?">#</a>Por que minha aprovação foi negada?</h3>
+<p>As causas mais comuns são: você é o solicitante (<code>SOD_VIOLATION</code>), não é o proprietário (<code>NOT_OWNER</code>), a etapa exige CISO (<code>CISO_REQUIRED</code>), a solicitação já foi concluída (<code>REQUEST_CLOSED</code>) ou todas as aprovações já existem (<code>ALREADY_APPROVED</code>).</p>
+<h3 id="posso-aprovar-minha-propria-solicitacao" class="anchor-heading"><a class="anchor-link" href="#posso-aprovar-minha-propria-solicitacao" aria-label="Link direto para Posso aprovar minha própria solicitação?">#</a>Posso aprovar minha própria solicitação?</h3>
+<p>Não. A segregação de funções vale para todos os papéis, inclusive <code>ADMIN</code>. O solicitante também não pode ser o proprietário da própria solicitação.</p>
+<h2 id="identidades-e-acessos" class="anchor-heading"><a class="anchor-link" href="#identidades-e-acessos" aria-label="Link direto para Identidades e acessos">#</a>Identidades e acessos</h2>
+<h3 id="o-que-e-uma-nhi" class="anchor-heading"><a class="anchor-link" href="#o-que-e-uma-nhi" aria-label="Link direto para O que é uma NHI?">#</a>O que é uma NHI?</h3>
+<p>Uma identidade não humana: serviço, bot, conta de integração ou chave de API. Ela tem dono e contrato, mas não passa por MFA interativo. O controle equivalente é rotação de segredo, escopo mínimo e monitoração.</p>
+<h3 id="o-que-e-um-acesso-orfao" class="anchor-heading"><a class="anchor-link" href="#o-que-e-um-acesso-orfao" aria-label="Link direto para O que é um acesso órfão?">#</a>O que é um acesso órfão?</h3>
+<p>É uma conta ativa cuja justificativa acabou: contrato encerrado ou vencido, ou inatividade acima de 30 dias. A varredura identifica e audita; a revogação é uma decisão humana ou um evento de ciclo de vida.</p>
+<h3 id="o-que-e-ttl" class="anchor-heading"><a class="anchor-link" href="#o-que-e-ttl" aria-label="Link direto para O que é TTL?">#</a>O que é TTL?</h3>
+<p>É a janela máxima de validade do acesso. No provisionamento, vale o menor valor entre o fim do contrato e 90 dias. A decisão de manter ou reduzir renova por 90 dias; revogar encerra no dia.</p>
+<h3 id="qual-a-diferenca-entre-rbac-e-abac" class="anchor-heading"><a class="anchor-link" href="#qual-a-diferenca-entre-rbac-e-abac" aria-label="Link direto para Qual a diferença entre RBAC e ABAC?">#</a>Qual a diferença entre RBAC e ABAC?</h3>
+<p>RBAC define o que o seu papel pode fazer. ABAC avalia atributos do acesso — contrato, MFA, TTL e PAM — para decidir se a sessão é permitida, restrita, desafiada ou negada.</p>
+<h3 id="o-que-e-pam" class="anchor-heading"><a class="anchor-link" href="#o-que-e-pam" aria-label="Link direto para O que é PAM?">#</a>O que é PAM?</h3>
+<p>Privileged Access Management. É o controle que autoriza, grava e monitora sessões privilegiadas. No MVP, o BeyondTrust PAM está em dry-run.</p>
+<h3 id="o-que-e-sod" class="anchor-heading"><a class="anchor-link" href="#o-que-e-sod" aria-label="Link direto para O que é SoD?">#</a>O que é SoD?</h3>
+<p>Segregação de funções. Impede que a mesma pessoa solicite e aprove, ou que concentre etapas incompatíveis. É aplicada no backend, não apenas na interface.</p>
+<h2 id="campanha-e-auditoria" class="anchor-heading"><a class="anchor-link" href="#campanha-e-auditoria" aria-label="Link direto para Campanha e auditoria">#</a>Campanha e auditoria</h2>
+<h3 id="o-que-e-a-campanha-de-recertificacao" class="anchor-heading"><a class="anchor-link" href="#o-que-e-a-campanha-de-recertificacao" aria-label="Link direto para O que é a campanha de recertificação?">#</a>O que é a campanha de recertificação?</h3>
+<p>É a revisão periódica das identidades. A campanha Q4/2026 tem marcos D+5 em 09/12/2026 e D+7 em 11/12/2026. Cada identidade recebe uma recomendação e uma decisão humana.</p>
+<h3 id="a-auditoria-e-realmente-imutavel" class="anchor-heading"><a class="anchor-link" href="#a-auditoria-e-realmente-imutavel" aria-label="Link direto para A auditoria é realmente imutável?">#</a>A auditoria é realmente imutável?</h3>
+<p>A trilha é append-only no banco, com trigger que bloqueia <code>UPDATE</code> e <code>DELETE</code>, e hash chain SHA-256. Isso prova integridade local. WORM externo, timestamp autoritativo e SIEM são fase 2.</p>
+<h3 id="como-exporto-evidencias" class="anchor-heading"><a class="anchor-link" href="#como-exporto-evidencias" aria-label="Link direto para Como exporto evidências?">#</a>Como exporto evidências?</h3>
+<p>Na aba <strong>Auditoria &amp; Exceções</strong>, use <strong>Exportar CSV</strong>. A API também expõe <code>GET /api/audit/export.csv</code>. O arquivo inclui todos os eventos, com BOM UTF-8 e hashes.</p>
+<h3 id="posso-apagar-um-evento-de-auditoria" class="anchor-heading"><a class="anchor-link" href="#posso-apagar-um-evento-de-auditoria" aria-label="Link direto para Posso apagar um evento de auditoria?">#</a>Posso apagar um evento de auditoria?</h3>
+<p>Não pela aplicação. O trigger bloqueia alterações. Correções devem ser registradas como um novo evento. Um administrador com acesso direto ao banco poderia desativar o trigger; por isso a custódia externa é importante na fase 2.</p>
+<h3 id="o-que-a-verificacao-de-integridade-faz" class="anchor-heading"><a class="anchor-link" href="#o-que-a-verificacao-de-integridade-faz" aria-label="Link direto para O que a verificação de integridade faz?">#</a>O que a verificação de integridade faz?</h3>
+<p>Recalcula a cadeia inteira, compara com os hashes persistidos e retorna <code>valid</code>, <code>checked</code>, <code>total</code>, <code>brokenAt</code> e o <code>head</code>. A verificação também gera um evento <code>AUDIT_VERIFIED</code>.</p>
+<h2 id="operacao-e-limitacoes" class="anchor-heading"><a class="anchor-link" href="#operacao-e-limitacoes" aria-label="Link direto para Operação e limitações">#</a>Operação e limitações</h2>
+<h3 id="a-documentacao-e-publica-tem-segredos" class="anchor-heading"><a class="anchor-link" href="#a-documentacao-e-publica-tem-segredos" aria-label="Link direto para A documentação é pública? Tem segredos?">#</a>A documentação é pública? Tem segredos?</h3>
+<p>O portal <code>/docs/</code> é público e sanitizado. Ele não inclui senhas, segredos TOTP, tokens de setup, chaves, IPs internos ou detalhes sensíveis de operação. A aplicação exige login.</p>
+<h3 id="como-restauro-a-demonstracao" class="anchor-heading"><a class="anchor-link" href="#como-restauro-a-demonstracao" aria-label="Link direto para Como restauro a demonstração?">#</a>Como restauro a demonstração?</h3>
+<p>A restauração da seed é um procedimento operacional destrutivo, executado pelo operador com backup e confirmação explícita. Não há botão de reset na interface de produção.</p>
+<h3 id="o-sistema-tem-api" class="anchor-heading"><a class="anchor-link" href="#o-sistema-tem-api" aria-label="Link direto para O sistema tem API?">#</a>O sistema tem API?</h3>
+<p>Sim. A API REST está documentada em <a href="/docs/api/">API REST</a>. Ela usa sessão em cookie, same-origin e TOTP; não há OAuth ou API key nesta fase.</p>
+<h3 id="o-que-fica-para-a-fase-2" class="anchor-heading"><a class="anchor-link" href="#o-que-fica-para-a-fase-2" aria-label="Link direto para O que fica para a fase 2?">#</a>O que fica para a fase 2?</h3>
+<p>SSO/MFA individual, integrações reais, WORM/SIEM, cópia off-site, CI/CD, monitoração, campanhas configuráveis, catálogo real de entitlements, criação de NHI pelo portal e pentest.</p>
+<h3 id="o-sistema-substitui-um-iam-corporativo" class="anchor-heading"><a class="anchor-link" href="#o-sistema-substitui-um-iam-corporativo" aria-label="Link direto para O sistema substitui um IAM corporativo?">#</a>O sistema substitui um IAM corporativo?</h3>
+<p>Não. Ele demonstra o fluxo de governança de terceiros e produz evidências. Para uso corporativo real, precisa integrar os sistemas de identidade, PAM, RH e service desk da organização.</p>
+<h3 id="como-reporto-um-problema" class="anchor-heading"><a class="anchor-link" href="#como-reporto-um-problema" aria-label="Link direto para Como reporto um problema?">#</a>Como reporto um problema?</h3>
+<p>Acione o operador ou administrador da plataforma. O MVP não tem canal público de incidentes nem bug bounty.</p>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/">Introdução</a></li>
+<li><a href="/docs/primeiros-passos/">Primeiros passos</a></li>
+<li><a href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/operacao/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Deploy e operação</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/glossario/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Glossário</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#produto-e-escopo">Produto e escopo</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-o-minijohnson-iam-guard">O que é o MiniJohnson IAM Guard?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#quem-usa-a-plataforma">Quem usa a plataforma?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#preciso-instalar-algo">Preciso instalar algo?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#quais-sao-as-seis-abas">Quais são as seis abas?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-sistema-funciona-no-celular">O sistema funciona no celular?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#acesso-e-mfa">Acesso e MFA</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#por-que-preciso-de-totp">Por que preciso de TOTP?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-codigo-totp-nao-funciona-o-que-fazer">O código TOTP não funciona. O que fazer?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#posso-usar-sso-ou-login-corporativo">Posso usar SSO ou login corporativo?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#a-senha-fica-gravada">A senha fica gravada?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#uso-e-decisoes">Uso e decisões</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-dry-run">O que é dry-run?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#os-dados-sao-reais">Os dados são reais?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-agente-decide-sozinho">O agente decide sozinho?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-a-triagem-de-baixo-risco">O que é a triagem de baixo risco?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-acontece-se-o-gestor-nao-decidir">O que acontece se o gestor não decidir?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#por-que-minha-aprovacao-foi-negada">Por que minha aprovação foi negada?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#posso-aprovar-minha-propria-solicitacao">Posso aprovar minha própria solicitação?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#identidades-e-acessos">Identidades e acessos</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-uma-nhi">O que é uma NHI?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-um-acesso-orfao">O que é um acesso órfão?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-ttl">O que é TTL?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#qual-a-diferenca-entre-rbac-e-abac">Qual a diferença entre RBAC e ABAC?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-pam">O que é PAM?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-sod">O que é SoD?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#campanha-e-auditoria">Campanha e auditoria</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-e-a-campanha-de-recertificacao">O que é a campanha de recertificação?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#a-auditoria-e-realmente-imutavel">A auditoria é realmente imutável?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#como-exporto-evidencias">Como exporto evidências?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#posso-apagar-um-evento-de-auditoria">Posso apagar um evento de auditoria?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-a-verificacao-de-integridade-faz">O que a verificação de integridade faz?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#operacao-e-limitacoes">Operação e limitações</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#a-documentacao-e-publica-tem-segredos">A documentação é pública? Tem segredos?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#como-restauro-a-demonstracao">Como restauro a demonstração?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-sistema-tem-api">O sistema tem API?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-que-fica-para-a-fase-2">O que fica para a fase 2?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#o-sistema-substitui-um-iam-corporativo">O sistema substitui um IAM corporativo?</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#como-reporto-um-problema">Como reporto um problema?</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acesso, autenticação com TOTP, navegação pelas seis abas e primeiras tarefas por perfil." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Primeiros passos — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Acesso, autenticação com TOTP, navegação pelas seis abas e primeiras tarefas por perfil." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/primeiros-passos/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/primeiros-passos/" />
+  <title>Primeiros passos — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="primeiros-passos">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link active" href="/docs/primeiros-passos/" aria-current="page">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Começando</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Primeiros passos</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Primeiros passos</h1>
+          <p class="doc-page-description">Acesso, autenticação com TOTP, navegação pelas seis abas e primeiras tarefas por perfil.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>3 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Este guia leva você do login à primeira tarefa em cada perfil. A plataforma foi desenhada para ser usada no navegador, sem instalação de cliente.</p>
+<h2 id="acesso" class="anchor-heading"><a class="anchor-link" href="#acesso" aria-label="Link direto para Acesso">#</a>Acesso</h2>
+<p><strong>URL de demonstração:</strong> <a href="https://minijohnsoniamguard.clebson.dev.br" target="_blank" rel="noopener noreferrer">https://minijohnsoniamguard.clebson.dev.br</a></p>
+<p>As credenciais são nominais e fornecidas pelo administrador da plataforma. Esta documentação é pública e <strong>não reproduz senhas, segredos TOTP, tokens de setup ou chaves de criptografia</strong>.</p>
+<div class="callout callout-warning">
+<p><strong>Nunca compartilhe seu código TOTP.</strong> O código de seis dígitos é pessoal e muda a cada 30 segundos. Em caso de perda do autenticador, acione o administrador para reconfigurar o segundo fator.</p>
+</div><h2 id="login-com-mfa" class="anchor-heading"><a class="anchor-link" href="#login-com-mfa" aria-label="Link direto para Login com MFA">#</a>Login com MFA</h2>
+<ol>
+<li>Abra a URL da plataforma.</li>
+<li>Informe o <strong>e-mail corporativo</strong>.</li>
+<li>Informe a <strong>senha</strong>.</li>
+<li>Gere o código de <strong>6 dígitos</strong> no aplicativo autenticador e informe no campo TOTP.</li>
+<li>Clique em <strong>Entrar</strong>.</li>
+</ol>
+<p>O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca. O cookie é <code>HttpOnly</code>, <code>SameSite=Lax</code> e <code>Secure</code> quando a aplicação está atrás de HTTPS.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>INVALID_CREDENTIALS</code></td>
+<td>Confira e-mail, senha e relógio do celular; gere um novo TOTP</td>
+</tr>
+<tr>
+<td>Sessão expirada</td>
+<td>Faça login novamente; a sessão padrão dura 8 horas</td>
+</tr>
+<tr>
+<td>TOTP sempre inválido</td>
+<td>Peça ao administrador para reconfigurar o autenticador</td>
+</tr>
+<tr>
+<td>Login em loop</td>
+<td>Verifique <code>COOKIE_SECURE</code> e <code>APP_ORIGIN</code> no deploy</td>
+</tr>
+</tbody></table></div>
+<h2 id="as-seis-abas" class="anchor-heading"><a class="anchor-link" href="#as-seis-abas" aria-label="Link direto para As seis abas">#</a>As seis abas</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aba</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Visão Geral &amp; Tese</strong></td>
+<td>KPIs, gráficos de decisão, pilares da tese e indicadores de fadiga</td>
+</tr>
+<tr>
+<td><strong>Inventário &amp; Matriz</strong></td>
+<td>Tipos de terceiros, inventário de identidades e matriz terceiro × sistema × permissão × prazo × aprovador</td>
+</tr>
+<tr>
+<td><strong>Ciclo de Vida &amp; ABAC</strong></td>
+<td>Seis etapas do ciclo, simulador ABAC, eventos de contrato, função e inatividade</td>
+</tr>
+<tr>
+<td><strong>Campanha de Recertificação</strong></td>
+<td>Fila de revisão, recomendações do agente, decisões e solicitações pendentes</td>
+</tr>
+<tr>
+<td><strong>Auditoria &amp; Exceções</strong></td>
+<td>Órfãos, SLA, verificação da hash chain, log e exportação CSV</td>
+</tr>
+<tr>
+<td><strong>Roteiro da Banca</strong></td>
+<td>Papéis, perguntas orientadoras e sequência de demonstração</td>
+</tr>
+</tbody></table></div>
+<p>O botão <strong>Nova Solicitação (Jira)</strong> aparece para ADMIN, SPONSOR e IAM_ANALYST. O botão <strong>Sair</strong> encerra a sessão no servidor e limpa o cookie.</p>
+<h2 id="primeiras-tarefas-por-perfil" class="anchor-heading"><a class="anchor-link" href="#primeiras-tarefas-por-perfil" aria-label="Link direto para Primeiras tarefas por perfil">#</a>Primeiras tarefas por perfil</h2>
+<h3 id="sponsor-ou-solicitante" class="anchor-heading"><a class="anchor-link" href="#sponsor-ou-solicitante" aria-label="Link direto para Sponsor ou solicitante">#</a>Sponsor ou solicitante</h3>
+<ol>
+<li>Abra <strong>Nova Solicitação (Jira)</strong>.</li>
+<li>Preencha nome da identidade, fornecedor, sistema, proprietário, permissão, fim de contrato e justificativa.</li>
+<li>Envie e acompanhe o ticket gerado em <strong>Campanha de Recertificação</strong>.</li>
+<li>Não aprove a própria solicitação: a segregação de funções bloqueia essa ação.</li>
+</ol>
+<h3 id="aprovador-proprietario" class="anchor-heading"><a class="anchor-link" href="#aprovador-proprietario" aria-label="Link direto para Aprovador (proprietário)">#</a>Aprovador (proprietário)</h3>
+<ol>
+<li>Abra <strong>Campanha de Recertificação</strong> e localize a solicitação pendente.</li>
+<li>Confira o contexto, o contrato e a justificativa.</li>
+<li>Aprove ou rejeite com justificativa.</li>
+<li>Se a solicitação for privilegiada, a etapa CISO será exigida depois.</li>
+</ol>
+<h3 id="ciso" class="anchor-heading"><a class="anchor-link" href="#ciso" aria-label="Link direto para CISO">#</a>CISO</h3>
+<ol>
+<li>Revise a solicitação privilegiada após a aprovação do proprietário.</li>
+<li>Registre a aprovação CISO com justificativa.</li>
+<li>Acompanhe a campanha e as exceções.</li>
+<li>Execute a simulação de SLA quando necessário.</li>
+</ol>
+<h3 id="auditor" class="anchor-heading"><a class="anchor-link" href="#auditor" aria-label="Link direto para Auditor">#</a>Auditor</h3>
+<ol>
+<li>Abra <strong>Auditoria &amp; Exceções</strong>.</li>
+<li>Execute a varredura de órfãos.</li>
+<li>Verifique a integridade da hash chain.</li>
+<li>Exporte o CSV com a trilha completa.</li>
+</ol>
+<h3 id="analista-iam" class="anchor-heading"><a class="anchor-link" href="#analista-iam" aria-label="Link direto para Analista IAM">#</a>Analista IAM</h3>
+<ol>
+<li>Use <strong>Ciclo de Vida &amp; ABAC</strong> para simular eventos e avaliar atributos.</li>
+<li>Aplique a triagem supervisionada de baixo risco na campanha.</li>
+<li>Crie solicitações quando necessário.</li>
+</ol>
+<h2 id="navegacao-e-atalhos" class="anchor-heading"><a class="anchor-link" href="#navegacao-e-atalhos" aria-label="Link direto para Navegação e atalhos">#</a>Navegação e atalhos</h2>
+<ul>
+<li>A barra de abas permanece no topo; o estado é persistido no servidor a cada ação.</li>
+<li>Filtros de inventário e campanha são locais e não alteram os dados.</li>
+<li>O botão <strong>Documentação</strong> abre este portal em uma nova aba, sem sair da aplicação.</li>
+<li>Em telas menores, o menu lateral da documentação vira um drawer.</li>
+</ul>
+<h2 id="o-que-fazer-depois" class="anchor-heading"><a class="anchor-link" href="#o-que-fazer-depois" aria-label="Link direto para O que fazer depois">#</a>O que fazer depois</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Próxima leitura</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entender papéis e regras de aprovação</td>
+<td><a href="/docs/perfis-permissoes/">Perfis e permissões</a></td>
+</tr>
+<tr>
+<td>Entender o modelo de dados</td>
+<td><a href="/docs/terceiros-identidades/">Terceiros e identidades</a></td>
+</tr>
+<tr>
+<td>Criar e aprovar uma solicitação</td>
+<td><a href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></td>
+</tr>
+<tr>
+<td>Conduzir a recertificação</td>
+<td><a href="/docs/guia-recertificacao/">Recertificação e exceções</a></td>
+</tr>
+<tr>
+<td>Integrar via API</td>
+<td><a href="/docs/api/">API REST</a></td>
+</tr>
+</tbody></table></div>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Introdução</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/perfis-permissoes/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Perfis e permissões</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#acesso">Acesso</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#login-com-mfa">Login com MFA</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#as-seis-abas">As seis abas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#primeiras-tarefas-por-perfil">Primeiras tarefas por perfil</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sponsor-ou-solicitante">Sponsor ou solicitante</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#aprovador-proprietario">Aprovador (proprietário)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#ciso">CISO</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditor">Auditor</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#analista-iam">Analista IAM</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#navegacao-e-atalhos">Navegação e atalhos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fazer-depois">O que fazer depois</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

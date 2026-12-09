@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Política determinística, regras de recomendação, versão e o princípio da decisão humana." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Agente XAI — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Política determinística, regras de recomendação, versão e o princípio da decisão humana." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/xai/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/xai/" />
+  <title>Agente XAI — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="xai">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link active" href="/docs/xai/" aria-current="page">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Conceitos</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Agente XAI</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Agente XAI</h1>
+          <p class="doc-page-description">Política determinística, regras de recomendação, versão e o princípio da decisão humana.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>5 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O MiniJohnson IAM Guard usa um <strong>agente explicável determinístico</strong> para recomendar o que fazer com cada identidade. Ele não é um LLM, não aprende com o histórico e não toma decisões sozinho. Aplica uma política versionada, com regras ordenadas, e devolve uma recomendação com o motivo em linguagem natural.</p>
+<blockquote>
+<p><strong>Princípio:</strong> a IA recomenda; a decisão é humana e auditável.</p>
+</blockquote>
+<h2 id="o-que-o-agente-e-e-o-que-nao-e" class="anchor-heading"><a class="anchor-link" href="#o-que-o-agente-e-e-o-que-nao-e" aria-label="Link direto para O que o agente é — e o que não é">#</a>O que o agente é — e o que não é</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>É</th>
+<th>Não é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Motor de regras determinístico</td>
+<td>Modelo generativo ou LLM</td>
+</tr>
+<tr>
+<td>Política versionada (<code>2026.12-v1</code>)</td>
+<td>Caixa-preta treinada com dados históricos</td>
+</tr>
+<tr>
+<td>Explicação baseada nos atributos que dispararam a regra</td>
+<td>Justificativa inventada ou probabilística</td>
+</tr>
+<tr>
+<td>Recomendação sujeita a decisão humana</td>
+<td>Ação automática irreversível</td>
+</tr>
+<tr>
+<td>Executado no servidor</td>
+<td>Cálculo no navegador</td>
+</tr>
+</tbody></table></div>
+<p>A mesma entrada produz a mesma saída. Isso é intencional: a banca e o auditor precisam conseguir reproduzir a recomendação.</p>
+<h2 id="entradas-usadas" class="anchor-heading"><a class="anchor-link" href="#entradas-usadas" aria-label="Link direto para Entradas usadas">#</a>Entradas usadas</h2>
+<p>O motor <code>assessIdentity</code> considera:</p>
+<ul>
+<li>status e data de término do contrato;</li>
+<li>dias desde o último login;</li>
+<li>permissão atual (para detectar privilégio);</li>
+<li>indicador de identidade não humana (<code>is_nhi</code>);</li>
+<li>presença de MFA válido.</li>
+</ul>
+<p>A permissão é considerada privilegiada quando contém <code>admin</code>, <code>root</code>, <code>global</code>, <code>privilegiad</code> ou <code>superuser</code> (sem diferenciar maiúsculas e minúsculas).</p>
+<h2 id="regras-em-ordem" class="anchor-heading"><a class="anchor-link" href="#regras-em-ordem" aria-label="Link direto para Regras, em ordem">#</a>Regras, em ordem</h2>
+<p>A primeira regra que casa é aplicada. A ordem existe para que o risco mais grave prevaleça.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Condição</th>
+<th>Recomendação</th>
+<th>Risco</th>
+<th>Racional</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Contrato encerrado ou vencido</td>
+<td><strong>Revogar</strong></td>
+<td>Crítico</td>
+<td>Acesso órfão: a base contratual acabou, mas a conta segue ativa</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Inatividade superior a 30 dias</td>
+<td><strong>Revogar</strong></td>
+<td>Alto</td>
+<td>Conta esquecida ou mudança de função no fornecedor</td>
+</tr>
+<tr>
+<td>3</td>
+<td>NHI com permissão privilegiada</td>
+<td><strong>Reduzir</strong></td>
+<td>Médio</td>
+<td>Escopo amplo e rotação de credencial pendente</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Privilegiada sem MFA</td>
+<td><strong>Reduzir</strong></td>
+<td>Alto</td>
+<td>Falta autenticação forte para sustentar o privilégio</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Privilegiada com MFA</td>
+<td><strong>Reduzir</strong></td>
+<td>Alto</td>
+<td>Manter apenas o escopo mínimo comprovadamente usado</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Último login há 7 dias ou menos</td>
+<td><strong>Manter</strong></td>
+<td>Baixo</td>
+<td>Uso consistente com a função, MFA ativo e contrato vigente</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nenhuma das anteriores</td>
+<td><strong>Manter</strong></td>
+<td>Médio</td>
+<td>Contrato vigente, mas frequência de uso merece revisão</td>
+</tr>
+</tbody></table></div>
+<h3 id="por-que-privilegiada-sempre-recomenda-reduzir" class="anchor-heading"><a class="anchor-link" href="#por-que-privilegiada-sempre-recomenda-reduzir" aria-label="Link direto para Por que “privilegiada” sempre recomenda reduzir">#</a>Por que “privilegiada” sempre recomenda reduzir</h3>
+<p>A regra não afirma que todo acesso administrativo é indevido. Ela parte do princípio de menor privilégio: antes de renovar um acesso amplo, o proprietário deve demonstrar que o escopo é necessário. Se o uso real indica apenas uma parte da permissão, o caminho é reduzir.</p>
+<p>É por isso que <strong>ID-002 (Admin Financeiro + QA)</strong> recebe <code>Reduzir</code>: o uso observado é de QA, não de administração financeira.</p>
+<h3 id="por-que-contrato-vence-inatividade" class="anchor-heading"><a class="anchor-link" href="#por-que-contrato-vence-inatividade" aria-label="Link direto para Por que contrato vence inatividade">#</a>Por que contrato vence inatividade</h3>
+<p>Se o contrato acabou, a revogação é imediata, mesmo que a conta tenha sido usada ontem. O contrato é a base legal e operacional do acesso; a inatividade é um sinal secundário.</p>
+<h2 id="exemplos-da-seed" class="anchor-heading"><a class="anchor-link" href="#exemplos-da-seed" aria-label="Link direto para Exemplos da seed">#</a>Exemplos da seed</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Identidade</th>
+<th>Atributos relevantes</th>
+<th>Recomendação</th>
+<th>Motivo resumido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ID-001 Lucas</td>
+<td>Contrato ativo, login há 2 dias, PAM</td>
+<td>Manter</td>
+<td>Uso consistente, MFA e sessões sem anomalia</td>
+</tr>
+<tr>
+<td>ID-002 Camila</td>
+<td>Admin no ERP, uso de QA</td>
+<td>Reduzir</td>
+<td>Excesso de privilégio</td>
+</tr>
+<tr>
+<td>ID-003 Marcos</td>
+<td>Contrato encerrado</td>
+<td>Revogar</td>
+<td>Órfão crítico</td>
+</tr>
+<tr>
+<td>ID-004 NHI</td>
+<td>Chave de API, escrita ampla, sem MFA</td>
+<td>Reduzir</td>
+<td>Rotação e escopo mínimo</td>
+</tr>
+<tr>
+<td>ID-005 Juliana</td>
+<td>Login recente, risco baixo</td>
+<td>Manter</td>
+<td>Uso diário compatível com N1</td>
+</tr>
+<tr>
+<td>ID-006 Bruno</td>
+<td>47 dias sem login</td>
+<td>Revogar</td>
+<td>Inatividade</td>
+</tr>
+<tr>
+<td>ID-007 Thiago</td>
+<td>Contrato encerrado, uso recente</td>
+<td>Revogar</td>
+<td>Órfão com acesso a logs</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-info">
+<p><strong>A recomendação é um insumo, não um veredito.</strong> O proprietário pode manter uma identidade mesmo com recomendação de redução, desde que registre justificativa e evidência. O contrário também vale: pode revogar uma identidade recomendada para manter. A responsabilidade é humana.</p>
+</div><h2 id="explicabilidade-na-pratica" class="anchor-heading"><a class="anchor-link" href="#explicabilidade-na-pratica" aria-label="Link direto para Explicabilidade na prática">#</a>Explicabilidade na prática</h2>
+<p>Cada recomendação carrega:</p>
+<ul>
+<li><code>ai_recommendation</code> — <code>Manter</code>, <code>Reduzir</code> ou <code>Revogar</code>;</li>
+<li><code>ai_reason</code> — texto com os atributos que dispararam a regra;</li>
+<li>versão da política — <code>2026.12-v1</code>;</li>
+<li>evento de auditoria com o payload da avaliação.</li>
+</ul>
+<p>Exemplo de razão:</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">Inatividade superior a 30 dias (47 dias sem login). Provável mudança de
+função no fornecedor ou conta esquecida.
+</code></pre>
+    </div>
+<p>A explicação não é gerada por IA generativa: é montada pela regra que casou. Isso permite testar, versionar e reproduzir o resultado.</p>
+<h2 id="onde-a-recomendacao-aparece" class="anchor-heading"><a class="anchor-link" href="#onde-a-recomendacao-aparece" aria-label="Link direto para Onde a recomendação aparece">#</a>Onde a recomendação aparece</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>O que acontece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seed</td>
+<td>As sete identidades recebem recomendação e risco iniciais</td>
+</tr>
+<tr>
+<td>Provisionamento</td>
+<td>A nova identidade é avaliada e nasce com recomendação</td>
+</tr>
+<tr>
+<td>Evento de ciclo de vida</td>
+<td>A recomendação é atualizada conforme o evento</td>
+</tr>
+<tr>
+<td>Campanha</td>
+<td>A recomendação é exibida ao decisor</td>
+</tr>
+<tr>
+<td>Triagem de baixo risco</td>
+<td>A recomendação é gravada como decisão supervisionada</td>
+</tr>
+</tbody></table></div>
+<p>O motor não é reexecutado em tempo real a cada carregamento de tela. A recomendação é persistida. Se os atributos mudarem, ela é atualizada pelos eventos ou por uma nova avaliação.</p>
+<h2 id="decisao-humana-e-segregacao" class="anchor-heading"><a class="anchor-link" href="#decisao-humana-e-segregacao" aria-label="Link direto para Decisão humana e segregação">#</a>Decisão humana e segregação</h2>
+<p>A recomendação não contorna as regras de governança:</p>
+<ul>
+<li>toda decisão exige justificativa e evidência;</li>
+<li>o solicitante não aprova a própria solicitação;</li>
+<li>o proprietário só decide suas identidades;</li>
+<li>manter acesso privilegiado exige CISO;</li>
+<li>a triagem automática é limitada a baixo risco e é registrada como supervisionada;</li>
+<li>o agente não tem sessão de usuário nem papel RBAC.</li>
+</ul>
+<h2 id="limitacoes-e-riscos" class="anchor-heading"><a class="anchor-link" href="#limitacoes-e-riscos" aria-label="Link direto para Limitações e riscos">#</a>Limitações e riscos</h2>
+<ol>
+<li><strong>Heurística textual.</strong> A detecção de privilégio depende de palavras na permissão. Um entitlement privilegiado com nome incomum pode não ser detectado.</li>
+<li><strong>Sem telemetria real.</strong> O último login e o uso vêm da seed ou de simulação. Em produção, seria necessário integrar ERP/RH, Entra ID e PAM.</li>
+<li><strong>Sem aprendizado.</strong> O agente não melhora com o histórico nem detecta anomalias estatísticas.</li>
+<li><strong>Sem análise de fair bias.</strong> Não há estudo de viés por fornecedor, nacionalidade ou tipo de contrato.</li>
+<li><strong>Sem explicação contrafactual.</strong> O texto explica a regra que casou, mas não simula “o que mudaria se o TTL fosse outro”.</li>
+<li><strong>Política no código.</strong> Alterar regras exige mudança de código, testes e nova versão. Não há editor de políticas na interface.</li>
+</ol>
+<h2 id="governanca-da-politica" class="anchor-heading"><a class="anchor-link" href="#governanca-da-politica" aria-label="Link direto para Governança da política">#</a>Governança da política</h2>
+<p>Uma mudança de política deve seguir este ciclo:</p>
+<ol>
+<li>descrever a regra e o risco que ela mitiga;</li>
+<li>adicionar ou ajustar testes;</li>
+<li>atualizar <code>XAI_POLICY_VERSION</code>;</li>
+<li>revisar o impacto nas identidades existentes;</li>
+<li>registrar a mudança no changelog;</li>
+<li>comunicar os decisores.</li>
+</ol>
+<p>A versão atual é <strong><code>2026.12-v1</code></strong>. A fase 2 pode evoluir para regras configuráveis, simulador de impacto e monitoração de qualidade das recomendações.</p>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li>
+<li><a href="/docs/auditoria/">Auditoria e evidências</a></li>
+<li><a href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/campanha-sla/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Campanha, SLA e órfãos</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/auditoria/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Auditoria e evidências</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-agente-e-e-o-que-nao-e">O que o agente é — e o que não é</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#entradas-usadas">Entradas usadas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#regras-em-ordem">Regras, em ordem</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#por-que-privilegiada-sempre-recomenda-reduzir">Por que “privilegiada” sempre recomenda reduzir</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#por-que-contrato-vence-inatividade">Por que contrato vence inatividade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exemplos-da-seed">Exemplos da seed</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#explicabilidade-na-pratica">Explicabilidade na prática</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#onde-a-recomendacao-aparece">Onde a recomendação aparece</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#decisao-humana-e-segregacao">Decisão humana e segregação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes-e-riscos">Limitações e riscos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#governanca-da-politica">Governança da política</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

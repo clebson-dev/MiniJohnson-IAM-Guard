@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Termos de IAM, ABAC, PAM, SoD, TTL, NHI, SLA, XAI e auditoria." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Glossário — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Termos de IAM, ABAC, PAM, SoD, TTL, NHI, SLA, XAI e auditoria." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/glossario/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/glossario/" />
+  <title>Glossário — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="glossario">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link active" href="/docs/glossario/" aria-current="page">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Apêndices</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Glossário</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Glossário</h1>
+          <p class="doc-page-description">Termos de IAM, ABAC, PAM, SoD, TTL, NHI, SLA, XAI e auditoria.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>3 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>Termos de IAM, governança, auditoria e operação usados na plataforma e nesta documentação.</p>
+<h2 id="a-c" class="anchor-heading"><a class="anchor-link" href="#a-c" aria-label="Link direto para A–C">#</a>A–C</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ABAC</strong></td>
+<td>Attribute-Based Access Control. Controle de acesso baseado em atributos, como contrato, MFA, TTL e PAM.</td>
+</tr>
+<tr>
+<td><strong>Acesso órfão</strong></td>
+<td>Conta ativa cuja justificativa terminou: contrato encerrado, contrato vencido ou inatividade prolongada.</td>
+</tr>
+<tr>
+<td><strong>Aprovação</strong></td>
+<td>Registro formal de uma etapa de decisão. No MVP, as etapas são <code>OWNER</code> e <code>CISO</code>.</td>
+</tr>
+<tr>
+<td><strong>Argon2id</strong></td>
+<td>Algoritmo de hash de senha resistente a GPU e side-channel, usado para armazenar senhas.</td>
+</tr>
+<tr>
+<td><strong>Auditoria</strong></td>
+<td>Trilha de eventos que registra quem fez o quê, quando, com qual justificativa e evidência.</td>
+</tr>
+<tr>
+<td><strong>Campanha</strong></td>
+<td>Ciclo periódico de recertificação de acessos. No MVP, <code>CAMP-Q4-2026</code>.</td>
+</tr>
+<tr>
+<td><strong>CISO</strong></td>
+<td>Chief Information Security Officer. Papel responsável por aprovar acesso privilegiado e manter privilégios.</td>
+</tr>
+<tr>
+<td><strong>Contrato</strong></td>
+<td>Vínculo temporal entre fornecedor e empresa; define a base legal e o prazo máximo do acesso.</td>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Formato de exportação da trilha de auditoria, com BOM UTF-8 e hashes.</td>
+</tr>
+</tbody></table></div>
+<h2 id="d-h" class="anchor-heading"><a class="anchor-link" href="#d-h" aria-label="Link direto para D–H">#</a>D–H</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Decisão</strong></td>
+<td>Resultado humano da recertificação: <code>Manter</code>, <code>Reduzir</code> ou <code>Revogar</code>.</td>
+</tr>
+<tr>
+<td><strong>Dry-run</strong></td>
+<td>Integração simulada de forma explícita, sem chamada real ao sistema externo.</td>
+</tr>
+<tr>
+<td><strong>D+5 / D+7</strong></td>
+<td>Marcos de SLA da campanha: alerta/cobrança e escalonamento com suspensão.</td>
+</tr>
+<tr>
+<td><strong>Entitlement</strong></td>
+<td>Permissão ou direito específico dentro de um sistema.</td>
+</tr>
+<tr>
+<td><strong>Entra ID</strong></td>
+<td>Microsoft Entra ID, provedor de identidade corporativo. No MVP, integração dry-run.</td>
+</tr>
+<tr>
+<td><strong>Evidência</strong></td>
+<td>Referência verificável que sustenta uma decisão: ticket, log, contrato, sessão PAM.</td>
+</tr>
+<tr>
+<td><strong>Fastify</strong></td>
+<td>Framework HTTP em Node.js usado pela API.</td>
+</tr>
+<tr>
+<td><strong>Hash chain</strong></td>
+<td>Encadeamento de hashes em que cada evento cobre o hash anterior, permitindo detectar adulteração.</td>
+</tr>
+<tr>
+<td><strong>Helmet</strong></td>
+<td>Middleware de headers de segurança do Fastify.</td>
+</tr>
+</tbody></table></div>
+<h2 id="i-m" class="anchor-heading"><a class="anchor-link" href="#i-m" aria-label="Link direto para I–M">#</a>I–M</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IAM</strong></td>
+<td>Identity and Access Management. Gestão de identidades e acessos.</td>
+</tr>
+<tr>
+<td><strong>Identidade</strong></td>
+<td>Registro de uma pessoa ou serviço que acessa sistemas; no MVP, <code>ID-001</code>...</td>
+</tr>
+<tr>
+<td><strong>IdP</strong></td>
+<td>Identity Provider. Provedor de identidade, como Entra ID.</td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>Just-in-time access. Concessão temporária e sob demanda de privilégio.</td>
+</tr>
+<tr>
+<td><strong>Jira Service Management</strong></td>
+<td>Sistema de tickets e fluxo de atendimento; no MVP, conector dry-run.</td>
+</tr>
+<tr>
+<td><strong>LGPD</strong></td>
+<td>Lei Geral de Proteção de Dados. O MVP usa dados sintéticos; uso real exige avaliação jurídica.</td>
+</tr>
+<tr>
+<td><strong>Menor privilégio</strong></td>
+<td>Conceder apenas o acesso necessário para a função e pelo menor tempo possível.</td>
+</tr>
+<tr>
+<td><strong>MFA</strong></td>
+<td>Autenticação multifator. No MVP, senha + TOTP.</td>
+</tr>
+<tr>
+<td><strong>MVP</strong></td>
+<td>Minimum Viable Product. Versão mínima funcional para demonstrar valor e validar o fluxo.</td>
+</tr>
+</tbody></table></div>
+<h2 id="n-r" class="anchor-heading"><a class="anchor-link" href="#n-r" aria-label="Link direto para N–R">#</a>N–R</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>NHI</strong></td>
+<td>Non-Human Identity. Identidade não humana: serviço, bot, chave de API ou conta de integração.</td>
+</tr>
+<tr>
+<td><strong>PAM</strong></td>
+<td>Privileged Access Management. Controle de sessões privilegiadas, cofres e gravação.</td>
+</tr>
+<tr>
+<td><strong>PEP</strong></td>
+<td>Policy Enforcement Point. Ponto que aplica uma decisão de política de acesso.</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>Banco de dados relacional usado para persistência.</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-Based Access Control. Controle de acesso baseado em papéis.</td>
+</tr>
+<tr>
+<td><strong>Recertificação</strong></td>
+<td>Revisão periódica que confirma, reduz ou revoga um acesso existente.</td>
+</tr>
+<tr>
+<td><strong>Reduzir</strong></td>
+<td>Decisão que mantém o acesso com permissão menor e novo TTL.</td>
+</tr>
+<tr>
+<td><strong>Revogar</strong></td>
+<td>Decisão que encerra o acesso e marca a identidade como <code>Revogado</code>.</td>
+</tr>
+<tr>
+<td><strong>Risco</strong></td>
+<td>Classificação <code>Baixo</code>, <code>Médio</code>, <code>Alto</code> ou <code>Crítico</code> atribuída à identidade.</td>
+</tr>
+</tbody></table></div>
+<h2 id="s-z" class="anchor-heading"><a class="anchor-link" href="#s-z" aria-label="Link direto para S–Z">#</a>S–Z</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SLA</strong></td>
+<td>Service Level Agreement. Prazo e consequência para uma decisão; na campanha, D+5 e D+7.</td>
+</tr>
+<tr>
+<td><strong>SoD</strong></td>
+<td>Segregation of Duties. Impede que a mesma pessoa concentre etapas incompatíveis.</td>
+</tr>
+<tr>
+<td><strong>Sponsor</strong></td>
+<td>Papel que patrocina e solicita o acesso de um terceiro.</td>
+</tr>
+<tr>
+<td><strong>Suspenso</strong></td>
+<td>Estado em que o acesso está bloqueado preventivamente, mas a identidade não foi revogada.</td>
+</tr>
+<tr>
+<td><strong>Ticket</strong></td>
+<td>Identificador da solicitação no service desk; no MVP, <code>JIRA-5xxx</code>.</td>
+</tr>
+<tr>
+<td><strong>TOTP</strong></td>
+<td>Time-based One-Time Password. Código de 6 dígitos que muda a cada 30 segundos.</td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>Time To Live. Janela máxima de validade do acesso.</td>
+</tr>
+<tr>
+<td><strong>WORM</strong></td>
+<td>Write Once, Read Many. Armazenamento que não permite alteração após a escrita.</td>
+</tr>
+<tr>
+<td><strong>XAI</strong></td>
+<td>Explainable AI. No MVP, motor determinístico que explica a recomendação com os atributos que a dispararam.</td>
+</tr>
+<tr>
+<td><strong>Zod</strong></td>
+<td>Biblioteca de validação de schemas usada nas rotas.</td>
+</tr>
+</tbody></table></div>
+<h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
+<ul>
+<li><a href="/docs/terceiros-identidades/">Conceitos</a></li>
+<li><a href="/docs/api/">API REST</a></li>
+<li><a href="/docs/faq/">Perguntas frequentes</a></li>
+</ul>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/faq/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Perguntas frequentes</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/limitacoes-changelog/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Limitações e changelog</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#a-c">A–C</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#d-h">D–H</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#i-m">I–M</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#n-r">N–R</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#s-z">S–Z</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Papéis RBAC, matriz de permissões, segregação de funções e regras de aprovação." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Perfis e permissões — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="Papéis RBAC, matriz de permissões, segregação de funções e regras de aprovação." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/perfis-permissoes/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/perfis-permissoes/" />
+  <title>Perfis e permissões — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="perfis-permissoes">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link active" href="/docs/perfis-permissoes/" aria-current="page">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Começando</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Perfis e permissões</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Perfis e permissões</h1>
+          <p class="doc-page-description">Papéis RBAC, matriz de permissões, segregação de funções e regras de aprovação.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>4 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>A plataforma usa <strong>RBAC</strong> para definir quem pode executar cada operação e <strong>segregação de funções (SoD)</strong> para impedir conflitos de interesse. O RBAC não substitui o ABAC: mesmo com o papel correto, o acesso pode ser negado por contrato, TTL, MFA ou PAM.</p>
+<h2 id="papeis" class="anchor-heading"><a class="anchor-link" href="#papeis" aria-label="Link direto para Papéis">#</a>Papéis</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Papel na interface</th>
+<th>Responsabilidade principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ADMIN</code></td>
+<td>Administrador da Plataforma</td>
+<td>Operação, contingência e configuração</td>
+</tr>
+<tr>
+<td><code>SPONSOR</code></td>
+<td>Sponsor / Solicitante</td>
+<td>Abrir solicitações de acesso</td>
+</tr>
+<tr>
+<td><code>APPROVER</code></td>
+<td>Gerente Aprovador</td>
+<td>Aprovar como proprietário e recertificar suas identidades</td>
+</tr>
+<tr>
+<td><code>CISO</code></td>
+<td>CISO / Segurança da Informação</td>
+<td>Aprovar acesso privilegiado, decidir e tratar exceções</td>
+</tr>
+<tr>
+<td><code>AUDITOR</code></td>
+<td>Auditor de Segurança</td>
+<td>Varredura de órfãos, SLA, auditoria e exportação</td>
+</tr>
+<tr>
+<td><code>IAM_ANALYST</code></td>
+<td>Analista IAM / ABAC</td>
+<td>Solicitações, triagem de baixo risco e eventos de ciclo</td>
+</tr>
+<tr>
+<td><code>THIRD_PARTY</code></td>
+<td>Terceiro</td>
+<td>Reservado para evolução; não é usado na seed atual</td>
+</tr>
+</tbody></table></div>
+<div class="callout callout-info">
+<p><strong>Por que existe ADMIN?</strong> O administrador garante continuidade operacional. Ele pode atuar como contingência nas etapas de aprovação, mas <strong>não pode aprovar a própria solicitação</strong>: a regra de SoD vale para todos os papéis.</p>
+</div><h2 id="matriz-de-permissoes" class="anchor-heading"><a class="anchor-link" href="#matriz-de-permissoes" aria-label="Link direto para Matriz de permissões">#</a>Matriz de permissões</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th align="center">ADMIN</th>
+<th align="center">SPONSOR</th>
+<th align="center">APPROVER</th>
+<th align="center">CISO</th>
+<th align="center">AUDITOR</th>
+<th align="center">IAM_ANALYST</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ver painel, inventário e estado</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Criar solicitação</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Aprovar etapa do proprietário</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓¹</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Aprovar etapa CISO (privilegiado)</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Rejeitar solicitação</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓¹</td>
+<td align="center">✓²</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Recertificar identidade</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓¹</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Renovar acesso privilegiado (“Manter”)</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Triagem XAI de baixo risco</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Avaliar ABAC</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Simular evento de ciclo de vida</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Varrer acessos órfãos</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Simular SLA / suspender pendentes</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">—</td>
+</tr>
+<tr>
+<td>Consultar auditoria</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Verificar hash chain</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Exportar CSV</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+</tr>
+</tbody></table></div>
+<p>¹ O <code>APPROVER</code> só atua quando é o <strong>proprietário interno</strong> da solicitação ou da identidade. Caso contrário, recebe <code>NOT_OWNER</code>.</p>
+<p>² O <code>CISO</code> rejeita a etapa que estiver pendente. Antes da aprovação do proprietário, a etapa é dele; depois, a etapa pendente é a do CISO. Em ambos os casos o CISO precisa estar autenticado e a solicitação não pode ter sido criada por ele.</p>
+<h2 id="regras-de-segregacao-de-funcoes" class="anchor-heading"><a class="anchor-link" href="#regras-de-segregacao-de-funcoes" aria-label="Link direto para Regras de segregação de funções">#</a>Regras de segregação de funções</h2>
+<ol>
+<li><strong>Solicitante ≠ aprovador.</strong> Quem criou a solicitação não pode aprová-la, mesmo sendo ADMIN.</li>
+<li><strong>Aprovação do proprietário.</strong> A primeira etapa exige o proprietário interno da solicitação. ADMIN pode atuar como contingência.</li>
+<li><strong>Aprovação CISO.</strong> Se a permissão for privilegiada, uma segunda aprovação é obrigatória. Somente <code>CISO</code> ou <code>ADMIN</code> podem registrar essa etapa.</li>
+<li><strong>Recertificação privilegiada.</strong> Um <code>APPROVER</code> proprietário pode reduzir ou revogar, mas <strong>manter</strong> um acesso privilegiado exige <code>CISO</code> ou <code>ADMIN</code>.</li>
+<li><strong>Triagem supervisionada.</strong> A triagem automática de baixo risco só pode ser aplicada por <code>ADMIN</code> ou <code>IAM_ANALYST</code>, e apenas a identidades com risco <code>Baixo</code> e decisão pendente.</li>
+<li><strong>Auditor não decide.</strong> O <code>AUDITOR</code> consulta, verifica e exporta; não aprova solicitações nem recertifica identidades.</li>
+</ol>
+<h2 id="status-e-transicoes" class="anchor-heading"><a class="anchor-link" href="#status-e-transicoes" aria-label="Link direto para Status e transições">#</a>Status e transições</h2>
+<h3 id="solicitacao" class="anchor-heading"><a class="anchor-link" href="#solicitacao" aria-label="Link direto para Solicitação">#</a>Solicitação</h3>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">text</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-text">Pendente ──► Provisionada
+   │
+   └──► Rejeitada
+</code></pre>
+    </div>
+<ul>
+<li><strong>Pendente:</strong> aguardando a etapa do proprietário. Se a solicitação for privilegiada e o proprietário já tiver aprovado, a interface mostra <strong>“Aguardando CISO”</strong>; o registro continua como <code>Pendente</code> até a segunda aprovação.</li>
+<li><strong>Provisionada:</strong> todas as aprovações exigidas foram concluídas e a identidade foi criada.</li>
+<li><strong>Rejeitada:</strong> a solicitação foi encerrada sem provisionamento.</li>
+<li><strong>Aprovada</strong> e <strong>Cancelada</strong> existem no schema, mas não são usadas pelo fluxo atual.</li>
+</ul>
+<p>O histórico de aprovações (<code>approvals</code>) é a fonte de verdade para saber em que etapa a solicitação está. O status <code>Pendente</code> sozinho não distingue “aguardando proprietário” de “aguardando CISO”.</p>
+<h3 id="identidade" class="anchor-heading"><a class="anchor-link" href="#identidade" aria-label="Link direto para Identidade">#</a>Identidade</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Ativo</code></td>
+<td>Acesso válido e dentro do TTL</td>
+</tr>
+<tr>
+<td><code>Suspenso</code></td>
+<td>Bloqueado por evento de contrato, inatividade ou SLA</td>
+</tr>
+<tr>
+<td><code>Revogado</code></td>
+<td>Acesso encerrado por decisão de recertificação</td>
+</tr>
+<tr>
+<td><code>Expirado</code></td>
+<td>TTL vencido; o job diário marca a identidade</td>
+</tr>
+</tbody></table></div>
+<h3 id="decisao-de-recertificacao" class="anchor-heading"><a class="anchor-link" href="#decisao-de-recertificacao" aria-label="Link direto para Decisão de recertificação">#</a>Decisão de recertificação</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decisão</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Manter</code></td>
+<td>Reativa a identidade e renova o TTL por 90 dias</td>
+</tr>
+<tr>
+<td><code>Reduzir</code></td>
+<td>Guarda a permissão anterior, aplica a permissão reduzida e renova o TTL por 90 dias</td>
+</tr>
+<tr>
+<td><code>Revogar</code></td>
+<td>Marca a identidade como <code>Revogado</code> e encerra o TTL no dia</td>
+</tr>
+</tbody></table></div>
+<p>Toda decisão exige <strong>justificativa</strong> (mínimo de 10 caracteres) e <strong>evidência</strong> (ticket, log ou contrato), e é gravada na trilha de auditoria com o autor e o timestamp.</p>
+<h2 id="erros-de-autorizacao-comuns" class="anchor-heading"><a class="anchor-link" href="#erros-de-autorizacao-comuns" aria-label="Link direto para Erros de autorização comuns">#</a>Erros de autorização comuns</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Quando ocorre</th>
+<th>Como resolver</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UNAUTHENTICATED</code></td>
+<td>Sessão ausente, expirada ou revogada</td>
+<td>Faça login novamente</td>
+</tr>
+<tr>
+<td><code>FORBIDDEN</code></td>
+<td>O papel não tem a permissão</td>
+<td>Use um perfil autorizado</td>
+</tr>
+<tr>
+<td><code>SOD_VIOLATION</code></td>
+<td>O solicitante tentou aprovar a própria solicitação</td>
+<td>Peça a outro aprovador</td>
+</tr>
+<tr>
+<td><code>NOT_OWNER</code></td>
+<td>O aprovador não é o proprietário da identidade</td>
+<td>Use o proprietário correto</td>
+</tr>
+<tr>
+<td><code>CISO_REQUIRED</code></td>
+<td>Acesso privilegiado sem aprovação CISO</td>
+<td>Solicite a etapa CISO</td>
+</tr>
+<tr>
+<td><code>ALREADY_APPROVED</code></td>
+<td>A etapa exigida já foi registrada</td>
+<td>Verifique o histórico da solicitação</td>
+</tr>
+<tr>
+<td><code>REQUEST_CLOSED</code></td>
+<td>A solicitação já foi concluída</td>
+<td>Crie uma nova solicitação</td>
+</tr>
+<tr>
+<td><code>ALREADY_REVOKED</code></td>
+<td>A identidade já foi revogada</td>
+<td>Não há nova decisão a aplicar</td>
+</tr>
+</tbody></table></div>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <a class="doc-pager-link doc-pager-prev" href="/docs/primeiros-passos/">
+              <span class="doc-pager-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Anterior</span>
+              <span class="doc-pager-title">Primeiros passos</span>
+            </a>
+      <a class="doc-pager-link doc-pager-next" href="/docs/terceiros-identidades/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Terceiros e identidades</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#papeis">Papéis</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#matriz-de-permissoes">Matriz de permissões</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#regras-de-segregacao-de-funcoes">Regras de segregação de funções</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#status-e-transicoes">Status e transições</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#solicitacao">Solicitação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade">Identidade</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#decisao-de-recertificacao">Decisão de recertificação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#erros-de-autorizacao-comuns">Erros de autorização comuns</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

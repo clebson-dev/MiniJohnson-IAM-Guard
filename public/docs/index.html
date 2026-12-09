@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="O que é o MiniJohnson IAM Guard, qual problema resolve e como esta documentação está organizada." />
+  <meta name="theme-color" content="#D71600" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Introdução — MiniJohnson IAM Guard Documentação" />
+  <meta property="og:description" content="O que é o MiniJohnson IAM Guard, qual problema resolve e como esta documentação está organizada." />
+  <meta property="og:site_name" content="MiniJohnson IAM Guard" />
+  <meta property="og:url" content="https://minijohnsoniamguard.clebson.dev.br/docs/" />
+  <link rel="canonical" href="https://minijohnsoniamguard.clebson.dev.br/docs/" />
+  <title>Introdução — MiniJohnson IAM Guard Documentação</title>
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/docs/assets/highlight.css" />
+  <link rel="stylesheet" href="/docs/assets/docs.css" />
+  <script src="/docs/assets/theme.js"></script>
+</head>
+<body id="topo" data-page="introducao">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/">
+        <span class="doc-brand-mark" aria-hidden="true">&amp;</span>
+        <span class="doc-brand-text">
+          <strong>MiniJohnson</strong>
+          <span>IAM Guard · Docs</span>
+        </span>
+      </a>
+      <span class="doc-version">MVP v2.0.0</span>
+
+      <div class="doc-header-actions">
+        <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="doc-search-trigger-label">Buscar</span>
+          <kbd>/</kbd>
+        </button>
+        <button type="button" class="doc-icon-button" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        </button>
+        <a class="doc-app-link" href="/" title="Abrir a aplicação">
+          <span class="doc-app-link-label">Abrir aplicação</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button type="button" class="doc-icon-button doc-menu-button" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="doc-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <div class="doc-sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Navegação da documentação">
+      <div class="doc-sidebar-inner">
+        <div class="doc-sidebar-note">
+          <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+        </div>
+        <nav class="doc-nav">
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Começando</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link active" href="/docs/" aria-current="page">Introdução</a></li><li><a class="doc-nav-link" href="/docs/primeiros-passos/">Primeiros passos</a></li><li><a class="doc-nav-link" href="/docs/perfis-permissoes/">Perfis e permissões</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Conceitos</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/terceiros-identidades/">Terceiros e identidades</a></li><li><a class="doc-nav-link" href="/docs/ciclo-vida/">Ciclo de vida</a></li><li><a class="doc-nav-link" href="/docs/abac-ttl/">ABAC e TTL</a></li><li><a class="doc-nav-link" href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></li><li><a class="doc-nav-link" href="/docs/xai/">Agente XAI</a></li><li><a class="doc-nav-link" href="/docs/auditoria/">Auditoria e evidências</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Guias</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></li><li><a class="doc-nav-link" href="/docs/guia-recertificacao/">Recertificação e exceções</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Referência</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/api/">API REST</a></li><li><a class="doc-nav-link" href="/docs/dados-status/">Dados e status</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Operação</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a></li><li><a class="doc-nav-link" href="/docs/operacao/">Deploy e operação</a></li>
+          </ul>
+        </div>
+        <div class="doc-nav-section">
+          <p class="doc-nav-title">Apêndices</p>
+          <ul class="doc-nav-list">
+            <li><a class="doc-nav-link" href="/docs/faq/">Perguntas frequentes</a></li><li><a class="doc-nav-link" href="/docs/glossario/">Glossário</a></li><li><a class="doc-nav-link" href="/docs/limitacoes-changelog/">Limitações e changelog</a></li>
+          </ul>
+        </div></nav>
+        <div class="doc-sidebar-footer">
+          <a href="/docs/limitacoes-changelog/">Limitações e fase 2</a>
+          <a href="/docs/faq/">Perguntas frequentes</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="conteudo">
+      <nav class="doc-breadcrumbs" aria-label="Trilha de navegação">
+        <a href="/docs/">Docs</a>
+        <span aria-hidden="true">/</span>
+        <span>Começando</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Introdução</span>
+      </nav>
+
+      <article class="doc-article">
+        <header class="doc-page-head">
+          <h1>Introdução</h1>
+          <p class="doc-page-description">O que é o MiniJohnson IAM Guard, qual problema resolve e como esta documentação está organizada.</p>
+          <div class="doc-page-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>3 min de leitura</span>
+            <span class="doc-meta-dot" aria-hidden="true"></span>
+            <span>Atualizado em 09 de dezembro de 2026</span>
+          </div>
+        </header>
+
+        <div class="doc-prose"><p>O <strong>MiniJohnson IAM Guard</strong> é uma plataforma de <strong>governança, certificação e recertificação de acessos de terceiros</strong>. Ela conecta o pedido de acesso ao ciclo completo de vida da identidade: solicitação, aprovação, provisionamento com prazo, uso monitorado, recertificação e revogação — com evidência auditável em cada etapa.</p>
+<blockquote>
+<p><strong>Em uma frase:</strong> dar ao negócio uma forma rápida de conceder acesso a terceiros sem perder controle, menor privilégio, segregação de funções e rastreabilidade.</p>
+</blockquote>
+<h2 id="o-problema" class="anchor-heading"><a class="anchor-link" href="#o-problema" aria-label="Link direto para O problema">#</a>O problema</h2>
+<p>Empresas concedem acesso a consultores, prestadores de manutenção, suporte e sistemas não humanos. Com o tempo, esse acesso se acumula:</p>
+<ul>
+<li>permissões que deveriam ser temporárias viram permanentes;</li>
+<li>contratos terminam, mas as contas continuam ativas;</li>
+<li>aprovadores votam sem contexto e desenvolvem <strong>fadiga de recertificação</strong>;</li>
+<li>auditorias dependem de planilhas e e-mails, sem prova de quem decidiu o quê;</li>
+<li>acessos privilegiados ficam fora do controle do PAM e do CISO.</li>
+</ul>
+<p>O resultado é excesso de privilégio, risco de fraude, dificuldade de comprovar conformidade e custo operacional alto.</p>
+<h2 id="a-proposta" class="anchor-heading"><a class="anchor-link" href="#a-proposta" aria-label="Link direto para A proposta">#</a>A proposta</h2>
+<p>O MiniJohnson IAM Guard combina quatro ideias:</p>
+<ol>
+<li><strong>Fluxo estruturado</strong> — toda concessão nasce de uma solicitação com justificativa, contrato e proprietário.</li>
+<li><strong>Decisão baseada em atributos</strong> — contrato, MFA, TTL e PAM são avaliados no servidor antes de liberar a operação.</li>
+<li><strong>Agente explicável</strong> — uma política determinística recomenda manter, reduzir ou revogar, mas <strong>a decisão final é humana</strong>.</li>
+<li><strong>Evidência imutável</strong> — cada evento entra em uma trilha append-only com hash chain SHA-256.</li>
+</ol>
+<h2 id="principios-de-projeto" class="anchor-heading"><a class="anchor-link" href="#principios-de-projeto" aria-label="Link direto para Princípios de projeto">#</a>Princípios de projeto</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Como aparece na prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Menor privilégio</td>
+<td>Permissões reduzidas por padrão; acesso privilegiado exige PAM e dupla aprovação</td>
+</tr>
+<tr>
+<td>Decisão humana</td>
+<td>O agente recomenda; o gestor, o CISO ou o auditor decide e assina</td>
+</tr>
+<tr>
+<td>Segregação de funções</td>
+<td>O solicitante não aprova a própria solicitação</td>
+</tr>
+<tr>
+<td>Temporalidade</td>
+<td>Todo provisionamento tem <code>valid_from</code> e <code>valid_until</code>; o TTL é verificado por job</td>
+</tr>
+<tr>
+<td>Transparência</td>
+<td>Integrações em dry-run são rotuladas como tal em toda a interface</td>
+</tr>
+<tr>
+<td>Auditabilidade</td>
+<td>A trilha é append-only e verificável por hash chain</td>
+</tr>
+<tr>
+<td>Menor superfície</td>
+<td>Sessão em cookie <code>HttpOnly</code>, CSP estrita, rate limit e validação de origem</td>
+</tr>
+</tbody></table></div>
+<h2 id="o-que-o-mvp-entrega" class="anchor-heading"><a class="anchor-link" href="#o-que-o-mvp-entrega" aria-label="Link direto para O que o MVP entrega">#</a>O que o MVP entrega</h2>
+<p>O MVP v2.0.0 é uma aplicação full-stack com:</p>
+<ul>
+<li>seis abas funcionais: Visão Geral, Inventário &amp; Matriz, Ciclo de Vida &amp; ABAC, Campanha, Auditoria e Roteiro da Banca;</li>
+<li>autenticação local com Argon2id, TOTP obrigatório e sessões persistidas em PostgreSQL;</li>
+<li>3 tipos de terceiros, 4 fornecedores e 7 identidades de demonstração (6 humanas + 1 não humana);</li>
+<li>ciclo de vida em 6 etapas, 4 atributos ABAC e provisionamento com TTL;</li>
+<li>campanha de recertificação com prazos D+5 e D+7, triagem de baixo risco e decisão humana;</li>
+<li>varredura de acessos órfãos, suspensão por SLA e escalonamento;</li>
+<li>auditoria append-only, verificação de integridade e exportação CSV;</li>
+<li>deploy em Docker Compose atrás de Cloudflare Tunnel.</li>
+</ul>
+<div class="callout callout-info">
+<p><strong>Escopo desta documentação.</strong> Ela descreve o MVP v2.0.0 e é pública. Credenciais de demonstração, tokens, chaves e endereços internos não são publicados aqui; são entregues separadamente aos operadores e à banca.</p>
+</div><h2 id="o-que-e-dry-run" class="anchor-heading"><a class="anchor-link" href="#o-que-e-dry-run" aria-label="Link direto para O que é dry-run">#</a>O que é dry-run</h2>
+<p>Jira, Microsoft Entra ID, BeyondTrust PAM e ERP/RH estão modelados, mas <strong>não executam chamadas reais</strong> nesta fase. A interface mostra o selo <strong>Integrações dry-run</strong> e cada tela deixa claro o que é simulado.</p>
+<p>Isso permite demonstrar o fluxo, o contrato de dados e a evidência sem depender de credenciais corporativas. A arquitetura já separa o ponto de integração para que a troca por conectores reais não altere as regras de negócio.</p>
+<h2 id="para-quem-e-esta-documentacao" class="anchor-heading"><a class="anchor-link" href="#para-quem-e-esta-documentacao" aria-label="Link direto para Para quem é esta documentação">#</a>Para quem é esta documentação</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Comece por</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sponsor, gestor ou solicitante</td>
+<td><a href="/docs/primeiros-passos/">Primeiros passos</a> e <a href="/docs/guia-solicitacoes/">Solicitações e aprovações</a></td>
+</tr>
+<tr>
+<td>CISO, auditor ou compliance</td>
+<td><a href="/docs/auditoria/">Auditoria e evidências</a> e <a href="/docs/campanha-sla/">Campanha, SLA e órfãos</a></td>
+</tr>
+<tr>
+<td>Analista IAM</td>
+<td><a href="/docs/ciclo-vida/">Ciclo de vida</a>, <a href="/docs/abac-ttl/">ABAC e TTL</a> e <a href="/docs/api/">API REST</a></td>
+</tr>
+<tr>
+<td>Desenvolvedor ou integrador</td>
+<td><a href="/docs/api/">API REST</a> e <a href="/docs/dados-status/">Dados e status</a></td>
+</tr>
+<tr>
+<td>Operador de infraestrutura</td>
+<td><a href="/docs/arquitetura-seguranca/">Arquitetura e segurança</a> e <a href="/docs/operacao/">Deploy e operação</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="estado-do-projeto" class="anchor-heading"><a class="anchor-link" href="#estado-do-projeto" aria-label="Link direto para Estado do projeto">#</a>Estado do projeto</h2>
+<p>O ambiente de demonstração está publicado em <strong><a href="https://minijohnsoniamguard.clebson.dev.br" target="_blank" rel="noopener noreferrer">https://minijohnsoniamguard.clebson.dev.br</a></strong>. Os dados são sintéticos e a seed pode ser restaurada para o estado inicial.</p>
+<p>As limitações conscientes — MFA compartilhado na demo, hash chain local sem WORM externo, backup local e integrações dry-run — estão descritas em <a href="/docs/limitacoes-changelog/">Limitações e changelog</a>. A fase 2 trata da industrialização para uso corporativo real.</p>
+</div>
+
+        
+    <nav class="doc-pager" aria-label="Navegação entre páginas">
+      <span></span>
+      <a class="doc-pager-link doc-pager-next" href="/docs/primeiros-passos/">
+              <span class="doc-pager-label">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="doc-pager-title">Primeiros passos</span>
+            </a>
+    </nav>
+  
+
+        <div class="doc-feedback">
+          <p><strong>Precisa de ajuda?</strong> Consulte o <a href="/docs/faq/">FAQ</a> ou volte ao <a href="/">painel da aplicação</a>.</p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="doc-toc" aria-label="Nesta página">
+            <div class="doc-toc-inner">
+              <p class="doc-toc-title">Nesta página</p>
+              
+    <ul class="doc-toc-list">
+      <li class="doc-toc-item doc-toc-level-2"><a href="#o-problema">O problema</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#a-proposta">A proposta</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#principios-de-projeto">Princípios de projeto</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-mvp-entrega">O que o MVP entrega</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-dry-run">O que é dry-run</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#para-quem-e-esta-documentacao">Para quem é esta documentação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#estado-do-projeto">Estado do projeto</a></li>
+    </ul>
+    <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
+  
+            </div>
+          </aside>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div>
+        <strong>MiniJohnson IAM Guard</strong>
+        <span>Documentação pública do MVP v2.0.0</span>
+      </div>
+      <div class="doc-footer-meta">
+        <span>Dados sintéticos · Integrações dry-run</span>
+        <span>© 2026</span>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">Aplicação</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/docs/limitacoes-changelog/">Limitações</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="doc-search-modal" id="search-modal" hidden>
+    <div class="doc-search-backdrop" data-close-search></div>
+    <div class="doc-search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="doc-search-head">
+        <h2 id="search-title" class="sr-only">Buscar na documentação</h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar conceitos, guias, endpoints..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-controls="search-results"
+          aria-autocomplete="list"
+        />
+        <button type="button" class="doc-icon-button" id="search-close" aria-label="Fechar busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="doc-search-results" id="search-results" role="listbox" aria-label="Resultados da busca"></div>
+      <div class="doc-search-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>
