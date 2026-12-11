@@ -32,7 +32,7 @@ Os tipos não são apenas rótulos: eles definem o contexto de risco, os sistema
 
 ### O que cada identidade ensina
 
-- **ID-001** é o caso de uso ideal: contrato vigente, MFA, PAM JIT e uso recente. A recomendação é manter, mas a renovação continua sujeita à decisão humana.
+- **ID-001** é o caso de uso ideal: contrato vigente, MFA, PAM JIT e uso recente. A recomendação inicial da seed é manter, mas a renovação continua sujeita à decisão humana.
 - **ID-002** tem permissão administrativa no ERP, mas o uso observado é de QA. É o exemplo clássico de **excesso de privilégio**: a recomendação é reduzir, não revogar.
 - **ID-003** tem contrato encerrado e conta ativa. É um **acesso órfão**, com risco crítico e recomendação de revogação imediata.
 - **ID-004** é uma **identidade não humana**: uma chave de API de telemetria, sem MFA, com permissão de leitura/escrita e rotação pendente. O tratamento é reduzir escopo e rotacionar o segredo.
@@ -71,7 +71,7 @@ Toda identidade e toda solicitação têm um **proprietário interno** (`owner_i
 
 Na interface, o proprietário é escolhido entre usuários com papel `APPROVER`, `CISO` ou `ADMIN`. O backend também impede que o solicitante seja o proprietário da própria solicitação.
 
-Os sistemas da seed têm donos explícitos: Roberto Almeida responde por ERP e BMS/SCADA; Fernanda Lima responde por PAM, Entra ID, SIEM e Jira; Roberto Almeida responde por Gateway IoT. Uma mesma pessoa pode responder por mais de um sistema, mas nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.
+Os sistemas da seed têm donos explícitos: Roberto Almeida responde por ERP, BMS/SCADA e Gateway IoT; Fernanda Lima responde por Entra ID, SIEM e Jira; Mariana Costa responde por PAM. Uma mesma pessoa pode responder por mais de um sistema, mas nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.
 
 ## Contratos: a fonte de verdade temporal
 

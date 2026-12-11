@@ -45,7 +45,9 @@ explicável e auditoria encadeada.
 | ABAC, ciclo, campanha, SLA e órfãos | Implementados e validados |
 | Hash chain e CSV | Implementados e validados |
 | Smoke test E2E | Verde em produção |
-| Deploy público | Ativo em `https://minijohnsoniamguard.clebson.dev.br`; Quick Tunnel como fallback |
+| Portal de documentação | Ativo em `/docs/`, gerado por `npm run build:docs` |
+| Simulador visual | Ativo em `/simulator/`, público e sem chamadas de API |
+| Deploy público | Ativo em `https://minijohnsoniamguard.clebson.dev.br` por túnel nomeado |
 | Domínio permanente | `minijohnsoniamguard.clebson.dev.br` (Cloudflare Tunnel ativo) |
 | Backup off-site/WORM | Pendente de definição |
 

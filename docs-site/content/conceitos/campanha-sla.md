@@ -99,7 +99,7 @@ Na seed, a candidata natural é **ID-005 (Juliana Ribeiro)**, com risco baixo e 
 O SLA da campanha tem dois marcos:
 
 - **D+5 (09/12/2026)** — marco de cobrança e alerta para o gestor. No MVP, não existe um job específico de D+5; a cobrança é operacional e visível na interface.
-- **D+7 (11/12/2026)** — marco de escalonamento. O job das 06:30 (America/Sao_Paulo) suspende identidades da campanha que continuam `Pendente` e `Ativo`, e audita `SLA_ESCALATION_SCHEDULED`.
+- **D+7 (11/12/2026)** — marco de escalonamento. Depois do fim do dia D+7, a execução das 06:30 (America/Sao_Paulo) suspende identidades da campanha que continuam `Pendente` e `Ativo`, e audita `SLA_ESCALATION_SCHEDULED`.
 
 A suspensão é preventiva: o acesso é bloqueado, mas a identidade não é apagada. O proprietário e o CISO ainda podem decidir depois.
 
@@ -120,7 +120,7 @@ A simulação é mais abrangente que o job real: ela não se limita à campanha 
 2. A identidade continua na campanha com decisão `Pendente`.
 3. O proprietário pode manter, reduzir ou revogar.
 4. A decisão é auditada com justificativa e evidência.
-5. Um acesso privilegiado mantido exige o CISO.
+5. Qualquer decisão sobre acesso privilegiado exige `CISO` ou `ADMIN`.
 
 ## Acessos órfãos
 

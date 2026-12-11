@@ -28,7 +28,7 @@ export function createAppHeader() {
                   <div class="brand-name">MiniJohnson <span class="brand-suffix">IAM Guard</span></div>
                   <p class="brand-tagline">Governança, Certificação e Recertificação de Acessos de Terceiros (ABAC + PAM + Agente Autônomo)</p>
                   <div class="header-badges">
-                    <span class="chip chip-neutral">MVP v2.0</span>
+                    <span class="chip chip-neutral">MVP v2.0.1</span>
                     <span id="connectors-badge" class="chip chip-brand" title="Integrações Jira, Entra ID, PAM e ERP simuladas nesta fase">Integrações dry-run</span>
                   </div>
                 </div>

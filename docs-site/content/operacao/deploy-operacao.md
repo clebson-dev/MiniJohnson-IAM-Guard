@@ -4,7 +4,7 @@ Este guia é para quem opera a plataforma: subir o ambiente, atualizar, verifica
 
 ## Pré-requisitos
 
-- Linux com Docker Engine e Docker Compose v2.
+- Linux com Docker Engine 24+ e Docker Compose v2 (ambiente validado: Docker 29.x e Compose v5.x).
 - Domínio público e túnel Cloudflare configurado para o app.
 - PostgreSQL 16 (imagem do Compose).
 - Acesso administrativo restrito ao host.
@@ -15,8 +15,8 @@ Este guia é para quem opera a plataforma: subir o ambiente, atualizar, verifica
 
 | Variável | Obrigatória | Padrão | Observação |
 | --- | :---: | --- | --- |
-| `NODE_ENV` | Sim | `development` | Use `production` no deploy |
-| `APP_MODE` | Não | `production` | `production` desabilita recursos de demonstração |
+| `NODE_ENV` | Não | `production` | O Compose fixa `production`; localmente o padrão do código é `development` |
+| `APP_MODE` | Não | `production` | Modo exposto em `/healthz` e `/api/state`; não altera RBAC nem o seed |
 | `PORT` | Não | `3000` | Porta interna do Fastify |
 | `HOST` | Não | `0.0.0.0` | Bind interno do container |
 | `APP_BIND_IP` | Não | `127.0.0.1` | Interface do host publicada pelo Compose |
@@ -53,7 +53,7 @@ docker compose up -d --build
 O build executa:
 
 - `npm ci` em um estágio com dependências de build;
-- compilação do Tailwind;
+- compilação do Tailwind da aplicação e do simulador;
 - cópia dos assets locais;
 - geração do portal `/docs/` a partir de `docs-site/`;
 - runtime enxuto com dependências de produção.
@@ -64,8 +64,8 @@ O build executa:
 curl -fsS http://127.0.0.1:3000/healthz
 ```
 
-6. Configure o túnel para apontar para a aplicação na rede privada.
-7. Acesse o domínio público, faça login e valide o portal `/docs/`.
+6. Configure o túnel nomeado para apontar para a aplicação na rede privada.
+7. Acesse o domínio público, faça login e valide o portal `/docs/` e o simulador `/simulator/`.
 8. Verifique a hash chain e exporte um CSV inicial.
 
 ### Serviços do Compose
@@ -99,11 +99,15 @@ docker compose logs -f app
 5. Valide:
    - `/healthz`;
    - login com MFA;
-   - uma página de docs;
+   - uma página de docs e o simulador;
    - `GET /api/audit/verify`;
    - uma operação de leitura e uma de escrita em ambiente de teste.
 
 As migrações são idempotentes (`CREATE TABLE IF NOT EXISTS`, `CREATE OR REPLACE FUNCTION`). Ainda assim, mudanças destrutivas exigem janela e backup.
+
+O build já publica o simulador (`/simulator/`) e o portal (`/docs/`). Um hot patch
+com `docker cp` é apenas emergencial: ele não sobrevive a restart do container
+nem a um novo build. Para persistir a mudança, reconstrua a imagem.
 
 ### Rollback
 
@@ -198,7 +202,7 @@ Em produção, `disableRequestLogging` reduz o ruído. Erros 500 são registrado
 - Rotacione `TOTP_ENCRYPTION_KEY` com procedimento de reencriptação (fase 2) ou recadastre os TOTPs.
 - Conclua o bootstrap administrativo e desative o mecanismo de setup.
 - Mantenha `DEMO_HINTS=false`.
-- Remova o Quick Tunnel de fallback quando o túnel definitivo estiver estável.
+- Mantenha apenas o túnel nomeado ativo; não reative Quick Tunnels.
 - Monitore disco, CPU e memória.
 - Atualize dependências com revisão e teste.
 - Faça backup antes de atualizar.
@@ -222,11 +226,12 @@ Em produção, o modo `production` e a trava `ALLOW_DESTRUCTIVE_SEED` impedem re
 - [ ] `/healthz` saudável.
 - [ ] Login com TOTP validado.
 - [ ] Portal `/docs/` validado.
+- [ ] Simulador `/simulator/` validado, sem chamadas à API.
 - [ ] Hash chain verificada.
 - [ ] Backup gerado, comprimido e testado.
 - [ ] CSV exportado e guardado.
 - [ ] Jobs habilitados.
-- [ ] Túnel definitivo ativo; Quick Tunnel desativado.
+- [ ] Túnel nomeado ativo; Quick Tunnel desativado.
 - [ ] Runbook e contatos de incidente definidos.
 
 ## Próximas leituras

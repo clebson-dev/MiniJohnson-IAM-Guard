@@ -11,14 +11,15 @@ sessões, auditoria persistida e deploy em produção.
 
 ## Demonstração
 
-**URL definitiva (ativa):** <https://minijohnsoniamguard.clebson.dev.br>
+**Aplicação:** <https://minijohnsoniamguard.clebson.dev.br>
 
-**URL temporária (fallback):** <https://keyboards-strip-liver-cleveland.trycloudflare.com>
+**Simulador visual:** <https://minijohnsoniamguard.clebson.dev.br/simulator/>
 
-> A URL `trycloudflare.com` usa um Cloudflare Quick Tunnel e muda se o serviço
-> `cloudflared` for reiniciado. A URL definitiva depende da criação do túnel
-> nomeado no Cloudflare, apontando para `http://10.10.10.180:3000` (CTs de túnel)
-> ou `http://127.0.0.1:3000` (dentro do CT 180). Veja
+> O simulador é público, roda apenas no navegador e não faz chamadas à API. Ele
+> não altera a seed, a auditoria nem os dados da plataforma. O acesso também
+> está disponível pelo botão **Simulador** no cabeçalho da aplicação.
+>
+> A publicação usa um túnel nomeado do Cloudflare com URL estável. Veja
 > [Publicação permanente](#publicação-permanente).
 
 ### Credenciais de demonstração
@@ -66,7 +67,10 @@ ter um segredo próprio.
 - Auditoria append-only com hash chain SHA-256, verificação de integridade e
   exportação CSV.
 - Jobs agendados de TTL, órfãos e SLA.
-- Docker Compose com `app`, `db`, `backup` e perfil opcional `cloudflared`.
+- Portal de documentação em `/docs/`, com busca, tema e referência de API.
+- Simulador visual estático em `/simulator/`, público e sem chamadas de API,
+  aberto pelo botão **Simulador** no cabeçalho.
+- Docker Compose com `app`, `db`, `backup` e perfil opcional `tunnel` para o `cloudflared`.
 - Smoke test end-to-end em `scripts/smoke.mjs`.
 
 ## Arquitetura
@@ -141,6 +145,7 @@ Pré-requisitos: Node.js 22+ e PostgreSQL 16 em `localhost:5432`.
 ```bash
 npm install
 # Configure DATABASE_URL no .env
+npm run build:web
 npm run db:migrate
 npm run db:seed
 npm start
@@ -157,8 +162,10 @@ Acesse `http://localhost:3000`. Em desenvolvimento, o seed também grava
 | `npm run dev` | Inicia com `node --watch` |
 | `npm run db:migrate` | Aplica o schema idempotente |
 | `npm run db:seed` | Cria a seed se o banco estiver vazio |
-| `npm run build:web` | Compila Tailwind e copia vendor/fontes locais |
-| `npm run build:css` | Compila apenas o CSS |
+| `npm run build:web` | Compila Tailwind, compila o CSS do simulador e copia vendor/fontes locais |
+| `npm run build:css` | Compila apenas o CSS da aplicação |
+| `npm run build:simulator` | Compila apenas o CSS isolado do simulador |
+| `npm run build:docs` | Gera o portal de documentação em `public/docs` |
 | `npm run copy:vendor` | Copia Chart.js, Lucide e Inter para `public/vendor` e `public/fonts` |
 | `npm run smoke` | Executa o smoke test E2E contra `SMOKE_BASE_URL` |
 | `npm test` | Executa testes unitários com `node --test` |
@@ -179,10 +186,13 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .env.example
+├── tailwind.config.js
+├── tailwind.simulator.config.js
 ├── public/
 │   ├── index.html              # Shell da aplicação autenticada
 │   ├── login.html              # Login com senha + TOTP
 │   ├── setup.html              # QR Code do autenticador (token privado)
+│   ├── 404.html                # Página de erro estática
 │   ├── src/css/                # Tailwind compilado + estilos
 │   ├── src/js/
 │   │   ├── main.js             # Bootstrap autenticado
@@ -192,6 +202,8 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 │   │   ├── services/store.js   # Snapshot da API + ações assíncronas
 │   │   ├── components/         # Cabeçalho, cards, gráficos e modais
 │   │   └── pages/              # As seis abas
+│   ├── simulator/              # Simulador visual estático (HTML/CSS/JS)
+│   ├── docs/                   # Portal de documentação gerado
 │   ├── vendor/                 # Chart.js e Lucide locais
 │   └── fonts/                  # Inter local
 ├── server/
@@ -206,11 +218,14 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 │   ├── xai.js                  # Política XAI determinística
 │   ├── jobs.js                 # TTL, órfãos e SLA
 │   └── routes/                 # Rotas de auth e de negócio
+├── docs-site/                  # Fontes Markdown e assets do portal de docs
+├── docs/                       # Documentação funcional e técnica em Markdown
 ├── scripts/
 │   ├── smoke.mjs               # Smoke test E2E
 │   ├── totp.mjs                # Gera código TOTP no terminal
+│   ├── build-docs.mjs          # Gera o portal em public/docs
 │   └── copy-vendor.mjs         # Copia assets locais
-├── docs/                       # Documentação funcional e técnica
+├── test/                       # Testes unitários (node:test)
 └── backups/                    # Dumps diários (gerado no deploy)
 ```
 
@@ -247,13 +262,15 @@ docker compose exec -T -e FORCE_SEED=true \
   -e ALLOW_DESTRUCTIVE_SEED=true app node server/seed.js
 ```
 
-Em produção, `ALLOW_DESTRUCTIVE_SEED=true` precisa ser explícito. O botão
-“Resetar” da interface fica desabilitado quando `APP_MODE=production`.
+Em produção, `ALLOW_DESTRUCTIVE_SEED=true` precisa ser explícito. Não há botão
+de restauração da seed na interface; o **Reset** do simulador reinicia apenas a
+simulação local.
 
 ### Publicação permanente
 
-O deploy atual usa um Quick Tunnel do Cloudflare criado no CT 180. A URL
-definitiva será `https://minijohnsoniamguard.clebson.dev.br`.
+A aplicação está publicada em `https://minijohnsoniamguard.clebson.dev.br` por
+um **túnel nomeado** do Cloudflare. O Quick Tunnel de fallback foi removido, e a
+URL é estável entre reinícios do container.
 
 **Topologia:**
 
@@ -266,16 +283,19 @@ definitiva será `https://minijohnsoniamguard.clebson.dev.br`.
 | Hostname público | `minijohnsoniamguard.clebson.dev.br` |
 
 O host Proxmox não tem rota para `10.10.10.0/24`, e o app também responde em
-`127.0.0.1:3000` dentro do CT 180. Há duas formas equivalentes de publicar:
+`127.0.0.1:3000` dentro do CT 180. O túnel nomeado pode rodar em qualquer um
+destes pontos:
 
-- **Túnel nos CTs 101/102:** service `http://10.10.10.180:3000`;
-- **Túnel dentro do CT 180:** service `http://127.0.0.1:3000`.
+- **CTs 101/102:** service `http://10.10.10.180:3000`;
+- **CT 180:** service `http://127.0.0.1:3000`.
 
-1. Crie um túnel nomeado no dashboard Cloudflare (Zero Trust → Networks →
-   Tunnels) e adicione o public hostname
-   `minijohnsoniamguard.clebson.dev.br` → `http://10.10.10.180:3000`.
+Para recriar a publicação em outro host:
+
+1. No dashboard Cloudflare (Zero Trust → Networks → Tunnels), crie um túnel
+   nomeado e adicione o public hostname
+   `minijohnsoniamguard.clebson.dev.br` apontando para o serviço escolhido.
 2. Copie o token do túnel.
-3. No CT escolhido, instale o túnel nomeado:
+3. No CT escolhido, instale e habilite o serviço:
 
 ```bash
 cloudflared service install <TOKEN>
@@ -283,21 +303,14 @@ systemctl enable --now cloudflared
 systemctl status cloudflared --no-pager
 ```
 
-Se o túnel rodar no CT 180, desative antes o Quick Tunnel:
-
-```bash
-systemctl disable --now cloudflared-quick.service
-```
-
-4. Teste:
+4. Confirme a saúde pública:
 
 ```bash
 curl -fsS https://minijohnsoniamguard.clebson.dev.br/healthz
 ```
 
-O `APP_ORIGIN` já está configurado para o domínio definitivo e
-`COOKIE_SECURE=true`. O fallback por host mantém o Quick Tunnel funcionando
-enquanto a migração não termina.
+O `APP_ORIGIN` de produção é `https://minijohnsoniamguard.clebson.dev.br` e
+`COOKIE_SECURE=true`. O DNS é criado pelo Cloudflare ao salvar o public hostname.
 
 ## Segurança
 
@@ -320,13 +333,16 @@ enquanto a migração não termina.
 - A trilha de auditoria é append-only no banco e verificável por hash chain, mas
   ainda não é WORM externo/SIEM.
 - O TOTP é compartilhado entre os usuários de demonstração.
-- O Quick Tunnel atual não garante URL estável após reinício.
+- O simulador é uma demonstração visual estática: não consulta a API, não grava
+  dados e não substitui o motor ABAC real do servidor.
 - Backup é local no CT; falta retenção off-site.
-- O modo `APP_MODE=production` desabilita o reset pela interface, mas mantém o
-  seed destrutivo disponível apenas por variáveis explícitas.
+- A restauração da seed é destrutiva e exige variáveis explícitas; não há botão
+  de reset na interface.
 
 ## Documentação
 
+- [Portal público de documentação](https://minijohnsoniamguard.clebson.dev.br/docs/)
+- [Simulador visual](https://minijohnsoniamguard.clebson.dev.br/simulator/)
 - [Visão geral](./docs/01-visao-geral.md)
 - [Arquitetura](./docs/02-arquitetura.md)
 - [Componentes e páginas](./docs/03-componentes.md)

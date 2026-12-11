@@ -39,7 +39,7 @@ O MiniJohnson IAM Guard combina quatro ideias:
 
 ## O que o MVP entrega
 
-O MVP v2.0.0 é uma aplicação full-stack com:
+O MVP v2.0.1 é uma aplicação full-stack com:
 
 - seis abas funcionais: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC, Campanha, Auditoria e Roteiro da Banca;
 - autenticação local com Argon2id, TOTP obrigatório e sessões persistidas em PostgreSQL;
@@ -48,10 +48,12 @@ O MVP v2.0.0 é uma aplicação full-stack com:
 - campanha de recertificação com prazos D+5 e D+7, triagem de baixo risco e decisão humana;
 - varredura de acessos órfãos, suspensão por SLA e escalonamento;
 - auditoria append-only, verificação de integridade e exportação CSV;
+- portal de documentação estático em `/docs/`;
+- simulador visual público em `/simulator/`, sem chamadas à API, aberto pelo botão **Simulador** no cabeçalho;
 - deploy em Docker Compose atrás de Cloudflare Tunnel.
 
 <div class="callout callout-info">
-<p><strong>Escopo desta documentação.</strong> Ela descreve o MVP v2.0.0 e é pública. Credenciais de demonstração, tokens, chaves e endereços internos não são publicados aqui; são entregues separadamente aos operadores e à banca.</p>
+<p><strong>Escopo desta documentação.</strong> Ela descreve o MVP v2.0.1 e é pública. Credenciais de demonstração, tokens, chaves e endereços internos não são publicados aqui; são entregues separadamente aos operadores e à banca.</p>
 </div>
 
 ## O que é dry-run
@@ -73,5 +75,7 @@ Isso permite demonstrar o fluxo, o contrato de dados e a evidência sem depender
 ## Estado do projeto
 
 O ambiente de demonstração está publicado em **https://minijohnsoniamguard.clebson.dev.br**. Os dados são sintéticos e a seed pode ser restaurada para o estado inicial.
+
+O **simulador visual** fica em **/simulator/** e é público: ele roda apenas no navegador, não consulta a API e não altera a seed ou a auditoria. O portal de documentação fica em **/docs/**. Ambos podem ser abertos pelo cabeçalho da aplicação.
 
 As limitações conscientes — MFA compartilhado na demo, hash chain local sem WORM externo, backup local e integrações dry-run — estão descritas em [Limitações e changelog](apendices/limitacoes-changelog.md). A fase 2 trata da industrialização para uso corporativo real.

@@ -42,6 +42,18 @@ O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca.
 
 O botão **Nova Solicitação (Jira)** aparece para ADMIN, SPONSOR e IAM_ANALYST. O botão **Sair** encerra a sessão no servidor e limpa o cookie.
 
+## Simulador visual
+
+O botão **Simulador** no cabeçalho abre `/simulator/` em uma nova aba. A página é
+pública, não exige login e não faz chamadas à API.
+
+- A simulação começa animada; use **Pausar** para congelar antes de explicar.
+- **Campanha Agora**, **Log**, velocidade e alternância ABAC/RBAC são controles
+  locais da demonstração.
+- **Reset** reinicia apenas o estado da simulação. Ele **não** restaura a seed,
+  a auditoria ou os dados da plataforma.
+- O aviso “dados fictícios” permanece visível na página.
+
 ## Primeiras tarefas por perfil
 
 ### Sponsor ou solicitante
@@ -83,6 +95,7 @@ O botão **Nova Solicitação (Jira)** aparece para ADMIN, SPONSOR e IAM_ANALYST
 - A barra de abas permanece no topo; o estado é persistido no servidor a cada ação.
 - Filtros de inventário e campanha são locais e não alteram os dados.
 - O botão **Documentação** abre este portal em uma nova aba, sem sair da aplicação.
+- O botão **Simulador** abre a simulação visual em outra aba, também sem sair da aplicação.
 - Em telas menores, o menu lateral da documentação vira um drawer.
 
 ## O que fazer depois

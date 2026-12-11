@@ -59,6 +59,7 @@ O cookie `SameSite=Lax` é a primeira camada; a validação de origem é a camad
 | --- | --- | --- | --- |
 | `GET` | `/healthz` | Público | Prontidão do processo (sem banco) |
 | `GET` | `/api/health` | Público | Saúde da API e do banco |
+| `GET` | `/api/setup?token=...` | Token de setup | Bootstrap operacional: QR Code e segredo TOTP |
 | `POST` | `/api/auth/login` | Público | Login com senha + TOTP |
 | `POST` | `/api/auth/logout` | Público | Encerra a sessão |
 | `GET` | `/api/auth/session` | Público | Usuário da sessão atual ou `null` |

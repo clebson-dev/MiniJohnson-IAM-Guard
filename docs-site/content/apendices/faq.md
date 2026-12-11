@@ -27,6 +27,10 @@ Não. A plataforma é web e funciona no navegador. Você precisa de um aplicativ
 
 A documentação é um portal separado em `/docs/`, não uma sétima aba.
 
+### O que é o simulador?
+
+É uma página visual pública em `/simulator/`, aberta pelo botão **Simulador** no cabeçalho. Ela demonstra o fluxo de acessos com dados fictícios, roda apenas no navegador e não faz chamadas à API. O botão **Reset** reinicia somente a simulação; não restaura a seed, a auditoria nem os dados da plataforma.
+
 ### O sistema funciona no celular?
 
 Sim. A interface e o portal são responsivos. O portal usa um menu lateral em drawer e a aplicação mantém a navegação por abas.
@@ -69,7 +73,7 @@ Não. O agente XAI é determinístico e apenas recomenda `Manter`, `Reduzir` ou 
 
 ### O que acontece se o gestor não decidir?
 
-No marco D+7 da campanha, o job de SLA suspende as identidades pendentes e ativas. A suspensão é preventiva; a identidade continua disponível para decisão. Também é possível simular o escalonamento pela interface.
+Após o fim do dia D+7 da campanha, o job de SLA das 06:30 suspende as identidades pendentes e ativas. A suspensão é preventiva; a identidade continua disponível para decisão. Também é possível simular o escalonamento pela interface.
 
 ### Por que minha aprovação foi negada?
 

@@ -28,7 +28,7 @@ A plataforma usa **RBAC** para definir quem pode executar cada operação e **se
 | Aprovar etapa CISO (privilegiado) | ✓ | — | — | ✓ | — | — |
 | Rejeitar solicitação | ✓ | — | ✓¹ | ✓² | — | — |
 | Recertificar identidade | ✓ | — | ✓¹ | ✓ | — | — |
-| Renovar acesso privilegiado (“Manter”) | ✓ | — | — | ✓ | — | — |
+| Decidir sobre acesso privilegiado (Manter, Reduzir ou Revogar) | ✓ | — | — | ✓ | — | — |
 | Triagem XAI de baixo risco | ✓ | — | — | — | — | ✓ |
 | Avaliar ABAC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Simular evento de ciclo de vida | ✓ | — | ✓ | ✓ | — | ✓ |
@@ -47,7 +47,7 @@ A plataforma usa **RBAC** para definir quem pode executar cada operação e **se
 1. **Solicitante ≠ aprovador.** Quem criou a solicitação não pode aprová-la, mesmo sendo ADMIN.
 2. **Aprovação do proprietário.** A primeira etapa exige o proprietário interno da solicitação. ADMIN pode atuar como contingência.
 3. **Aprovação CISO.** Se a permissão for privilegiada, uma segunda aprovação é obrigatória. Somente `CISO` ou `ADMIN` podem registrar essa etapa.
-4. **Recertificação privilegiada.** Um `APPROVER` proprietário pode reduzir ou revogar, mas **manter** um acesso privilegiado exige `CISO` ou `ADMIN`.
+4. **Recertificação privilegiada.** Qualquer decisão sobre um acesso privilegiado — **Manter**, **Reduzir** ou **Revogar** — exige `CISO` ou `ADMIN`. O `APPROVER` proprietário não decide sozinho sobre privilégio.
 5. **Triagem supervisionada.** A triagem automática de baixo risco só pode ser aplicada por `ADMIN` ou `IAM_ANALYST`, e apenas a identidades com risco `Baixo` e decisão pendente.
 6. **Auditor não decide.** O `AUDITOR` consulta, verifica e exporta; não aprova solicitações nem recertifica identidades.
 
@@ -75,7 +75,7 @@ O histórico de aprovações (`approvals`) é a fonte de verdade para saber em q
 | `Ativo` | Acesso válido e dentro do TTL |
 | `Suspenso` | Bloqueado por evento de contrato, inatividade ou SLA |
 | `Revogado` | Acesso encerrado por decisão de recertificação |
-| `Expirado` | TTL vencido; o job diário marca a identidade |
+| `Expirado` | Reservado no schema; o job atual grava `Suspenso` quando o TTL vence |
 
 ### Decisão de recertificação
 

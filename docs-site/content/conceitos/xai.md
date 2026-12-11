@@ -65,6 +65,10 @@ Se o contrato acabou, a revogação é imediata, mesmo que a conta tenha sido us
 | ID-007 Thiago | Contrato encerrado, uso recente | Revogar | Órfão com acesso a logs |
 
 <div class="callout callout-info">
+<p><strong>Valores curados na seed.</strong> As recomendações iniciais foram definidas na carga de demonstração e não são recalculadas pelo motor. O motor determinístico é executado no provisionamento e nos eventos de ciclo de vida; uma reavaliação ao vivo pode divergir dos valores da seed. A decisão humana continua prevalecendo.</p>
+</div>
+
+<div class="callout callout-info">
 <p><strong>A recomendação é um insumo, não um veredito.</strong> O proprietário pode manter uma identidade mesmo com recomendação de redução, desde que registre justificativa e evidência. O contrário também vale: pode revogar uma identidade recomendada para manter. A responsabilidade é humana.</p>
 </div>
 
@@ -105,7 +109,7 @@ A recomendação não contorna as regras de governança:
 - toda decisão exige justificativa e evidência;
 - o solicitante não aprova a própria solicitação;
 - o proprietário só decide suas identidades;
-- manter acesso privilegiado exige CISO;
+- qualquer decisão sobre acesso privilegiado exige CISO ou ADMIN;
 - a triagem automática é limitada a baixo risco e é registrada como supervisionada;
 - o agente não tem sessão de usuário nem papel RBAC.
 

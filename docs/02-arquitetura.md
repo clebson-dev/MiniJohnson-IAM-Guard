@@ -100,6 +100,10 @@ O servidor:
   mutáveis das identidades.
 - Tailwind, Chart.js, Lucide e Inter são servidos localmente. Não há CDN.
 - A CSP do Helmet bloqueia scripts inline e conexões externas.
+- `public/simulator/` é uma página pública, estática e isolada: tem CSS próprio,
+  não importa o store e não chama `/api/`. O botão **Simulador** abre em nova aba.
+- `public/docs/` é o portal de documentação gerado a partir de `docs-site/` e
+  servido como arquivos estáticos.
 
 ## 5. Módulos do backend
 
@@ -166,7 +170,7 @@ registra a intenção de Entra ID/BeyondTrust, sem chamar os sistemas externos.
 POST /api/identities/:id/decision
   → exige ADMIN, APPROVER ou CISO
   → APPROVER só decide identidade do próprio sistema
-  → Manter em permissão privilegiada exige CISO/ADMIN
+  → qualquer decisão sobre permissão privilegiada exige CISO/ADMIN
   → Manter: status Ativo, TTL +90 dias
   → Reduzir: troca a permissão, status Ativo, TTL +90 dias
   → Revogar: status Revogado, validade hoje
@@ -235,23 +239,23 @@ SLA usa a mesma regra de suspensão, mas é disparada pelo auditor/CISO.
 
 ```mermaid
 flowchart LR
-    U["Usuário externo"] -->|HTTPS| CF["Cloudflare<br/>Quick/Named Tunnel"]
+    U["Usuário externo"] -->|HTTPS| CF["Cloudflare<br/>Túnel nomeado"]
     CF -->|HTTP 10.10.10.180:3000| APP["CT 180<br/>app :3000"]
     APP --> DB[("PostgreSQL 16<br/>volume db-data")]
     APP --> BK["./backups<br/>pg_dump diário"]
 ```
 
 - CT LXC 180 em Debian 12, 2 vCPU, 4 GB RAM e 20 GB.
-- Docker 29.x e Compose v5.x.
+- Ambiente validado: Docker 29.x e Compose v5.x.
 - `app`, `db` e `backup` na rede interna `internal`.
 - O app publica `3000` em `0.0.0.0` no CT 180 (`APP_BIND_IP=0.0.0.0`), o que
   inclui o loopback e `10.10.10.180` na rede privada `vmbr1`.
 - Os CTs 101 e 102, que já rodam túneis Cloudflare, alcançam
   `http://10.10.10.180:3000` pela `vmbr1`.
-- O Cloudflare Tunnel também pode rodar como serviço systemd no CT 180,
-  apontando para `http://127.0.0.1:3000`.
-- O perfil `tunnel` do Compose permite migrar para um túnel nomeado com
-  `TUNNEL_TOKEN`.
+- O Cloudflare Tunnel roda como serviço systemd em um dos CTs, com túnel
+  nomeado e URL estável; o Quick Tunnel de fallback foi removido.
+- O perfil `tunnel` do Compose continua disponível para operar um túnel
+  gerenciado com `TUNNEL_TOKEN`.
 
 ## 11. Decisões e trade-offs
 
@@ -263,7 +267,7 @@ flowchart LR
 | Hash chain caseiro | Evidência verificável sem infraestrutura extra | Não substitui WORM/SIEM |
 | XAI determinístico | Explicável e reproduzível | Não é um modelo de linguagem |
 | Dry-run explícito | Demonstração segura sem credenciais corporativas | Não comprova provisionamento real |
-| Quick Tunnel | Publicação imediata sem domínio | URL instável |
+| Simulador estático | Demonstração visual sem tocar na seed ou na API | Não substitui o motor ABAC real |
 | TOTP compartilhado | Facilita a banca | Não serve para produção real |
 
 ## 12. Limitações arquiteturais

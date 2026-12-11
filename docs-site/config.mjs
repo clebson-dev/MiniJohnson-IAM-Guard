@@ -4,9 +4,10 @@ export const site = {
   tagline: 'Governança, certificação e recertificação de acessos de terceiros',
   description:
     'Documentação oficial do MiniJohnson IAM Guard: conceitos, guias de uso, referência da API, modelo de dados, arquitetura, segurança e operação.',
-  version: '2.0.0',
+  version: '2.0.1',
   url: 'https://minijohnsoniamguard.clebson.dev.br',
   appUrl: '/',
+  simulatorUrl: '/simulator/',
   loginUrl: '/login.html',
   year: 2026,
 };

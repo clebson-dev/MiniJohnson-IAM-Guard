@@ -29,7 +29,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.0</span>
+      <span class="doc-version">MVP v2.0.1</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -41,6 +41,10 @@
           <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
           <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
         </button>
+        <a class="doc-app-link doc-app-link-secondary" href="/simulator/" title="Abrir o simulador visual">
+          <span class="doc-app-link-label">Simulador</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg>
+        </a>
         <a class="doc-app-link" href="/" title="Abrir a aplicação">
           <span class="doc-app-link-label">Abrir aplicação</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
@@ -58,7 +62,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.1 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -119,16 +123,16 @@
           <p class="doc-page-description">Docker Compose, Cloudflare Tunnel, backup, restauração, jobs, logs e diagnóstico.</p>
           <div class="doc-page-meta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>6 min de leitura</span>
+            <span>7 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 09 de dezembro de 2026</span>
+            <span>Atualizado em 10 de dezembro de 2026</span>
           </div>
         </header>
 
         <div class="doc-prose"><p>Este guia é para quem opera a plataforma: subir o ambiente, atualizar, verificar saúde, fazer backup, restaurar, diagnosticar e manter a segurança. Ele não publica credenciais, chaves, tokens de túnel nem endereços internos.</p>
 <h2 id="pre-requisitos" class="anchor-heading"><a class="anchor-link" href="#pre-requisitos" aria-label="Link direto para Pré-requisitos">#</a>Pré-requisitos</h2>
 <ul>
-<li>Linux com Docker Engine e Docker Compose v2.</li>
+<li>Linux com Docker Engine 24+ e Docker Compose v2 (ambiente validado: Docker 29.x e Compose v5.x).</li>
 <li>Domínio público e túnel Cloudflare configurado para o app.</li>
 <li>PostgreSQL 16 (imagem do Compose).</li>
 <li>Acesso administrativo restrito ao host.</li>
@@ -147,15 +151,15 @@
 </thead>
 <tbody><tr>
 <td><code>NODE_ENV</code></td>
-<td align="center">Sim</td>
-<td><code>development</code></td>
-<td>Use <code>production</code> no deploy</td>
+<td align="center">Não</td>
+<td><code>production</code></td>
+<td>O Compose fixa <code>production</code>; localmente o padrão do código é <code>development</code></td>
 </tr>
 <tr>
 <td><code>APP_MODE</code></td>
 <td align="center">Não</td>
 <td><code>production</code></td>
-<td><code>production</code> desabilita recursos de demonstração</td>
+<td>Modo exposto em <code>/healthz</code> e <code>/api/state</code>; não altera RBAC nem o seed</td>
 </tr>
 <tr>
 <td><code>PORT</code></td>
@@ -280,7 +284,7 @@
 <p>O build executa:</p>
 <ul>
 <li><code>npm ci</code> em um estágio com dependências de build;</li>
-<li>compilação do Tailwind;</li>
+<li>compilação do Tailwind da aplicação e do simulador;</li>
 <li>cópia dos assets locais;</li>
 <li>geração do portal <code>/docs/</code> a partir de <code>docs-site/</code>;</li>
 <li>runtime enxuto com dependências de produção.</li>
@@ -297,8 +301,8 @@
 </code></pre>
     </div>
 <ol start="6">
-<li>Configure o túnel para apontar para a aplicação na rede privada.</li>
-<li>Acesse o domínio público, faça login e valide o portal <code>/docs/</code>.</li>
+<li>Configure o túnel nomeado para apontar para a aplicação na rede privada.</li>
+<li>Acesse o domínio público, faça login e valide o portal <code>/docs/</code> e o simulador <code>/simulator/</code>.</li>
 <li>Verifique a hash chain e exporte um CSV inicial.</li>
 </ol>
 <h3 id="servicos-do-compose" class="anchor-heading"><a class="anchor-link" href="#servicos-do-compose" aria-label="Link direto para Serviços do Compose">#</a>Serviços do Compose</h3>
@@ -357,13 +361,16 @@ docker compose up -d app
 <li>Valide:<ul>
 <li><code>/healthz</code>;</li>
 <li>login com MFA;</li>
-<li>uma página de docs;</li>
+<li>uma página de docs e o simulador;</li>
 <li><code>GET /api/audit/verify</code>;</li>
 <li>uma operação de leitura e uma de escrita em ambiente de teste.</li>
 </ul>
 </li>
 </ol>
 <p>As migrações são idempotentes (<code>CREATE TABLE IF NOT EXISTS</code>, <code>CREATE OR REPLACE FUNCTION</code>). Ainda assim, mudanças destrutivas exigem janela e backup.</p>
+<p>O build já publica o simulador (<code>/simulator/</code>) e o portal (<code>/docs/</code>). Um hot patch
+com <code>docker cp</code> é apenas emergencial: ele não sobrevive a restart do container
+nem a um novo build. Para persistir a mudança, reconstrua a imagem.</p>
 <h3 id="rollback" class="anchor-heading"><a class="anchor-link" href="#rollback" aria-label="Link direto para Rollback">#</a>Rollback</h3>
 <p>Não há pipeline de CI/CD nem imagem versionada por tag no MVP. O rollback é operacional:</p>
 <ol>
@@ -511,7 +518,7 @@ docker compose logs -f backup
 <li>Rotacione <code>TOTP_ENCRYPTION_KEY</code> com procedimento de reencriptação (fase 2) ou recadastre os TOTPs.</li>
 <li>Conclua o bootstrap administrativo e desative o mecanismo de setup.</li>
 <li>Mantenha <code>DEMO_HINTS=false</code>.</li>
-<li>Remova o Quick Tunnel de fallback quando o túnel definitivo estiver estável.</li>
+<li>Mantenha apenas o túnel nomeado ativo; não reative Quick Tunnels.</li>
 <li>Monitore disco, CPU e memória.</li>
 <li>Atualize dependências com revisão e teste.</li>
 <li>Faça backup antes de atualizar.</li>
@@ -532,11 +539,12 @@ docker compose logs -f backup
 <li><input disabled="" type="checkbox"> <code>/healthz</code> saudável.</li>
 <li><input disabled="" type="checkbox"> Login com TOTP validado.</li>
 <li><input disabled="" type="checkbox"> Portal <code>/docs/</code> validado.</li>
+<li><input disabled="" type="checkbox"> Simulador <code>/simulator/</code> validado, sem chamadas à API.</li>
 <li><input disabled="" type="checkbox"> Hash chain verificada.</li>
 <li><input disabled="" type="checkbox"> Backup gerado, comprimido e testado.</li>
 <li><input disabled="" type="checkbox"> CSV exportado e guardado.</li>
 <li><input disabled="" type="checkbox"> Jobs habilitados.</li>
-<li><input disabled="" type="checkbox"> Túnel definitivo ativo; Quick Tunnel desativado.</li>
+<li><input disabled="" type="checkbox"> Túnel nomeado ativo; Quick Tunnel desativado.</li>
 <li><input disabled="" type="checkbox"> Runbook e contatos de incidente definidos.</li>
 </ul>
 <h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
@@ -583,7 +591,7 @@ docker compose logs -f backup
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.0</span>
+        <span>Documentação pública do MVP v2.0.1</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

@@ -29,7 +29,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.0</span>
+      <span class="doc-version">MVP v2.0.1</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -41,6 +41,10 @@
           <span class="theme-icon theme-icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
           <span class="theme-icon theme-icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
         </button>
+        <a class="doc-app-link doc-app-link-secondary" href="/simulator/" title="Abrir o simulador visual">
+          <span class="doc-app-link-label">Simulador</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg>
+        </a>
         <a class="doc-app-link" href="/" title="Abrir a aplicação">
           <span class="doc-app-link-label">Abrir aplicação</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
@@ -58,7 +62,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.0 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.1 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -119,9 +123,9 @@
           <p class="doc-page-description">Camadas, fluxo de requisição, controles de segurança, topologia e limites do MVP.</p>
           <div class="doc-page-meta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>6 min de leitura</span>
+            <span>7 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 09 de dezembro de 2026</span>
+            <span>Atualizado em 10 de dezembro de 2026</span>
           </div>
         </header>
 
@@ -173,6 +177,10 @@
 <tbody><tr>
 <td>Frontend</td>
 <td>HTML, CSS compilado, JavaScript puro com ES Modules, Chart.js e Lucide locais</td>
+</tr>
+<tr>
+<td>Simulador</td>
+<td>Página estática em <code>/simulator/</code>, com CSS próprio e sem chamadas à API</td>
 </tr>
 <tr>
 <td>Portal de docs</td>
@@ -255,7 +263,7 @@
 <li><strong>SoD</strong> impede que o solicitante aprove ou rejeite a própria solicitação e impede que ele seja o proprietário dela.</li>
 <li><strong>Ownership</strong> limita o <code>APPROVER</code> às identidades das quais é dono.</li>
 <li><strong>Dupla aprovação</strong> exige CISO para acesso privilegiado.</li>
-<li><strong>Recertificação</strong> exige CISO para manter privilégio.</li>
+<li><strong>Recertificação</strong> exige CISO ou ADMIN para qualquer decisão sobre identidade com permissão privilegiada, inclusive Reduzir ou Revogar.</li>
 <li><strong>Triagem</strong> é restrita a <code>ADMIN</code> e <code>IAM_ANALYST</code>, e apenas para baixo risco.</li>
 </ul>
 <h3 id="entrada-e-banco" class="anchor-heading"><a class="anchor-link" href="#entrada-e-banco" aria-label="Link direto para Entrada e banco">#</a>Entrada e banco</h3>
@@ -320,7 +328,7 @@
 <h2 id="topologia-de-implantacao" class="anchor-heading"><a class="anchor-link" href="#topologia-de-implantacao" aria-label="Link direto para Topologia de implantação">#</a>Topologia de implantação</h2>
 <p>O MVP roda em um host Linux com Docker Compose:</p>
 <ul>
-<li><strong>app</strong> — construtor multi-stage; o build compila o Tailwind e gera o portal de docs; o runtime roda como usuário <code>node</code>.</li>
+<li><strong>app</strong> — construtor multi-stage; o build compila o Tailwind da aplicação e do simulador e gera o portal de docs; o runtime roda como usuário <code>node</code>.</li>
 <li><strong>db</strong> — PostgreSQL 16 com volume persistente e healthcheck.</li>
 <li><strong>backup</strong> — <code>pg_dump</code> diário, gzip, retenção de 14 dias.</li>
 <li><strong>cloudflared</strong> — perfil opcional para túnel gerenciado.</li>
@@ -462,7 +470,8 @@
 <li><input disabled="" type="checkbox"> <code>docker compose ps</code> e <code>/healthz</code> saudáveis.</li>
 <li><input disabled="" type="checkbox"> Hash chain verificada após o deploy.</li>
 <li><input disabled="" type="checkbox"> CSV de auditoria exportado e guardado.</li>
-<li><input disabled="" type="checkbox"> Quick Tunnel desativado em produção.</li>
+<li><input disabled="" type="checkbox"> Simulador <code>/simulator/</code> validado, sem chamadas à API.</li>
+<li><input disabled="" type="checkbox"> Túnel nomeado ativo e Quick Tunnel desativado.</li>
 <li><input disabled="" type="checkbox"> Acesso ao host e ao <code>.env</code> restrito.</li>
 </ul>
 <h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
@@ -509,7 +518,7 @@
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.0</span>
+        <span>Documentação pública do MVP v2.0.1</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

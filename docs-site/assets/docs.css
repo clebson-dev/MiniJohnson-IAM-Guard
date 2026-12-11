@@ -328,6 +328,18 @@ svg {
   height: 14px;
 }
 
+.doc-app-link-secondary {
+  background: transparent;
+  color: var(--doc-text);
+  border: 1px solid var(--doc-border-strong);
+}
+
+.doc-app-link-secondary:hover {
+  background: var(--doc-bg-muted);
+  border-color: var(--doc-accent);
+  color: var(--doc-accent-text);
+}
+
 .doc-menu-button {
   display: none;
 }

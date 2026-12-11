@@ -39,6 +39,7 @@ O MiniJohnson IAM Guard é uma aplicação web monolítica modular: um frontend 
 | Componente | Responsabilidade |
 | --- | --- |
 | Frontend | HTML, CSS compilado, JavaScript puro com ES Modules, Chart.js e Lucide locais |
+| Simulador | Página estática em `/simulator/`, com CSS próprio e sem chamadas à API |
 | Portal de docs | Site estático gerado a partir de Markdown, servido em `/docs/` |
 | Fastify | Rotas REST, arquivos estáticos, autenticação, validação, XAI e jobs |
 | PostgreSQL | Usuários, sessões, inventário, solicitações, aprovações, avaliações e auditoria |
@@ -79,7 +80,7 @@ O `TOTP_ENCRYPTION_KEY` é obrigatório em produção e precisa ter 32 bytes em 
 - **SoD** impede que o solicitante aprove ou rejeite a própria solicitação e impede que ele seja o proprietário dela.
 - **Ownership** limita o `APPROVER` às identidades das quais é dono.
 - **Dupla aprovação** exige CISO para acesso privilegiado.
-- **Recertificação** exige CISO para manter privilégio.
+- **Recertificação** exige CISO ou ADMIN para qualquer decisão sobre identidade com permissão privilegiada, inclusive Reduzir ou Revogar.
 - **Triagem** é restrita a `ADMIN` e `IAM_ANALYST`, e apenas para baixo risco.
 
 ### Entrada e banco
@@ -125,7 +126,7 @@ A CSP não permite scripts inline. O portal de documentação usa apenas arquivo
 
 O MVP roda em um host Linux com Docker Compose:
 
-- **app** — construtor multi-stage; o build compila o Tailwind e gera o portal de docs; o runtime roda como usuário `node`.
+- **app** — construtor multi-stage; o build compila o Tailwind da aplicação e do simulador e gera o portal de docs; o runtime roda como usuário `node`.
 - **db** — PostgreSQL 16 com volume persistente e healthcheck.
 - **backup** — `pg_dump` diário, gzip, retenção de 14 dias.
 - **cloudflared** — perfil opcional para túnel gerenciado.
@@ -187,7 +188,8 @@ O portal `/docs/` é **público**. Ele é gerado a partir de conteúdo sanitizad
 - [ ] `docker compose ps` e `/healthz` saudáveis.
 - [ ] Hash chain verificada após o deploy.
 - [ ] CSV de auditoria exportado e guardado.
-- [ ] Quick Tunnel desativado em produção.
+- [ ] Simulador `/simulator/` validado, sem chamadas à API.
+- [ ] Túnel nomeado ativo e Quick Tunnel desativado.
 - [ ] Acesso ao host e ao `.env` restrito.
 
 ## Próximas leituras

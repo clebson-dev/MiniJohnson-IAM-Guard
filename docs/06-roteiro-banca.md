@@ -13,21 +13,23 @@ para não consumir a seed antes da hora.
    curl -fsS http://127.0.0.1:3000/healthz
    ```
 
-2. Confirme a URL pública em uma janela anônima.
-3. Restaure a seed limpa **somente se** o banco tiver sido alterado em ensaios:
+2. Confirme a URL pública e o simulador (`/simulator/`) em uma janela anônima.
+3. Abra o simulador uma vez e clique em **Pausar** para deixar a animação
+   congelada antes da fala.
+4. Restaure a seed limpa **somente se** o banco tiver sido alterado em ensaios:
 
    ```bash
    docker compose exec -T -e FORCE_SEED=true \
      -e ALLOW_DESTRUCTIVE_SEED=true app node server/seed.js
    ```
 
-4. Confira os números: 7 identidades, 3 solicitações, 5 eventos iniciais.
-5. Abra o autenticador TOTP no celular e sincronize o relógio.
-6. Deixe duas janelas do navegador prontas:
+5. Confira os números: 7 identidades, 3 solicitações, 5 eventos iniciais.
+6. Abra o autenticador TOTP no celular e sincronize o relógio.
+7. Deixe duas janelas do navegador prontas:
    - janela A: apresentação (admin);
    - janela B: anônima, para trocar de papel sem perder a sessão.
-7. Tenha o CSV de auditoria baixado como plano B.
-8. Tenha o acesso local via Proxmox/SSH como plano C.
+8. Tenha o CSV de auditoria baixado como plano B.
+9. Tenha o acesso local via Proxmox/SSH como plano C.
 
 ## 2. Sequência sugerida (15 min)
 
@@ -35,7 +37,7 @@ para não consumir a seed antes da hora.
 
 **Usuário:** Ana Ribeiro (`admin@minijohnson.local`)
 
-- Mostre os quatro KPIs: 7 identidades, 7 pendentes, 2 riscos críticos.
+- Mostre os quatro KPIs: 7 identidades, 7 pendentes, 2 riscos críticos e 5 eventos de auditoria.
 
 - Explique a tese: ABAC + PAM + agente explicável + decisão humana.
 - Destaque o selo “Integrações dry-run”.
@@ -75,9 +77,7 @@ para não consumir a seed antes da hora.
 - Explique a triagem XAI: só baixo risco, sempre supervisionada.
 - Abra `ID-002` (Camila Duarte):
   - recomendação **Reduzir**;
-  - decisão humana **Reduzir**;
-  - justificativa e evidência;
-  - confirme a alteração de permissão e o TTL.
+  - lembre que `Admin Financeiro + QA` é permissão privilegiada e que **qualquer decisão** exige `CISO` ou `ADMIN`; a proprietária não registra a decisão sozinha.
 - Mostre a solicitação privilegiada `REQ-2026-002`:
   - a proprietária aprova a primeira etapa;
   - depois o CISO aprova a segunda.
@@ -85,6 +85,8 @@ para não consumir a seed antes da hora.
 
 **Usuário:** Carlos Silva (`carlos.silva@minijohnson.local`)
 
+- Registre a decisão **Reduzir** na `ID-002`, com justificativa e evidência.
+- Confirme a alteração de permissão e o TTL.
 - Aprove a etapa CISO da solicitação privilegiada.
 - Mostre a identidade provisionada com TTL.
 
@@ -121,8 +123,9 @@ para não consumir a seed antes da hora.
 
 ## 3. Plano B — túnel indisponível
 
-A URL definitiva é `https://minijohnsoniamguard.clebson.dev.br`; o Quick Tunnel
-`trycloudflare.com` é fallback. Se a URL pública falhar:
+A URL definitiva é `https://minijohnsoniamguard.clebson.dev.br`, publicada por
+um túnel nomeado do Cloudflare. O Quick Tunnel de fallback foi removido. Se a
+URL pública falhar:
 
 1. Acesse o Proxmox em `192.168.1.10`.
 2. Entre no CT 180 (ou no CT 101/102, se o túnel estiver lá).
@@ -130,7 +133,6 @@ A URL definitiva é `https://minijohnsoniamguard.clebson.dev.br`; o Quick Tunnel
 
    ```bash
    systemctl status cloudflared
-   systemctl status cloudflared-quick
    docker compose -f /opt/minijohnson/docker-compose.yml ps
    curl -fsS http://127.0.0.1:3000/healthz
    curl -fsS http://10.10.10.180:3000/healthz
@@ -143,16 +145,7 @@ A URL definitiva é `https://minijohnsoniamguard.clebson.dev.br`; o Quick Tunnel
    journalctl -u cloudflared -n 50 --no-pager
    ```
 
-5. Se estiver usando o Quick Tunnel e ele tiver caído:
-
-   ```bash
-   systemctl restart cloudflared-quick
-   journalctl -u cloudflared-quick -n 50 --no-pager
-   grep -oE 'https://[a-zA-Z0-9.-]+\.trycloudflare\.com' \
-     /var/log/cloudflared-quick.log | tail -1
-   ```
-
-6. Plano C: criar um túnel SSH local para `127.0.0.1:3000` ou apresentar
+5. Plano C: criar um túnel SSH local para `127.0.0.1:3000` ou apresentar
    diretamente no CT com um navegador local.
 
 > O `cloudflared` pode rodar no CT 180 com origem `http://127.0.0.1:3000` ou nos

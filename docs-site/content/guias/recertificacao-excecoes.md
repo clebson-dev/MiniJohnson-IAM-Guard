@@ -70,7 +70,7 @@ A decisão é gravada em `identities` e auditada como `RECERTIFICATION_DECISION`
 
 **Contexto:** Camila Duarte tem `Admin Financeiro + QA` no ERP, mas o uso observado é de QA. A recomendação é `Reduzir`, risco alto.
 
-**Decisão:** Mariana Costa (proprietária) escolhe **Reduzir**, com evidência do ticket de revisão e justificativa de menor privilégio.
+**Decisão:** `Admin Financeiro + QA` é uma permissão privilegiada, então qualquer decisão exige `CISO` ou `ADMIN`. Mariana Costa (proprietária) abre a identidade e fornece o contexto, mas a decisão **Reduzir** é registrada por Carlos Silva (CISO), com evidência do ticket de revisão e justificativa de menor privilégio.
 
 **Resultado:**
 

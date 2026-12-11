@@ -12,7 +12,7 @@ Termos de IAM, governança, auditoria e operação usados na plataforma e nesta 
 | **Argon2id** | Algoritmo de hash de senha resistente a GPU e side-channel, usado para armazenar senhas. |
 | **Auditoria** | Trilha de eventos que registra quem fez o quê, quando, com qual justificativa e evidência. |
 | **Campanha** | Ciclo periódico de recertificação de acessos. No MVP, `CAMP-Q4-2026`. |
-| **CISO** | Chief Information Security Officer. Papel responsável por aprovar acesso privilegiado e manter privilégios. |
+| **CISO** | Chief Information Security Officer. Papel responsável por aprovar acesso privilegiado e decidir sobre privilégios na recertificação. |
 | **Contrato** | Vínculo temporal entre fornecedor e empresa; define a base legal e o prazo máximo do acesso. |
 | **CSV** | Formato de exportação da trilha de auditoria, com BOM UTF-8 e hashes. |
 

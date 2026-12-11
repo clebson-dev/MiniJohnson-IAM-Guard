@@ -13,6 +13,8 @@ const ICONS = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   external:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  play:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8V4Z"/></svg>',
   clock:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   arrowLeft:
@@ -154,6 +156,10 @@ export function renderLayout({ site, sections, page, content, toc, prev, next, r
           <span class="theme-icon theme-icon-sun">${icon('sun')}</span>
           <span class="theme-icon theme-icon-moon">${icon('moon')}</span>
         </button>
+        <a class="doc-app-link doc-app-link-secondary" href="${site.simulatorUrl}" title="Abrir o simulador visual">
+          <span class="doc-app-link-label">Simulador</span>
+          ${icon('play')}
+        </a>
         <a class="doc-app-link" href="${site.appUrl}" title="Abrir a aplicação">
           <span class="doc-app-link-label">Abrir aplicação</span>
           ${icon('external')}

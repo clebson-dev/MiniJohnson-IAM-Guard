@@ -48,10 +48,10 @@ export function createDecisionModal({ store }) {
     const hint = qs('#decision-privilege-hint');
     if (hint) {
       if (privileged && !['CISO', 'ADMIN'].includes(user?.role)) {
-        hint.textContent = 'Acesso privilegiado: “Manter” exige aprovação do CISO. Reduzir/Revogar estão liberados para o proprietário.';
+        hint.textContent = 'Acesso privilegiado: qualquer decisão (Manter, Reduzir ou Revogar) exige CISO ou ADMIN. O proprietário não decide sozinho sobre privilégio.';
         hint.classList.remove('hidden');
       } else if (privileged) {
-        hint.textContent = 'Acesso privilegiado: você está autenticado como CISO/Admin; a renovação será auditada com dupla responsabilidade.';
+        hint.textContent = 'Acesso privilegiado: você está autenticado como CISO/Admin; a decisão será auditada com dupla responsabilidade.';
         hint.classList.remove('hidden');
       } else {
         hint.classList.add('hidden');

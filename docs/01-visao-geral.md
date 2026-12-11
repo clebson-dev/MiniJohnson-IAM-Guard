@@ -33,8 +33,7 @@ A aplicação combina controles preventivos, detectivos e corretivos:
 
 1. **Preventivo:** todo acesso nasce de uma solicitação com justificativa,
    fornecedor, sistema, proprietário e data de fim de contrato.
-2. **Preventivo:** o motor ABAC valida contrato, MFA, TTL e PAM antes de conceder
-   a sessão.
+2. **Preventivo:** o motor ABAC valida contrato, MFA, TTL e PAM antes de conceder ou renovar o acesso.
 3. **Preventivo:** acesso privilegiado exige aprovação do proprietário **e** do
    CISO.
 4. **Detectivo:** o agente XAI avalia contrato, inatividade, privilégio, MFA e
@@ -119,7 +118,7 @@ sessão, o usuário é redirecionado para `/login.html`.
 - **Solicitações:** criação, aprovação, rejeição e provisionamento com TTL.
 - **Campanha:** filtro por status, cards por identidade e decisão humana.
 - **XAI:** triagem apenas de baixo risco e sempre supervisionada.
-- **Auditoria:** log paginado, verificação de integridade e CSV com hashes.
+- **Auditoria:** log com os 400 eventos mais recentes, verificação de integridade e CSV com hashes.
 - **SLA:** suspensão preventiva de pendentes e escalonamento ao CISO.
 - **Órfãos:** detecção por contrato encerrado ou inatividade superior a 30 dias.
 - **Ciclo de vida:** fim de contrato, mudança de função e inatividade.
@@ -141,7 +140,7 @@ sessão, o usuário é redirecionado para `/login.html`.
 | Auditoria | Append-only com hash chain; WORM externo ainda não |
 | Jira, Entra ID, BeyondTrust e ERP/RH | Dry-run explícito, sem chamadas reais |
 | Dados de identidades | Sintéticos |
-| Reset da demonstração | Desabilitado em `APP_MODE=production` |
+| Reset da demonstração | Sem botão na interface; restauração apenas por procedimento com variáveis explícitas |
 
 ## 9. Stack
 
@@ -166,5 +165,5 @@ Não há dependência de CDN em produção.
 - O TOTP é compartilhado entre as contas de demonstração.
 - A auditoria é append-only no banco, mas não há WORM externo nem SIEM.
 - O backup é local no CT; retenção off-site ainda não foi definida.
-- O Quick Tunnel atual pode mudar de URL após reinício.
+- O simulador visual é estático: não consulta a API nem grava dados.
 - A decisão final é sempre humana; o agente apenas recomenda.

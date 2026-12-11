@@ -6,7 +6,7 @@
 | --- | --- |
 | Node.js | 22 ou superior |
 | PostgreSQL | 16 (local ou container) |
-| Docker | 24+ com Compose v2 |
+| Docker | Mínimo Docker 24+ com Compose v2; ambiente validado com Docker 29.x e Compose v5.x |
 | Navegador | Chrome, Edge, Firefox ou Safari modernos com ES Modules |
 | Autenticador TOTP | Google Authenticator, Microsoft Authenticator, 1Password etc. |
 
@@ -69,8 +69,8 @@ contém o segredo TOTP de demonstração e não deve ser versionado.
 
 | Variável | Obrigatória | Padrão | Uso |
 | --- | --- | --- | --- |
-| `NODE_ENV` | Não | `development` | `production` ativa validações e esconde erros internos |
-| `APP_MODE` | Não | `production` | `production` desabilita o reset na interface |
+| `NODE_ENV` | Não | `development` | `production` ativa validações e esconde erros internos; o Compose fixa `production` |
+| `APP_MODE` | Não | `production` | Modo da aplicação exposto em `/healthz` e `/api/state` |
 | `PORT` | Não | `3000` | Porta do Fastify |
 | `HOST` | Não | `0.0.0.0` | Interface de escuta dentro do container |
 | `APP_BIND_IP` | Não | `127.0.0.1` | Interface publicada pelo Compose no host; use `0.0.0.0` no CT 180 |
@@ -101,7 +101,11 @@ contém o segredo TOTP de demonstração e não deve ser versionado.
 | `npm run dev` | Sobe com `node --watch` |
 | `npm run db:migrate` | Aplica o schema idempotente |
 | `npm run db:seed` | Popula banco vazio |
-| `npm run build:web` | Compila Tailwind e copia vendor/fontes |
+| `npm run build:web` | Compila Tailwind, compila o CSS do simulador e copia vendor/fontes |
+| `npm run build:css` | Compila apenas o CSS da aplicação |
+| `npm run build:simulator` | Compila apenas o CSS isolado do simulador |
+| `npm run build:docs` | Gera o portal de documentação em `public/docs` |
+| `npm run copy:vendor` | Copia Chart.js, Lucide e Inter para `public/vendor` e `public/fonts` |
 | `npm run smoke` | Smoke test E2E |
 | `npm test` | Testes com `node --test` |
 | `node scripts/totp.mjs` | Gera um código TOTP no terminal |
@@ -117,21 +121,24 @@ O smoke test valida:
 1. healthcheck;
 2. login com TOTP de cinco perfis;
 3. snapshot persistido;
-4. SPA e assets locais;
-5. criação de solicitação;
+4. SPA e assets locais sem CDN;
+5. criação de solicitação normal;
 6. segregação de funções;
-7. provisionamento com TTL;
-8. solicitação privilegiada e dupla aprovação;
-9. decisão de recertificação;
-10. renovação privilegiada pelo CISO;
-11. varredura de órfãos;
-12. ABAC;
-13. evento de ciclo de vida;
-14. SLA;
-15. triagem XAI;
-16. verificação da hash chain;
-17. exportação CSV;
-18. logout.
+7. aprovação do proprietário e provisionamento com TTL;
+8. criação de solicitação privilegiada;
+9. exigência de CISO após a aprovação do proprietário;
+10. aprovação comum sem CISO;
+11. bloqueio de decisão por aprovador que não é o proprietário;
+12. decisão Reduzir alterando permissão e estado;
+13. renovação privilegiada pelo CISO;
+14. varredura de órfãos;
+15. negação ABAC por contrato encerrado e cenário válido;
+16. evento de ciclo de vida;
+17. SLA D+7;
+18. triagem XAI de baixo risco;
+19. verificação da hash chain;
+20. exportação CSV com hash chain;
+21. logout invalidando a sessão.
 
 > O smoke test **modifica o banco**. Restaure a seed antes da banca.
 
@@ -228,16 +235,14 @@ estão na mesma rede `vmbr1`. Por isso, o túnel pode rodar em qualquer um deles
 
 O bind `0.0.0.0` expõe a porta apenas na rede privada `vmbr1`, não na internet.
 
-**Quick Tunnel (fallback temporário):**
+**Estado atual — túnel nomeado ativo:**
 
-```bash
-cloudflared tunnel --no-autoupdate --url http://127.0.0.1:3000
-```
+A publicação definitiva em `https://minijohnsoniamguard.clebson.dev.br` usa um
+túnel nomeado do Cloudflare. O Quick Tunnel de fallback foi removido; a URL é
+estável entre reinícios do container. O serviço `cloudflared` pode rodar em um
+dos CTs da tabela acima.
 
-O binário pode rodar como serviço systemd no CT. A URL `trycloudflare.com` muda
-quando o processo reinicia.
-
-**Túnel nomeado (recomendado para a banca):**
+**Recriando o túnel nomeado:**
 
 1. No dashboard Cloudflare: Zero Trust → Networks → Tunnels → Create tunnel.
 2. Adicione o public hostname:
@@ -253,21 +258,15 @@ systemctl enable --now cloudflared
 systemctl status cloudflared --no-pager
 ```
 
-Se for o CT 180, desative antes o Quick Tunnel:
-
-```bash
-systemctl disable --now cloudflared-quick.service
-```
-
 5. Teste:
 
 ```bash
 curl -fsS https://minijohnsoniamguard.clebson.dev.br/healthz
 ```
 
-O DNS deve ser criado pelo próprio Cloudflare ao salvar o public hostname. O
-`APP_ORIGIN` já está configurado para o domínio definitivo; o fallback por host
-mantém o Quick Tunnel funcional durante a migração.
+O DNS é criado pelo próprio Cloudflare ao salvar o public hostname. O
+`APP_ORIGIN` de produção é `https://minijohnsoniamguard.clebson.dev.br` e
+`COOKIE_SECURE=true`.
 
 ## 5. Operação
 
@@ -284,7 +283,7 @@ curl -fsS http://127.0.0.1:3000/api/health
 ```bash
 docker compose logs -f app
 docker compose logs --tail=200 db
-journalctl -u cloudflared-quick -f
+journalctl -u cloudflared -f
 ```
 
 ### 5.3 Backup
@@ -319,6 +318,12 @@ docker compose ps
 
 O volume `db-data` preserva o banco entre recriações.
 
+O build da imagem já inclui `npm run build:web` (CSS do app, CSS do simulador e
+vendor) e `npm run build:docs` (portal em `public/docs`). Um hot patch com
+`docker cp` serve apenas para emergência: ele não sobrevive a restart nem a um
+novo `docker compose up --build`. Para tornar a mudança permanente, faça o
+rebuild da imagem.
+
 ## 6. Diagnóstico
 
 | Sintoma | Causa provável | Solução |
@@ -335,8 +340,8 @@ O volume `db-data` preserva o banco entre recriações.
 | `TOTP_ENCRYPTION_KEY` inválido | Chave não tem 32 bytes | Gere com `openssl rand -base64 32` |
 | Seed não roda | Banco já populado | Use `FORCE_SEED=true` e `ALLOW_DESTRUCTIVE_SEED=true` |
 | CSV sem acentos | Planilha ignorou UTF-8 | Abra como UTF-8 (o arquivo tem BOM) |
-| URL pública mudou | Quick Tunnel reiniciou | Configure túnel nomeado |
 | Túnel externo não alcança `10.10.10.180:3000` | `APP_BIND_IP` ainda é `127.0.0.1` ou container antigo | Confirme `APP_BIND_IP=0.0.0.0` e recrie o `app` |
+| Simulador ou botão ausente | Hot patch efêmero perdido em restart/rebuild | Rebuild da imagem ou reaplique o hot patch (ver 5.4) |
 | Login demora | Argon2id é intencionalmente custoso | Não reduza os parâmetros em produção |
 
 ### Verificação de sintaxe
@@ -367,6 +372,8 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - [ ] Decisão, ABAC, ciclo de vida, órfãos e SLA demonstrados.
 - [ ] Hash chain verificada e CSV baixado.
 - [ ] URL pública abrindo em janela anônima.
+- [ ] Simulador abrindo em `/simulator/` e botão **Simulador** visível no cabeçalho.
+- [ ] Portal de documentação abrindo em `/docs/`.
 - [ ] Plano B: acesso local via Proxmox/SSH se o túnel falhar.
 - [ ] Credenciais da banca impressas ou em local seguro.
 
@@ -374,7 +381,7 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 
 ### Curto prazo
 
-- Configurar túnel nomeado com domínio próprio e URL estável.
+- Alinhar o simulador visual às mudanças do motor ABAC real.
 - Definir destino off-site e retenção formal do backup.
 - Adicionar testes unitários para ABAC, SoD e hash chain.
 - Configurar ESLint/Prettier e CI.
@@ -403,7 +410,9 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - Login/TOTP dos cinco perfis principais.
 - Persistência confirmada após reinício do container.
 - SPA sem CDN, com CSP restritiva.
+- Portal de documentação gerado em `public/docs` e servido estaticamente.
+- Simulador publicado em `/simulator/`, com assets locais e sem chamadas à API.
 - Upload e execução no CT LXC 180.
-- Cloudflare Quick Tunnel ativo com HTTPS e healthcheck.
+- Túnel nomeado do Cloudflare ativo com HTTPS e healthcheck.
 - Cookies `Secure` e `APP_ORIGIN` ajustados para HTTPS.
-- Reset da seed limpa confirmado em produção.
+- Restauração da seed limpa validada por procedimento operacional, sem botão na interface.

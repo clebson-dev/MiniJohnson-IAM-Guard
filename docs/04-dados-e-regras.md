@@ -265,7 +265,8 @@ Todos geram evento `LIFECYCLE_EVENT` com `connector: erp-rh` e `mode: dry-run`.
 
 1. Exige ADMIN, APPROVER ou CISO.
 2. `APPROVER` só decide identidade do próprio sistema.
-3. `Manter` em permissão privilegiada exige CISO/ADMIN.
+3. Qualquer decisão (`Manter`, `Reduzir` ou `Revogar`) sobre permissão
+   privilegiada exige CISO/ADMIN.
 4. Aplica:
    - **Manter:** status `Ativo`, TTL +90 dias.
    - **Reduzir:** troca a permissão por uma versão reduzida, status `Ativo`, TTL
@@ -364,7 +365,7 @@ A própria verificação gera um evento `AUDIT_VERIFIED`.
 
 ## 12. Reset e restauração
 
-- `APP_MODE=production` desabilita o botão “Resetar” na interface.
+- Não há botão de restauração da seed na interface; o procedimento é operacional e exige `FORCE_SEED=true`.
 - O seed recusa rodar em banco populado sem `FORCE_SEED=true`.
 - Em produção, `FORCE_SEED=true` exige `ALLOW_DESTRUCTIVE_SEED=true`.
 - O reset recria: 8 usuários, 4 fornecedores, 7 sistemas, 7 contratos, 1

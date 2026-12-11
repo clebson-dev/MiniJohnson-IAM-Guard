@@ -56,6 +56,20 @@ Página protegida por token para configurar o autenticador.
 
 A página chama `GET /api/setup?token=...`. Sem token válido, retorna 404.
 
+### `public/simulator/`
+
+Página pública e estática do simulador visual:
+
+- `index.html` — shell próprio, com título e aviso de dados fictícios;
+- `simulator.js` — lógica em memória, com event delegation e sem `onclick` inline;
+- `simulator.css` — CSS compilado por `tailwind.simulator.config.js`, separado do
+  CSS da aplicação.
+
+O simulador não importa `store.js`, não chama `/api/` e não usa `localStorage`.
+O botão **Reset** reinicia apenas o estado local da simulação; não restaura a
+seed, a auditoria nem os dados da plataforma. O acesso é feito pelo botão
+**Simulador** no cabeçalho, em nova aba.
+
 ## 3. Cabeçalho
 
 ### `components/app-header.js`
@@ -71,7 +85,8 @@ A página chama `GET /api/setup?token=...`. Sem token válido, retorna 404.
 | Atualiza | `#header-user-name`, `#header-user-role`, `#badge-pending`, `#badge-orphans` e estado das abas |
 
 O botão “Nova Solicitação” só é habilitado para ADMIN, SPONSOR e IAM_ANALYST.
-O badge de integrações exibe “Integrações dry-run”.
+O badge de integrações exibe “Integrações dry-run”. Os botões **Simulador** e
+**Documentação** abrem `/simulator/` e `/docs/` em nova aba, com `rel="noopener"`.
 
 ## 4. Componentes de conteúdo
 
@@ -118,7 +133,9 @@ Registra a decisão de recertificação.
 | IDs | `#modal-decision`, `#decision-id`, `#decision-action`, `#decision-deadline`, `#decision-justification`, `#decision-evidence` |
 | Feedback | toast de sucesso/erro |
 
-Mostra um aviso quando a permissão é privilegiada e a ação é “Manter”.
+Mostra um aviso quando a identidade tem permissão privilegiada: qualquer decisão
+(Manter, Reduzir ou Revogar) exige CISO/ADMIN, e o backend rejeita a tentativa
+de outro papel.
 
 ### `components/new-request-modal.js`
 

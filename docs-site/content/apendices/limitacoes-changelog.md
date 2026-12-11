@@ -13,6 +13,7 @@ Esta página separa o que é real, o que é simulado e o que fica para a próxim
 - Jobs de TTL, órfãos e SLA.
 - Auditoria append-only com hash chain SHA-256, verificação e CSV.
 - Portal de documentação estático, com busca, tema e navegação.
+- Simulador visual estático em `/simulator/`, público e sem chamadas à API.
 - Docker Compose com app, banco e backup.
 - Testes unitários e smoke test E2E.
 
@@ -126,12 +127,13 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 
 ## Changelog
 
-### v2.0.1 — dezembro/2026 (correções de SoD e ownership)
+### v2.0.1 — dezembro/2026 (correções de SoD, ownership e simulador)
 
 - **ID-007**: proprietário alterado de `ciso` para `fernanda` (APPROVER), separando a operação de auditoria da decisão de segurança do CISO.
-- **Ownership de sistemas críticos**: ERP e BMS/SCADA agora com Roberto Almeida; PAM, Entra ID, SIEM e Jira com Fernanda Lima. Nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.
+- **Ownership de sistemas críticos**: ERP, BMS/SCADA e Gateway IoT com Roberto Almeida; PAM com Mariana Costa; Entra ID, SIEM e Jira com Fernanda Lima. Nenhum sistema crítico concentra dono e decisor de segurança na mesma pessoa.
 - **Recertificação de privilégio**: CISO ou ADMIN agora é obrigatório para **qualquer decisão** (Manter, Reduzir ou Revogar) sobre identidade com permissão privilegiada. Antes era exigido apenas para "Manter".
-- Documentação atualizada em `campanha-sla.md`, `ciclo-vida.md`, `terceiros-identidades.md`, `solicitacoes-aprovacoes.md` e `recertificacao-excecoes.md`.
+- **Simulador visual**: página estática em `/simulator/`, com CSS próprio, assets locais e sem chamadas à API; botão **Simulador** no cabeçalho.
+- Documentação atualizada em `campanha-sla.md`, `ciclo-vida.md`, `terceiros-identidades.md`, `solicitacoes-aprovacoes.md`, `recertificacao-excecoes.md` e `primeiros-passos.md`.
 
 ### v2.0.0 — dezembro/2026
 
@@ -159,7 +161,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - **Minor** — nova funcionalidade compatível.
 - **Patch** — correção, documentação ou ajuste interno.
 
-A versão atual do app é `2.0.0`; o schema é `2026.12.1`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
+A versão atual do app é `2.0.1`; o schema é `2026.12.1`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
 
 ## Próximas leituras
 
