@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simulação educacional do circuito de governança de identidades do MiniJohnson IAM Guard. Dados fictícios; não altera a plataforma." />
+  <meta name="theme-color" content="#D71600" />
+  <title>MiniJohnson IAM Guard — Simulador Visual</title>
+  <link rel="stylesheet" href="/simulator/simulator.css" />
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+
+  <style>
+    :root {
+      --jj-red: #D71600;
+      --jj-red-dark: #B31200;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .jj-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    .jj-red-bg { background-color: #D71600; }
+    .jj-red-text { color: #D71600; }
+    body.dark-mode { background-color: #0f0f11; color: #f4f4f5; }
+    body.dark-mode header,
+    body.dark-mode footer { background-color: #18181b !important; border-color: #27272a !important; }
+    body.dark-mode header { border-bottom-color: #D71600 !important; }
+    body.dark-mode .jj-panel { background: rgba(24, 24, 27, 0.94); border-color: #3f3f46; color: #f4f4f5; box-shadow: 0 8px 28px rgba(0,0,0,0.45); }
+    body.dark-mode .dm-surface { background-color: #202024 !important; border-color: #3f3f46 !important; color: #f4f4f5 !important; }
+    body.dark-mode .dm-text { color: #e4e4e7 !important; }
+    body.dark-mode .dm-muted { color: #a1a1aa !important; }
+    body.dark-mode .dm-modal { background-color: #18181b !important; border-color: #3f3f46 !important; color: #f4f4f5 !important; }
+    body.dark-mode .speed-btn:not(.bg-\[\#D71600\]) { background-color: #27272a !important; color: #d4d4d8 !important; border-color: #3f3f46 !important; }
+  </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col select-none">
+
+  <!-- Top HUD (Johnson & Johnson Inspired Header) -->
+  <header class="bg-white border-b-2 border-[#D71600] sticky top-0 z-30 px-3 sm:px-4 py-2 shadow-xs">
+    <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand + Mode Switch -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2.5">
+          <div id="brand-icon" class="w-9 h-9 rounded-xl bg-[#D71600] flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm">
+            MJ
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#D71600] leading-none">MiniJohnson</h1>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-red-50 text-[#D71600] border border-red-200">IAM Guard</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Simulação</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Simulador visual — dados fictícios.</span>
+            <span class="block text-[10px] text-slate-400">Não altera a seed, a auditoria ou dados da plataforma.</span>
+          </div>
+        </div>
+
+        <!-- RBAC vs ABAC+AI Switch -->
+        <button id="btn-mode-switch" class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-[13px] font-semibold transition cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100">
+          <span id="mode-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span id="mode-label">Modo: ABAC + Agente IA</span>
+          <i data-lucide="repeat" class="w-3.5 h-3.5 opacity-80"></i>
+        </button>
+      </div>
+
+      <!-- Date, Next Campaign & Reset -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="dm-surface px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#D71600]"></i>
+          <span id="sim-date" class="dm-text mono font-semibold text-slate-800">Jan 2026</span>
+        </div>
+
+        <button id="btn-camp-summary" class="dm-surface px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-violet-50 border border-slate-200 flex items-center gap-1.5 transition cursor-pointer" title="Ver resultado da última campanha / próxima contagem">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-violet-600"></i>
+          <span class="dm-muted text-slate-500 hidden sm:inline">Campanha:</span>
+          <span id="next-campaign-label" class="mono font-semibold text-violet-600">#1 em 90d</span>
+        </button>
+
+        <button id="btn-open-logs" class="dm-surface px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-medium flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="scroll-text" class="w-3.5 h-3.5 text-[#D71600]"></i>
+          <span>Log (<span id="log-count" class="mono font-semibold">0</span>/10)</span>
+        </button>
+
+        <button id="btn-theme-toggle" class="dm-surface w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 flex items-center justify-center transition cursor-pointer" title="Alternar modo claro/escuro" aria-label="Alternar modo claro ou escuro">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <button id="btn-reset" class="dm-surface w-8 h-8 rounded-lg bg-white hover:bg-red-50 border border-slate-300 hover:border-[#D71600] text-slate-700 hover:text-[#D71600] flex items-center justify-center transition cursor-pointer" title="Reiniciar apenas a simulação (não altera a plataforma)" aria-label="Reiniciar apenas a simulação, sem alterar a plataforma">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+
+        <a href="/" class="dm-surface px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center gap-1.5 transition" title="Voltar ao MiniJohnson IAM Guard">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#D71600]"></i>
+          <span class="dm-muted text-slate-500 hidden sm:inline">IAM Guard</span>
+        </a>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="flex items-center gap-1.5 text-xs">
+        <div class="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+          <span class="text-slate-500 hidden lg:inline">Ativos:</span>
+          <span id="stat-active" class="mono font-bold text-slate-900">0</span>
+        </div>
+        <div class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#D71600] animate-pulse"></span>
+          <span class="text-red-700 hidden lg:inline">Órfãos:</span>
+          <span id="stat-orphans" class="mono font-bold text-[#D71600]">0</span>
+        </div>
+        <div class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span class="text-emerald-700 hidden lg:inline">Entradas:</span>
+          <span id="stat-entered" class="mono font-bold text-emerald-700">0</span>
+        </div>
+        <div class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span class="text-amber-700 hidden lg:inline">Bloq.:</span>
+          <span id="stat-blocked" class="mono font-bold text-amber-700">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Circuit Area -->
+  <main class="relative flex-1 min-h-0 flex flex-col">
+    <div id="canvas-wrap" class="relative flex-1 min-h-0 w-full">
+      <canvas id="circuit-canvas" class="block w-full h-full"></canvas>
+
+      <!-- Zoom Controls Overlay -->
+      <div class="jj-panel absolute bottom-3 right-3 rounded-xl px-2 py-1.5 flex items-center gap-1 z-10 text-xs">
+        <button id="btn-zoom-out" class="dm-surface w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition cursor-pointer" title="Diminuir zoom">−</button>
+        <button id="btn-zoom-reset" class="dm-text px-2 h-7 rounded-lg hover:bg-slate-100 text-slate-700 mono font-semibold transition cursor-pointer" title="Restaurar zoom (100%)">100%</button>
+        <button id="btn-zoom-in" class="dm-surface w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition cursor-pointer" title="Aumentar zoom">+</button>
+      </div>
+
+      <!-- Top-Left Overlay: Active Vendor Companies -->
+      <div class="jj-panel absolute top-2.5 left-2.5 rounded-xl px-3 py-2 text-xs max-w-[92vw] sm:max-w-md z-10">
+        <div class="dm-text flex items-center gap-1.5 text-slate-600 mb-1.5 font-semibold">
+          <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#D71600]"></i>
+          <span>Empresas Terceiras (clique para encerrar contrato):</span>
+        </div>
+        <div id="vendors-container" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+
+    </div>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="bg-white border-t border-slate-200 px-3 sm:px-4 py-2.5 z-20 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
+      <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+
+        <!-- Employee / Identity Count Controls -->
+        <div class="dm-surface flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+          <div class="dm-text flex items-center gap-1.5 text-xs text-slate-700 mr-1">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-[#D71600]"></i>
+            <span class="font-semibold hidden sm:inline">Identidades:</span>
+            <span id="target-pop-label" class="dm-text mono font-bold text-slate-900 w-7 text-center">28</span>
+          </div>
+          <button id="btn-pop-dec" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-300 transition cursor-pointer">-5</button>
+          <button id="btn-pop-inc" class="px-2 py-1 rounded-lg bg-[#D71600] hover:bg-[#B31200] text-white text-[13px] font-semibold transition cursor-pointer">+5</button>
+          <button id="btn-pop-burst" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[13px] font-semibold transition cursor-pointer">+20</button>
+        </div>
+
+        <!-- Time Speed Controls -->
+        <div class="dm-surface flex flex-wrap items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+          <div class="dm-text flex items-center gap-1 text-xs text-slate-700 mr-1">
+            <i data-lucide="gauge" class="w-3.5 h-3.5 text-[#D71600]"></i>
+            <span id="speed-label" class="dm-text mono font-bold text-slate-900 w-9 text-center">1.0x</span>
+          </div>
+          <button data-speed="0.5" class="speed-btn px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs mono transition cursor-pointer">0.5x</button>
+          <button data-speed="1" class="speed-btn px-2 py-1 rounded-lg bg-[#D71600] text-white text-xs mono font-semibold transition cursor-pointer">1x</button>
+          <button data-speed="2" class="speed-btn px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs mono transition cursor-pointer">2x</button>
+          <button data-speed="4" class="speed-btn px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs mono transition cursor-pointer">4x</button>
+          <button data-speed="8" class="speed-btn px-2 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs mono transition cursor-pointer">8x</button>
+          <button id="btn-speed-up" class="px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-[#D71600] border border-red-200 text-[13px] font-semibold transition cursor-pointer">+ Tempo</button>
+          <button id="btn-pause" class="ml-0.5 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-medium flex items-center gap-1 transition cursor-pointer">
+            <i data-lucide="pause" class="w-3 h-3"></i>
+            <span id="pause-text">Pausar</span>
+          </button>
+        </div>
+
+        <!-- Attack Simulations & AI Scan -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-atk-ddos" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold flex items-center gap-1 transition cursor-pointer">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i> DDoS
+          </button>
+          <button id="btn-atk-ransom" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#D71600] border border-red-300 text-xs font-semibold flex items-center gap-1 transition cursor-pointer">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Ransomware
+          </button>
+          <button id="btn-atk-lateral" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 text-xs font-semibold flex items-center gap-1 transition cursor-pointer">
+            <i data-lucide="git-fork" class="w-3.5 h-3.5"></i> Mov. Lateral
+          </button>
+          <button id="btn-trigger-scan" class="px-2.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold flex items-center gap-1 transition cursor-pointer shadow-xs">
+            <i data-lucide="radar" class="w-3.5 h-3.5"></i> Campanha Agora
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal: Campaign Details -->
+  <div id="modal-campaign" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="dm-modal bg-white rounded-2xl max-w-md w-full p-5 space-y-3 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-camp-title" class="dm-text text-sm font-bold text-slate-900">Campanha #1</h3>
+        <button id="close-modal-camp" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modal-camp-body" class="dm-text text-xs text-slate-700 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Last 10 Logs Document -->
+  <div id="modal-logs" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="dm-modal bg-white rounded-2xl max-w-lg w-full p-5 space-y-3 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="scroll-text" class="w-4 h-4 text-[#D71600]"></i> Documento de Log (Últimos 10 Eventos)
+          </h3>
+          <p class="text-[11px] text-slate-500">Últimos 10 eventos da simulação. Não grava na auditoria da plataforma.</p>
+        </div>
+        <button id="close-modal-logs" class="text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="logs-list" class="space-y-1.5 max-h-80 overflow-y-auto pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/simulator/simulator.js"></script>
+</body>
+</html>

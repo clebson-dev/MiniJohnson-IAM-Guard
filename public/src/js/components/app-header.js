@@ -46,6 +46,10 @@ export function createAppHeader() {
                   <i data-lucide="plus-circle" class="w-4 h-4"></i>
                   <span>Nova Solicitação (Jira)</span>
                 </button>
+                <a href="/simulator/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Abrir o simulador visual em nova aba (dados fictícios)">
+                  <i data-lucide="circuit-board" class="w-3.5 h-3.5"></i>
+                  <span>Simulador</span>
+                </a>
                 <a href="/docs/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Abrir a documentação em nova aba">
                   <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                   <span>Documentação</span>

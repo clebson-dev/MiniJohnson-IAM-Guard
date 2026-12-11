@@ -12,9 +12,10 @@
     "start": "node server/index.js",
     "db:migrate": "node server/migrate.js",
     "db:seed": "node server/seed.js",
-    "build:web": "npm run build:css && npm run copy:vendor",
+    "build:web": "npm run build:css && npm run build:simulator && npm run copy:vendor",
     "build:docs": "node scripts/build-docs.mjs",
     "build:css": "tailwindcss -i ./public/src/css/tailwind-input.css -o ./public/src/css/tailwind.css --minify",
+    "build:simulator": "tailwindcss -c ./tailwind.simulator.config.js -i ./public/src/css/tailwind-input.css -o ./public/simulator/simulator.css --minify",
     "copy:vendor": "node scripts/copy-vendor.mjs",
     "smoke": "node scripts/smoke.mjs",
     "test": "node --test"

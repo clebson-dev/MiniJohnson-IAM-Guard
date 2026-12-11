@@ -4,7 +4,7 @@ FROM node:22-bookworm AS builder
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
-COPY tailwind.config.js ./
+COPY tailwind.config.js tailwind.simulator.config.js ./
 COPY scripts ./scripts
 COPY docs-site ./docs-site
 COPY public ./public

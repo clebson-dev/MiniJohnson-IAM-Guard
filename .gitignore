@@ -7,5 +7,6 @@ backups/
 public/vendor/
 public/fonts/
 public/src/css/tailwind.css
+public/simulator/simulator.css
 *.log
 .DS_Store
