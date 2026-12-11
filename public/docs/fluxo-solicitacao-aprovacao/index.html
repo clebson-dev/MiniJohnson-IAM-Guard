@@ -134,26 +134,26 @@
 <div class="mermaid">flowchart TD
     %% Início
     U[Usuário terceirizado / SPONSOR / IAM_ANALYST]
-    U --&gt;|1. Solicita acesso com justificativa| REQ[Cria solicitação REQ-XXXX]
+    U -->|1. Solicita acesso com justificativa| REQ[Cria solicitação REQ-XXXX]
 
     %% Etapa 1 — proprietário
-    REQ --&gt;|2. Primeira etapa| AP1{APPROVER proprietário aprova?}
-    AP1 -- Não / Rejeita --&gt; REJ[Solicitação rejeitada auditada]
-    AP1 -- Sim --&gt; CISO{CISO ou ADMIN aprova etapa 2?}
+    REQ -->|2. Primeira etapa| AP1{APPROVER proprietário aprova?}
+    AP1 -- Não / Rejeita --> REJ[Solicitação rejeitada auditada]
+    AP1 -- Sim --> CISO{CISO ou ADMIN aprova etapa 2?}
 
     %% Etapa 2 — privilégio
-    CISO -- Não / Rejeita --&gt; REJ
-    CISO -- Sim --&gt; PROV[Identidade ativada com TTL status Ativo valid_until]
+    CISO -- Não / Rejeita --> REJ
+    CISO -- Sim --> PROV[Identidade ativada com TTL status Ativo valid_until]
 
     %% Execução / ABAC
-    PROV --&gt;|5. Usuário acessa o sistema| ABAC{Motor ABAC avalia contrato MFA TTL PAM}
-    ABAC -- Permitido --&gt; OK[Sessão liberada evento AUTH_LOGIN]
-    ABAC -- Negado --&gt; NEG[Acesso negado evento ABAC_DENIED]
+    PROV -->|5. Usuário acessa o sistema| ABAC{Motor ABAC avalia contrato MFA TTL PAM}
+    ABAC -- Permitido --> OK[Sessão liberada evento AUTH_LOGIN]
+    ABAC -- Negado --> NEG[Acesso negado evento ABAC_DENIED]
 
     %% Auditoria
-    OK --&gt; AUD[Trilha append-only hash chain SHA-256]
-    NEG --&gt; AUD
-    REJ --&gt; AUD
+    OK --> AUD[Trilha append-only hash chain SHA-256]
+    NEG --> AUD
+    REJ --> AUD
 
     %% Estilo com contraste de cor para leitura
     classDef aprovado fill:#ffffff,stroke:#0f766e,stroke-width:3px,color:#0f766e;

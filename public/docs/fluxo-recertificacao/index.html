@@ -133,26 +133,26 @@
 <h2 id="diagrama-do-fluxo" class="anchor-heading"><a class="anchor-link" href="#diagrama-do-fluxo" aria-label="Link direto para Diagrama do fluxo">#</a>Diagrama do fluxo</h2>
 <div class="mermaid">flowchart TD
     CAMP[Campanha CAMP-Q4-2026 04 a 19/12/2026]
-    CAMP --&gt;|D+5 09/12 D+7 11/12| XAI[Agente XAI recomenda Manter Reduzir Revogar apenas baixo risco na triagem]
+    CAMP -->|D+5 09/12 D+7 11/12| XAI[Agente XAI recomenda Manter Reduzir Revogar apenas baixo risco na triagem]
 
-    XAI --&gt;|Decisão humana| DEC{Manter Reduzir Revogar}
+    XAI -->|Decisão humana| DEC{Manter Reduzir Revogar}
 
-    DEC -- Privilégio --&gt; CISO{CISO ou ADMIN obrigatório}
-    DEC -- Não privilégio --&gt; APP[APPROVER proprietário decide sozinho]
+    DEC -- Privilégio --> CISO{CISO ou ADMIN obrigatório}
+    DEC -- Não privilégio --> APP[APPROVER proprietário decide sozinho]
 
-    CISO -- Registra --&gt; DECID[Decisão gravada evento RECERTIFICATION_DECISION]
-    APP -- Registra --&gt; DECID
+    CISO -- Registra --> DECID[Decisão gravada evento RECERTIFICATION_DECISION]
+    APP -- Registra --> DECID
 
-    DECID -- Manter --&gt; MANT[Status Ativo TTL +90 dias]
-    DECID -- Reduzir --&gt; RED[Troca permissão status Ativo TTL +90 dias previous_permission preservado]
-    DECID -- Revogar --&gt; REV[Status Revogado validUntil hoje]
+    DECID -- Manter --> MANT[Status Ativo TTL +90 dias]
+    DECID -- Reduzir --> RED[Troca permissão status Ativo TTL +90 dias previous_permission preservado]
+    DECID -- Revogar --> REV[Status Revogado validUntil hoje]
 
     %% Jobs automáticos
-    JOBTTL[Job 06:00 TTL] --&gt;|vence TTL| SUSP[Suspenso]
-    JOBORF[Job 06:15 Órfãos] --&gt;|contrato encerrado inatividade &gt;30d| SUSP
-    JOBSLA[Job 06:30 SLA D+7] --&gt;|Pendente Ativo| SUSP
+    JOBTTL[Job 06:00 TTL] -->|vence TTL| SUSP[Suspenso]
+    JOBORF[Job 06:15 Órfãos] -->|contrato encerrado inatividade >30d| SUSP
+    JOBSLA[Job 06:30 SLA D+7] -->|Pendente Ativo| SUSP
 
-    SUSP --&gt;|pode ser reativado por decisão| DECID
+    SUSP -->|pode ser reativado por decisão| DECID
 
     classDef decisoes fill:#ffffff,stroke:#b45309,stroke-width:3px,color:#b45309;
     classDef jobs fill:#ffffff,stroke:#2563eb,stroke-width:3px,color:#2563eb;

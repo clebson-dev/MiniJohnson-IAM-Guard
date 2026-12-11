@@ -111,7 +111,7 @@ function renderMarkdown(markdown, currentFile, slugMap) {
     const code = decodeEntities(body);
 
     if (language === 'mermaid') {
-      return `<div class="mermaid">${escapeHtml(code)}</div>`;
+      return `<div class="mermaid">${code}</div>`;
     }
 
     let highlighted;
