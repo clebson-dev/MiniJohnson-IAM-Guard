@@ -8,6 +8,22 @@
       theme: root.dataset.theme === 'dark' ? 'dark' : 'default',
       securityLevel: 'loose',
     });
+
+    // Renderiza diagramas Mermaid após o DOM estar pronto
+    function renderMermaid() {
+      document.querySelectorAll('.mermaid').forEach((el) => {
+        if (!el.dataset.rendered) {
+          mermaid.init(undefined, el);
+          el.dataset.rendered = '1';
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderMermaid);
+    } else {
+      renderMermaid();
+    }
   }
 
   function themeLabel() {
