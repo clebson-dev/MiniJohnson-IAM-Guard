@@ -278,6 +278,18 @@ export function renderLayout({ site, sections, page, content, toc, prev, next, r
 
   <script src="/docs/assets/mermaid.min.js" defer></script>
   <script src="/docs/assets/docs.js" defer></script>
+  <script>
+    window.addEventListener('load', () => {
+      if (typeof mermaid !== 'undefined') {
+        document.querySelectorAll('.mermaid').forEach((el) => {
+          if (!el.dataset.rendered) {
+            mermaid.init(undefined, el);
+            el.dataset.rendered = '1';
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>`;
 }
