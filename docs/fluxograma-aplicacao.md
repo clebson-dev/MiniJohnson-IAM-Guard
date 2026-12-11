@@ -33,11 +33,11 @@ flowchart TD
     NEG --> AUD
     REJ --> AUD
 
-    %% Estilo
-    classDef aprovado fill:#e7f7e8,stroke:#0f766e,stroke-width:2px;
-    classDef negado fill:#fdecec,stroke:#d71600,stroke-width:2px;
-    classDef decisao fill:#fffbeb,stroke:#b45309,stroke-width:2px;
-    classDef auditoria fill:#eef2ff,stroke:#2563eb,stroke-width:2px;
+    %% Estilo com contraste de cor para leitura
+    classDef aprovado fill:#ffffff,stroke:#0f766e,stroke-width:3px,color:#0f766e;
+    classDef negado fill:#ffffff,stroke:#d71600,stroke-width:3px,color:#d71600;
+    classDef decisao fill:#ffffff,stroke:#b45309,stroke-width:3px,color:#b45309;
+    classDef auditoria fill:#ffffff,stroke:#2563eb,stroke-width:3px,color:#2563eb;
 
     class OK aprovado;
     class NEG,REJ negado;
@@ -78,9 +78,9 @@ flowchart TD
 
     SUSP -->|pode ser reativado por decisão| DECID
 
-    classDef decisoes fill:#fffbeb,stroke:#b45309,stroke-width:2px;
-    classDef jobs fill:#eef2ff,stroke:#2563eb,stroke-width:2px;
-    classDef resultado fill:#e7f7e8,stroke:#0f766e,stroke-width:2px;
+    classDef decisoes fill:#ffffff,stroke:#b45309,stroke-width:3px,color:#b45309;
+    classDef jobs fill:#ffffff,stroke:#2563eb,stroke-width:3px,color:#2563eb;
+    classDef resultado fill:#ffffff,stroke:#0f766e,stroke-width:3px,color:#0f766e;
 
     class CISO,DEC decisoes;
     class JOBTTL,JOBORF,JOBSLA jobs;
@@ -118,6 +118,14 @@ flowchart LR
     APP --> BK
     APP -.->|simulator| SIM[Simulador estático /simulator/]
     APP -.->|docs| DOCS[Portal docs estático /docs/]
+
+    classDef net fill:#ffffff,stroke:#2563eb,stroke-width:3px,color:#2563eb;
+    classDef infra fill:#ffffff,stroke:#0f766e,stroke-width:3px,color:#0f766e;
+    classDef service fill:#ffffff,stroke:#b45309,stroke-width:3px,color:#b45309;
+
+    class U,CF1 net;
+    class APP,DB,BK infra;
+    class SIM,DOCS service;
 ```
 
 ---
