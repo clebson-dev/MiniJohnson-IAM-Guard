@@ -11,24 +11,25 @@ Esse é o ciclo principal da aplicação: um terceiro solicita acesso, passa pel
 ```mermaid
 flowchart TD
     %% Início
-    U[Usuário terceirizado / SPONSOR / IAM_ANALYST] -->|1. Solicita acesso com justificativa| REQ[Cria solicitação REQ-XXXX]
+    U[Usuário terceirizado / SPONSOR / IAM_ANALYST]
+    U -->|1. Solicita acesso com justificativa| REQ[Cria solicitação REQ-XXXX]
 
     %% Etapa 1 — proprietário
-    REQ -->|2. Primeira etapa| AP1{APPROVER<br/>proprietário aprova?}
-    AP1 -- Não / Rejeita --> REJ[Solicitação rejeitada<br/>auditada]
-    AP1 -- Sim -->|3. Segunda etapa (se privilégio)| CISO{CISO ou ADMIN<br/>aprova etapa 2?}
+    REQ -->|2. Primeira etapa| AP1{APPROVER proprietário aprova?}
+    AP1 -- Não / Rejeita --> REJ[Solicitação rejeitada auditada]
+    AP1 -- Sim --> CISO{CISO ou ADMIN aprova etapa 2?}
 
     %% Etapa 2 — privilégio
     CISO -- Não / Rejeita --> REJ
-    CISO -- Sim -->|4. Provisionamento| PROV[Identidade ativada com TTL<br/>status: Ativo · valid_until]
+    CISO -- Sim --> PROV[Identidade ativada com TTL status Ativo valid_until]
 
     %% Execução / ABAC
-    PROV -->|5. Usuário acessa o sistema| ABAC{Motor ABAC avalia:<br/>contrato · MFA · TTL · PAM}
-    ABAC -- Permitido --> OK[Sessão liberada<br/>evento AUTH_LOGIN]
-    ABAC -- Negado --> NEG[Acesso negado<br/>evento ABAC_DENIED]
+    PROV -->|5. Usuário acessa o sistema| ABAC{Motor ABAC avalia contrato MFA TTL PAM}
+    ABAC -- Permitido --> OK[Sessão liberada evento AUTH_LOGIN]
+    ABAC -- Negado --> NEG[Acesso negado evento ABAC_DENIED]
 
     %% Auditoria
-    OK --> AUD[Trilha append-only<br/>hash chain SHA-256]
+    OK --> AUD[Trilha append-only hash chain SHA-256]
     NEG --> AUD
     REJ --> AUD
 
@@ -55,24 +56,25 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    CAMP[Campanha CAMP-Q4-2026<br/>04 a 19/12/2026] -->|D+5 09/12 · D+7 11/12| XAI[Agente XAI recomenda<br/>Manter / Reduzir / Revogar<br/>apenas baixo risco na triagem]
+    CAMP[Campanha CAMP-Q4-2026 04 a 19/12/2026]
+    CAMP -->|D+5 09/12 D+7 11/12| XAI[Agente XAI recomenda Manter Reduzir Revogar apenas baixo risco na triagem]
 
-    XAI -->|Decisão humana| DEC{Manter / Reduzir / Revogar}
-    
-    DEC -- Privilégio --> CISO{CISO ou ADMIN<br/>obrigatório}
-    DEC -- Não privilégio --> APP[APPROVER proprietário<br/>decide sozinho]
+    XAI -->|Decisão humana| DEC{Manter Reduzir Revogar}
 
-    CISO -- Registra --> DECID[Decisão gravada<br/>evento RECERTIFICATION_DECISION]
+    DEC -- Privilégio --> CISO{CISO ou ADMIN obrigatório}
+    DEC -- Não privilégio --> APP[APPROVER proprietário decide sozinho]
+
+    CISO -- Registra --> DECID[Decisão gravada evento RECERTIFICATION_DECISION]
     APP -- Registra --> DECID
 
-    DECID -->|Manter| MANT[Status Ativo · TTL +90 dias]
-    DECID -- Reduzir | RED[Troca permissão · status Ativo · TTL +90 dias<br/>previous_permission preservado]
-    DECID -- Revogar | REV[Status Revogado · validUntil hoje]
+    DECID -- Manter --> MANT[Status Ativo TTL +90 dias]
+    DECID -- Reduzir --> RED[Troca permissão status Ativo TTL +90 dias previous_permission preservado]
+    DECID -- Revogar --> REV[Status Revogado validUntil hoje]
 
     %% Jobs automáticos
     JOBTTL[Job 06:00 TTL] -->|vence TTL| SUSP[Suspenso]
-    JOBORF[Job 06:15 Órfãos] -->|contrato encerrado / inatividade >30d| SUSP
-    JOBSLA[Job 06:30 SLA D+7] -->|Pendente + Ativo| SUSP
+    JOBORF[Job 06:15 Órfãos] -->|contrato encerrado inatividade >30d| SUSP
+    JOBSLA[Job 06:30 SLA D+7] -->|Pendente Ativo| SUSP
 
     SUSP -->|pode ser reativado por decisão| DECID
 
@@ -100,22 +102,22 @@ flowchart LR
         U[Usuário externo]
     end
 
-    subgraph CF["Cloudflare<br/>Túnel nomeado"]
-        CF1[minijohnsoniamguard.<br/>clebson.dev.br]
+    subgraph CF["Cloudflare Tunel nomeado"]
+        CF1[minijohnsoniamguard.clebson.dev.br]
     end
 
-    subgraph CT180["CT 180 — Debian 12<br/>LXC 2 vCPU / 4 GB / 20 GB"]
-        APP["Container app<br/>Node.js 22 · :3000<br/>APP_BIND_IP=0.0.0.0"]
-        DB[("Container db<br/>PostgreSQL 16<br/>volume db-data")]
-        BK["./backups<br/>pg_dump diário<br/>retenção 14 dias"]
+    subgraph CT180["CT 180 Debian 12 LXC 2 vCPU 4 GB 20 GB"]
+        APP[Container app Node.js 22 porta 3000 APP_BIND_IP=0.0.0.0]
+        DB[(Container db PostgreSQL 16 volume db-data)]
+        BK[./backups pg_dump diário retenção 14 dias]
     end
 
     U -->|HTTPS estável| CF1
     CF1 -->|HTTP 10.10.10.180:3000| APP
     APP --> DB
     APP --> BK
-    APP -.->|/simulator/ | SIM[(Simulador<br/>estático · /simulator/)]
-    APP -.->|/docs/ | DOCS[(Portal docs<br/>estático · /docs/)]
+    APP -.->|simulator| SIM[Simulador estático /simulator/]
+    APP -.->|docs| DOCS[Portal docs estático /docs/]
 ```
 
 ---
@@ -144,4 +146,4 @@ Se precisar de uma versão linear para a fala:
   - Azul: `#2563eb` (auditoria / jobs)
   - Âmbar: `#b45309` (decisões)
 
-O arquivo foi salvo em `docs/fluxograma-aplicacao.md` e pode ser versionado no commit da documentação, se desejar.
+O arquivo foi salvo em `docs/fluxograma-aplicacao.md` e está versionado no repositório.
