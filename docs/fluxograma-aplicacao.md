@@ -142,16 +142,3 @@ Se precisar de uma versão linear para a fala:
 6. **Recertificação** — Campanha com D+5 (09/12) e D+7 (11/12). XAI recomenda; decisão humana registra `Manter`, `Reduzir` ou `Revogar`. Privilégio exige CISO/ADMIN.
 7. **Auditoria** — Cada evento grava `hash_anterior` e `hash` (hash chain SHA-256). CSV exportável com verificação de integridade.
 8. **Simulador** — Página pública em `/simulator/`, dados fictícios, sem chamadas à API, aberta pelo botão do cabeçalho.
-
----
-
-## Como usar na apresentação
-
-- **Mermaid:** copie os blocos `flowchart` acima para qualquer visualizador Mermaid (GitHub, Notion, Obsidian, mermaid.live).
-- **PowerPoint:** recria os blocos com formas de fluxograma usando as cores da identidade J&J 2023:
-  - Vermelho J&J: `#D71600` (decisão / ação)
-  - Verde: `#0f766e` (aprovado / resultado)
-  - Azul: `#2563eb` (auditoria / jobs)
-  - Âmbar: `#b45309` (decisões)
-
-O arquivo foi salvo em `docs/fluxograma-aplicacao.md` e está versionado no repositório.
