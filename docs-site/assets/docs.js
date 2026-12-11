@@ -2,14 +2,6 @@
   const THEME_KEY = 'mj-docs-theme';
   const root = document.documentElement;
 
-  if (typeof mermaid !== 'undefined') {
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: root.dataset.theme === 'dark' ? 'dark' : 'default',
-      securityLevel: 'loose',
-    });
-  }
-
   function themeLabel() {
     const button = document.getElementById('theme-toggle');
     if (!button) return;

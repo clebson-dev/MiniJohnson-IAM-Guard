@@ -221,7 +221,7 @@ function buildSearchIndex(pages) {
 function copyAssets() {
   const assetOut = path.join(OUT_DIR, 'assets');
   fs.mkdirSync(assetOut, { recursive: true });
-  for (const file of ['docs.css', 'docs.js', 'theme.js']) {
+  for (const file of ['docs.css', 'docs.js', 'theme.js', 'mermaid.min.js', 'mermaid-init.js']) {
     fs.copyFileSync(path.join(ASSETS_DIR, file), path.join(assetOut, file));
   }
 

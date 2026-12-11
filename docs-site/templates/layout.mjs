@@ -131,6 +131,7 @@ export function renderLayout({ site, sections, page, content, toc, prev, next, r
   <link rel="stylesheet" href="/docs/assets/highlight.css" />
   <link rel="stylesheet" href="/docs/assets/docs.css" />
   <script src="/docs/assets/theme.js"></script>
+  <script src="/docs/assets/mermaid.min.js"></script>
 </head>
 <body id="topo" data-page="${escapeHtml(page.slug)}">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -276,7 +277,9 @@ export function renderLayout({ site, sections, page, content, toc, prev, next, r
     </div>
   </div>
 
+  <script src="/docs/assets/theme.js"></script>
   <script src="/docs/assets/mermaid.min.js"></script>
+  <script src="/docs/assets/mermaid-init.js"></script>
   <script src="/docs/assets/docs.js" defer></script>
 </body>
 </html>`;
