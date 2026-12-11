@@ -86,6 +86,20 @@ export const sections = [
         description:
           'Trilha append-only, hash chain SHA-256, verificação de integridade e exportação CSV.',
       },
+      {
+        slug: 'fluxo-solicitacao-aprovacao',
+        title: 'Fluxo: Solicitação e Aprovação',
+        file: 'conceitos/fluxo-solicitacao-aprovacao.md',
+        description:
+          'Diagrama do ciclo de solicitação, aprovação com SoD, privilégio CISO/ADMIN e provisionamento com TTL.',
+      },
+      {
+        slug: 'fluxo-recertificacao',
+        title: 'Fluxo: Recertificação',
+        file: 'conceitos/fluxo-recertificacao.md',
+        description:
+          'Diagrama do ciclo de campanha, decisão humana XAI, privilégio e jobs automáticos de TTL, Órfãos e SLA.',
+      },
     ],
   },
   {
