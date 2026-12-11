@@ -276,6 +276,7 @@ export function renderLayout({ site, sections, page, content, toc, prev, next, r
     </div>
   </div>
 
+  <script src="/docs/assets/mermaid.min.js" defer></script>
   <script src="/docs/assets/docs.js" defer></script>
 </body>
 </html>`;

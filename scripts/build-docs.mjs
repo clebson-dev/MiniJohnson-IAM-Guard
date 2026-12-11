@@ -109,6 +109,11 @@ function renderMarkdown(markdown, currentFile, slugMap) {
     const languageMatch = /language-([\w-]+)/.exec(className || '');
     const language = languageMatch ? languageMatch[1] : '';
     const code = decodeEntities(body);
+
+    if (language === 'mermaid') {
+      return `<div class="mermaid">${escapeHtml(code)}</div>`;
+    }
+
     let highlighted;
     if (language && hljs.getLanguage(language)) {
       highlighted = hljs.highlight(code, { language }).value;

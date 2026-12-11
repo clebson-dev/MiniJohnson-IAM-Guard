@@ -131,12 +131,7 @@
 
         <div class="doc-prose"><p>Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.0.1: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.</p>
 <h2 id="diagrama-do-fluxo" class="anchor-heading"><a class="anchor-link" href="#diagrama-do-fluxo" aria-label="Link direto para Diagrama do fluxo">#</a>Diagrama do fluxo</h2>
-<div class="code-block">
-      <div class="code-block-head">
-        <span class="code-lang">mermaid</span>
-        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
-      </div>
-      <pre><code class="hljs language-mermaid">flowchart TD
+<div class="mermaid">flowchart TD
     %% Início
     U[Usuário terceirizado / SPONSOR / IAM_ANALYST]
     U --&gt;|1. Solicita acesso com justificativa| REQ[Cria solicitação REQ-XXXX]
@@ -170,8 +165,7 @@
     class NEG,REJ negado;
     class AP1,CISO decisao;
     class AUD auditoria;
-</code></pre>
-    </div>
+</div>
 <h2 id="pontos-de-atencao-para-a-banca" class="anchor-heading"><a class="anchor-link" href="#pontos-de-atencao-para-a-banca" aria-label="Link direto para Pontos de atenção para a banca">#</a>Pontos de atenção para a banca</h2>
 <ul>
 <li><strong>SoD (Segregação de Funções):</strong> o solicitante não aprova a própria solicitação, mesmo sendo <code>ADMIN</code>.</li>
@@ -300,6 +294,7 @@
     </div>
   </div>
 
+  <script src="/docs/assets/mermaid.min.js" defer></script>
   <script src="/docs/assets/docs.js" defer></script>
 </body>
 </html>
