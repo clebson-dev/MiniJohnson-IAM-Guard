@@ -9,10 +9,18 @@ CREATE TABLE IF NOT EXISTS users (
   role text NOT NULL CHECK (role IN ('ADMIN', 'SPONSOR', 'THIRD_PARTY', 'IAM_ANALYST', 'APPROVER', 'AUDITOR', 'CISO')),
   title text,
   totp_secret text,
+  totp_pending_secret text,
   totp_enabled boolean NOT NULL DEFAULT false,
+  totp_enrolled_at timestamptz,
+  recovery_codes jsonb,
   disabled boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Migração idempotente para bancos criados antes do TOTP individual.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_pending_secret text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_enrolled_at timestamptz;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_codes jsonb;
 
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,
@@ -25,6 +33,21 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE INDEX IF NOT EXISTS sessions_user_idx ON sessions (user_id);
 CREATE INDEX IF NOT EXISTS sessions_expires_idx ON sessions (expires_at);
+
+-- Desafios curtos entre a validação da senha e o segundo fator.
+-- O cookie mj_mfa guarda apenas o token opaco; o banco guarda o hash.
+CREATE TABLE IF NOT EXISTS auth_challenges (
+  token_hash text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  purpose text NOT NULL CHECK (purpose IN ('LOGIN', 'ENROLL')),
+  attempts integer NOT NULL DEFAULT 0,
+  ip text,
+  user_agent text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_challenges_user_idx ON auth_challenges (user_id);
+CREATE INDEX IF NOT EXISTS auth_challenges_expires_idx ON auth_challenges (expires_at);
 
 CREATE TABLE IF NOT EXISTS vendors (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

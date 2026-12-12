@@ -24,20 +24,22 @@ Shell da aplicação autenticada:
 
 ### `public/login.html` + `src/js/login.js`
 
-Tela pública de login com senha e TOTP.
+Tela pública de login em duas etapas.
 
 | ID | Uso |
 | --- | --- |
-| `#login-form` | Formulário (`method="post"` como fallback seguro) |
-| `#login-email` | E-mail |
-| `#login-password` | Senha |
-| `#toggle-password` | Mostrar/ocultar senha |
-| `#login-token` | Código TOTP de 6 dígitos |
-| `#login-submit` | Enviar |
+| `#credentials-form` | Etapa 1: e-mail + senha (`method="post"` como fallback seguro) |
+| `#login-email`, `#login-password`, `#toggle-password` | Credenciais e mostrar/ocultar senha |
+| `#login-submit` | Continuar para a etapa 2 |
+| `#mfa-form` | Etapa 2: código TOTP ou código de recuperação |
+| `#login-token`, `#login-verify`, `#recovery-toggle` | Código, envio e alternância para recovery |
+| `#enroll-form`, `#enroll-qr`, `#enroll-secret`, `#enroll-token` | Enrolment no primeiro acesso |
+| `#recovery-panel`, `#recovery-codes` | Códigos de recuperação exibidos uma única vez |
 | `#login-error` | Erro genérico |
 | `#demo-hints`, `#demo-password`, `#demo-accounts` | Dicas de demonstração quando `DEMO_HINTS=true` |
 
-O login chama `POST /api/auth/login`, que define o cookie de sessão. Em sucesso,
+O login chama `POST /api/auth/login` (senha), depois `POST /api/auth/login/totp`
+(TOTP/recovery). O cookie de sessão só é definido na segunda chamada. Em sucesso,
 o navegador vai para `/` ou para o parâmetro `next`.
 
 ### `public/setup.html` + `src/js/setup.js`
@@ -47,14 +49,10 @@ Página protegida por token para configurar o autenticador.
 | ID | Uso |
 | --- | --- |
 | `#setup-loading`, `#setup-error`, `#setup-content` | Estados da página |
-| `#setup-qr` | QR Code do `otpauth://` |
-| `#setup-secret` | Segredo em texto |
-| `#copy-secret` | Copiar segredo |
-| `#setup-uri` | URI completa |
-| `#setup-warning` | Aviso de segredo compartilhado |
-| `#setup-accounts` | Contas de demonstração |
+| `#setup-warning` | Aviso sobre segredos individuais e token privado |
+| `#setup-accounts` | Container com um cartão por conta (QR Code, segredo, URI e botão copiar) |
 
-A página chama `GET /api/setup?token=...`. Sem token válido, retorna 404.
+A página chama `GET /api/setup?token=...` e monta os cartões dinamicamente. Sem token válido, retorna 404.
 
 ### `public/simulator/`
 
@@ -233,11 +231,13 @@ Ações do store:
 
 | Método | Rota | Acesso | Efeito |
 | --- | --- | --- | --- |
-| POST | `/api/auth/login` | Público, 10/min | Valida senha + TOTP e cria sessão |
+| POST | `/api/auth/login` | Público, 10/min | Valida e-mail + senha e cria o desafio de MFA |
+| POST | `/api/auth/login/totp` | Público + desafio, 10/min | Valida TOTP/recovery e cria a sessão |
+| POST | `/api/auth/enroll/verify` | Público + desafio, 10/min | Confirma o enrolment e devolve recovery codes |
 | POST | `/api/auth/logout` | Público | Revoga sessão e limpa cookie |
 | GET | `/api/auth/session` | Público | Retorna usuário da sessão ou `null` |
 | GET | `/api/config` | Público | Modo, dicas e contas demo |
-| GET | `/api/setup` | Token | QR Code e segredo TOTP |
+| GET | `/api/setup` | Token | QR Codes e segredos TOTP individuais |
 
 ### 8.2 Rotas de negócio
 
@@ -268,7 +268,7 @@ Ações do store:
 | --- | --- |
 | `config.js` | Ambiente e validações |
 | `db.js` | Pool e transações |
-| `auth.js` | Hash, TOTP, sessão, cookies e autorização |
+| `auth.js` | Hash, TOTP individual, challenges, recovery, sessão, cookies e autorização |
 | `audit.js` | Hash chain e verificação |
 | `xai.js` | Política determinística |
 | `jobs.js` | TTL, órfãos e SLA |

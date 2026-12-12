@@ -161,7 +161,8 @@ Não há dependência de CDN em produção.
 
 - As integrações corporativas são dry-run; não há provisionamento real em Entra
   ID, Jira ou BeyondTrust.
-- O TOTP é compartilhado entre as contas de demonstração.
+- Cada usuário tem um TOTP individual, com enrolment e códigos de recuperação;
+  não há SSO/SAML/OIDC nem MFA resistente a phishing (FIDO2).
 - A auditoria é append-only no banco, mas não há WORM externo nem SIEM.
 - O backup é local no CT; retenção off-site ainda não foi definida.
 - O simulador visual é estático: não consulta a API nem grava dados.

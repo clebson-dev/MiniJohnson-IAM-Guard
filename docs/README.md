@@ -53,7 +53,7 @@ explicável e auditoria encadeada.
 ## Credenciais de demonstração
 
 - Senha: `MiniJohnson#2026`
-- Segredo TOTP: `JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP`
-- QR Code: `/setup.html?token=<SETUP_TOKEN>` (token privado no `.env`)
+- TOTP: individual por usuário; configure em `/setup.html?token=<SETUP_TOKEN>`
+- Códigos de recuperação: exibidos uma única vez no enrolment
 
 As contas e seus papéis estão no [README](../README.md#credenciais-de-demonstração).

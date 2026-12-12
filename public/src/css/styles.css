@@ -1392,6 +1392,73 @@ svg {
   margin-top: 4px;
 }
 
+.login-mfa-account {
+  color: var(--jj-ink-soft);
+  font-size: 11.5px;
+}
+
+.login-mfa-account strong {
+  color: var(--jj-ink);
+  font-weight: 600;
+}
+
+.login-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.login-enroll-qr {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius);
+  background: #fff;
+}
+
+.login-enroll-qr img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.login-enroll-secret {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--jj-line);
+  border-radius: var(--jj-radius-sm);
+  background: var(--jj-surface-2);
+}
+
+.login-recovery-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius);
+  background: var(--jj-surface-2);
+  list-style: none;
+}
+
+.login-recovery-code {
+  padding: 6px 8px;
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius-sm);
+  background: #fff;
+  color: var(--jj-ink);
+  font-family: var(--jj-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
 .login-error {
   margin-top: 16px;
 }
@@ -1488,6 +1555,10 @@ svg {
   margin: 0 auto;
 }
 
+.setup-page .auth-shell {
+  max-width: 980px;
+}
+
 .auth-brand {
   display: flex;
   align-items: center;
@@ -1512,6 +1583,52 @@ svg {
   border-radius: var(--jj-radius-md);
   background: var(--jj-white);
   padding: 8px;
+}
+
+.setup-account-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.setup-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setup-account-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.setup-account-name {
+  color: var(--jj-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.setup-account-email {
+  margin-top: 2px;
+  color: var(--jj-ink-soft);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.setup-secret-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.setup-account-card .setup-qr {
+  align-self: center;
+  width: 180px;
+  height: 180px;
 }
 
 .setup-account {

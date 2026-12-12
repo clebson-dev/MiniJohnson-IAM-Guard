@@ -63,7 +63,8 @@ npm start
 ```
 
 O seed grava `demo/setup.json` quando `NODE_ENV !== 'production'`. O arquivo
-contém o segredo TOTP de demonstração e não deve ser versionado.
+contém os segredos TOTP individuais de cada conta e não deve ser versionado.
+Em produção, use `/setup.html?token=<SETUP_TOKEN>` para exibir os QR Codes.
 
 ### 2.3 Variáveis de ambiente
 
@@ -83,7 +84,7 @@ contém o segredo TOTP de demonstração e não deve ser versionado.
 | `TOTP_ISSUER` | Não | `MiniJohnson IAM Guard` | Nome exibido no autenticador |
 | `TOTP_ENCRYPTION_KEY` | Produção | — | 32 bytes em base64 |
 | `DEMO_PASSWORD` | Não | `MiniJohnson#2026` | Senha da seed (entre aspas por causa do `#`) |
-| `DEMO_TOTP_SECRET` | Não | segredo compartilhado | TOTP da seed |
+| `MFA_CHALLENGE_MINUTES` | Não | `5` | Validade do desafio entre senha e TOTP |
 | `DEMO_HINTS` | Não | `false` | Mostra dicas/contas na tela de login |
 | `SETUP_TOKEN` | Sim | vazio | Protege `/api/setup` e `/setup.html` |
 | `JOBS_ENABLED` | Não | `true` | Liga os jobs de TTL/órfãos/SLA |
@@ -108,7 +109,7 @@ contém o segredo TOTP de demonstração e não deve ser versionado.
 | `npm run copy:vendor` | Copia Chart.js, Lucide e Inter para `public/vendor` e `public/fonts` |
 | `npm run smoke` | Smoke test E2E |
 | `npm test` | Testes com `node --test` |
-| `node scripts/totp.mjs` | Gera um código TOTP no terminal |
+| `node scripts/totp.mjs [email]` | Gera códigos TOTP individuais no terminal (lê `demo/setup.json`) |
 
 ### 3.1 Smoke test
 
@@ -116,10 +117,15 @@ contém o segredo TOTP de demonstração e não deve ser versionado.
 $env:SMOKE_BASE_URL='http://127.0.0.1:3000'; npm run smoke
 ```
 
+Os segredos TOTP individuais são resolvidos nesta ordem: `SMOKE_TOTP_SECRETS`
+(JSON `{ "email": "segredo" }`), `GET /api/setup?token=...` quando `SETUP_TOKEN`
+está definido e `demo/setup.json` no ambiente local. O fallback
+`DEMO_TOTP_SECRET` só existe para bancos antigos com segredo compartilhado.
+
 O smoke test valida:
 
 1. healthcheck;
-2. login com TOTP de cinco perfis;
+2. login em duas etapas com TOTP individual de cinco perfis;
 3. snapshot persistido;
 4. SPA e assets locais sem CDN;
 5. criação de solicitação normal;
@@ -330,7 +336,9 @@ rebuild da imagem.
 | --- | --- | --- |
 | Redireciona para o login em loop | Cookie `Secure` em HTTP ou `APP_ORIGIN` errado | Ajuste `COOKIE_SECURE=false` e `APP_ORIGIN` para a URL local |
 | `CSRF_ORIGIN` | Origem da requisição diferente de `APP_ORIGIN` | Atualize `APP_ORIGIN` para a URL pública exata |
-| `INVALID_CREDENTIALS` | Senha, TOTP expirado ou relógio errado | Sincronize o relógio e gere um novo código |
+| `INVALID_CREDENTIALS` | E-mail ou senha inválidos | Confirme a conta e a senha |
+| `INVALID_MFA` | Código TOTP expirado, recovery code inválido ou relógio errado | Sincronize o relógio e gere um novo código |
+| `MFA_CHALLENGE_EXPIRED` | Desafio de 5 minutos expirou | Informe e-mail e senha novamente |
 | `401 UNAUTHENTICATED` | Sessão expirada/revogada | Faça login novamente |
 | `SOD_VIOLATION` | Solicitante tentou aprovar a própria solicitação | Use outro aprovador |
 | `NOT_OWNER` | Aprovador não é o proprietário da identidade | Use o proprietário correto |
@@ -391,7 +399,7 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 
 - Integrar Jira, Entra ID e BeyondTrust por APIs reais, com outbox e retentativa.
 - Exportar a trilha para WORM/SIEM.
-- TOTP individual por usuário e recovery codes.
+- MFA resistente a phishing (FIDO2/WebAuthn) e SSO/SAML/OIDC.
 - Observabilidade com métricas e tracing.
 - Múltiplas réplicas com rate limit distribuído.
 
@@ -407,7 +415,7 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - Build Docker multi-stage sem devDependencies no runtime.
 - Migração e seed executadas no PostgreSQL 16.
 - Smoke test E2E verde localmente e na URL pública.
-- Login/TOTP dos cinco perfis principais.
+- Login em duas etapas com TOTP individual dos cinco perfis principais.
 - Persistência confirmada após reinício do container.
 - SPA sem CDN, com CSP restritiva.
 - Portal de documentação gerado em `public/docs` e servido estaticamente.

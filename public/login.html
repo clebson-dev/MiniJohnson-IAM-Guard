@@ -39,7 +39,7 @@
       </div>
 
       <div class="login-aside-footer">
-        MVP 2.0 • Dados sintéticos • Integrações Jira/Entra/PAM/ERP em dry-run claramente identificadas.
+        MVP 2.1 • Dados sintéticos • Integrações Jira/Entra/PAM/ERP em dry-run claramente identificadas.
       </div>
     </aside>
 
@@ -55,11 +55,11 @@
 
         <div class="login-card">
           <h2 class="login-card-title">Acessar a plataforma</h2>
-          <p class="login-card-subtitle">Autenticação nominal com segundo fator obrigatório.</p>
+          <p class="login-card-subtitle">Autenticação em duas etapas: senha e código individual.</p>
 
           <div id="login-error" class="alert alert-danger hidden login-error"></div>
 
-          <form id="login-form" method="post" action="/api/auth/login" class="login-form">
+          <form id="credentials-form" method="post" action="/api/auth/login" class="login-form">
             <div>
               <label for="login-email" class="field-label">E-mail corporativo</label>
               <input id="login-email" name="email" type="email" autocomplete="username" required
@@ -77,25 +77,79 @@
                 </button>
               </div>
             </div>
-            <div>
-              <label for="login-token" class="field-label">Código TOTP (6 dígitos)</label>
-              <input id="login-token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
-                class="input input-lg mono tracking-[0.35em]"
-                placeholder="000000" />
-              <p class="field-hint">Abra o aplicativo autenticador e informe o código atual.</p>
-            </div>
 
             <button type="submit" id="login-submit" class="btn btn-primary btn-lg btn-block login-submit">
               <i data-lucide="log-in" class="w-4 h-4"></i>
-              <span>Entrar com MFA</span>
+              <span>Continuar</span>
             </button>
           </form>
 
+          <form id="mfa-form" method="post" action="/api/auth/login/totp" class="login-form hidden">
+            <p class="login-mfa-account">Conta: <strong id="mfa-email">—</strong></p>
+            <div>
+              <label for="login-token" id="mfa-label" class="field-label">Código TOTP (6 dígitos)</label>
+              <input id="login-token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
+                class="input input-lg mono tracking-[0.35em]"
+                placeholder="000000" />
+              <p class="field-hint" id="mfa-hint">Abra o aplicativo autenticador e informe o código atual.</p>
+            </div>
+
+            <button type="submit" id="login-verify" class="btn btn-primary btn-lg btn-block login-submit">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Entrar com MFA</span>
+            </button>
+            <div class="login-form-actions">
+              <button type="button" id="login-back" class="link">Voltar</button>
+              <button type="button" id="recovery-toggle" class="link">Usar código de recuperação</button>
+            </div>
+          </form>
+
+          <form id="enroll-form" method="post" action="/api/auth/enroll/verify" class="login-form hidden">
+            <p class="login-mfa-account">Primeiro acesso de <strong id="enroll-email">—</strong></p>
+            <p class="field-hint">
+              Escaneie o QR code com Google Authenticator, Microsoft Authenticator, 1Password ou Bitwarden.
+            </p>
+            <div class="login-enroll-qr">
+              <img id="enroll-qr" alt="QR code do TOTP individual" width="220" height="220" />
+            </div>
+            <div class="login-enroll-secret">
+              <span class="field-label">Segredo manual</span>
+              <code id="enroll-secret" class="mono break-all text-xs">—</code>
+              <button type="button" id="copy-enroll-secret" class="btn btn-ghost btn-xs">Copiar</button>
+            </div>
+            <div>
+              <label for="enroll-token" class="field-label">Código de 6 dígitos do autenticador</label>
+              <input id="enroll-token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
+                class="input input-lg mono tracking-[0.35em]"
+                placeholder="000000" />
+            </div>
+
+            <button type="submit" id="enroll-verify" class="btn btn-primary btn-lg btn-block login-submit">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Ativar MFA</span>
+            </button>
+            <div class="login-form-actions">
+              <button type="button" id="enroll-back" class="link">Voltar</button>
+            </div>
+          </form>
+
+          <div id="recovery-panel" class="hidden">
+            <div class="alert alert-warning">
+              <strong>Guarde estes códigos de recuperação.</strong>
+              Eles são exibidos uma única vez e substituem o TOTP se você perder o autenticador.
+            </div>
+            <ul id="recovery-codes" class="login-recovery-codes"></ul>
+            <a id="recovery-continue" href="/" class="btn btn-primary btn-lg btn-block login-submit">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>Continuar para a plataforma</span>
+            </a>
+          </div>
+
           <div id="demo-hints" class="hidden login-demo">
             <div class="login-demo-title">Acesso de demonstração</div>
-            <p class="field-hint">Senha: <code id="demo-password" class="mono rounded bg-surface px-1">—</code> • Use o código do seu autenticador TOTP.</p>
+            <p class="field-hint">Senha: <code id="demo-password" class="mono rounded bg-surface px-1">—</code> • Cada conta tem seu próprio segredo TOTP.</p>
             <div id="demo-accounts" class="login-demo-list"></div>
-            <p class="field-hint">Clique em uma conta para preencher o e-mail. O mesmo segredo TOTP é usado por todos os perfis apenas nesta demonstração.</p>
+            <p class="field-hint">Clique em uma conta para preencher o e-mail. Configure o autenticador em <code>/setup.html?token=...</code>.</p>
           </div>
         </div>
 

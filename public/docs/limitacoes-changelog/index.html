@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.2</span>
+      <span class="doc-version">MVP v2.1.0</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -135,7 +135,7 @@
 <h2 id="o-que-e-real" class="anchor-heading"><a class="anchor-link" href="#o-que-e-real" aria-label="Link direto para O que é real">#</a>O que é real</h2>
 <ul>
 <li>Backend Fastify com rotas, validação Zod, transações e PostgreSQL 16.</li>
-<li>Login com Argon2id, TOTP, sessões persistidas e cookie <code>HttpOnly</code>.</li>
+<li>Login em duas etapas com Argon2id, TOTP individual, códigos de recuperação, sessões persistidas e cookie <code>HttpOnly</code>.</li>
 <li>RBAC, segregação de funções, ownership e dupla aprovação para privilégio.</li>
 <li>Solicitações, aprovações, provisionamento, TTL e campanha persistidos.</li>
 <li>Motor ABAC executado e persistido no servidor.</li>
@@ -186,15 +186,14 @@
 <h2 id="limitacoes-conhecidas" class="anchor-heading"><a class="anchor-link" href="#limitacoes-conhecidas" aria-label="Link direto para Limitações conhecidas">#</a>Limitações conhecidas</h2>
 <h3 id="identidade-e-acesso" class="anchor-heading"><a class="anchor-link" href="#identidade-e-acesso" aria-label="Link direto para Identidade e acesso">#</a>Identidade e acesso</h3>
 <ol>
-<li><strong>TOTP compartilhado na demonstração.</strong> Todos os perfis usam o mesmo segredo. Em produção real, cada usuário precisa de segredo e enrolment individuais.</li>
-<li><strong>Sem SSO/SAML/OIDC.</strong> O login é local.</li>
+<li><strong>Sem SSO/SAML/OIDC.</strong> O login é local, com TOTP individual.</li>
 <li><strong>Papel <code>THIRD_PARTY</code> não usado.</strong> Existe no schema, mas não no fluxo.</li>
 <li><strong>Criação de NHI pelo portal não existe.</strong> A NHI da seed é o exemplo; o provisionamento cria identidades humanas.</li>
 <li><strong>Detecção textual de privilégio.</strong> Depende de palavras como <code>admin</code>, <code>root</code>, <code>global</code>, <code>privilegiad</code> e <code>superuser</code>.</li>
 <li><strong>Redução de permissão por regras textuais.</strong> Não há catálogo real de entitlements.</li>
 </ol>
 <h3 id="processo" class="anchor-heading"><a class="anchor-link" href="#processo" aria-label="Link direto para Processo">#</a>Processo</h3>
-<ol start="7">
+<ol start="6">
 <li><strong>Status <code>Aprovada</code> e <code>Cancelada</code> não são usados.</strong> A solicitação permanece <code>Pendente</code> enquanto aguarda CISO.</li>
 <li><strong>Triagem não aplica efeito operacional.</strong> Ela grava decisão e evidência; status, permissão e TTL dependem das decisões formais e dos jobs.</li>
 <li><strong>Não há cancelamento de solicitação pela interface.</strong></li>
@@ -203,17 +202,16 @@
 <li><strong>Não há reavaliação XAI em tempo real.</strong> A recomendação é persistida e atualizada por eventos.</li>
 </ol>
 <h3 id="dados-e-auditoria" class="anchor-heading"><a class="anchor-link" href="#dados-e-auditoria" aria-label="Link direto para Dados e auditoria">#</a>Dados e auditoria</h3>
-<ol start="13">
+<ol start="12">
 <li><strong>WORM externo não existe.</strong> A trilha é append-only no banco, com trigger e hash chain.</li>
 <li><strong>Sem timestamp autoritativo de terceiro.</strong></li>
 <li><strong>Sem SIEM.</strong> Não há envio contínuo de eventos.</li>
 <li><strong>Backup local de 14 dias.</strong> Não há cópia off-site no MVP.</li>
-<li><strong>Sessões não têm poda agendada.</strong> A função existe, mas não está no cron.</li>
 <li><strong>Sem retenção formal de dados.</strong> Uso com dados reais exige política de retenção e LGPD.</li>
 <li><strong>CSV não é assinado digitalmente.</strong></li>
 </ol>
 <h3 id="operacao-e-seguranca" class="anchor-heading"><a class="anchor-link" href="#operacao-e-seguranca" aria-label="Link direto para Operação e segurança">#</a>Operação e segurança</h3>
-<ol start="20">
+<ol start="18">
 <li><strong>Sem HA, réplica ou failover.</strong> Um host, um banco.</li>
 <li><strong>Sem CI/CD nem imagem versionada por tag.</strong></li>
 <li><strong>Sem pentest formal.</strong></li>
@@ -237,10 +235,10 @@
 <h3 id="identidade-e-acesso-1" class="anchor-heading"><a class="anchor-link" href="#identidade-e-acesso-1" aria-label="Link direto para Identidade e acesso">#</a>Identidade e acesso</h3>
 <ul>
 <li>SSO/SAML/OIDC com MFA individual.</li>
-<li>Enrolment e recovery de TOTP por usuário.</li>
 <li>FIDO2/WebAuthn.</li>
+<li>Painel administrativo na SPA: usuários, NHI, contratos, conectores, cofre, jobs e branding.</li>
+<li>Criação, rotação e revogação de NHI com proprietário humano responsável.</li>
 <li>Catálogo real de entitlements.</li>
-<li>Criação e rotação de NHI.</li>
 <li>Delegação e ausência de aprovadores.</li>
 </ul>
 <h3 id="integracoes" class="anchor-heading"><a class="anchor-link" href="#integracoes" aria-label="Link direto para Integrações">#</a>Integrações</h3>
@@ -278,6 +276,16 @@
 <li>Auditoria de acessibilidade WCAG.</li>
 </ul>
 <h2 id="changelog" class="anchor-heading"><a class="anchor-link" href="#changelog" aria-label="Link direto para Changelog">#</a>Changelog</h2>
+<h3 id="v2-1-0-dezembro-2026-totp-individual-e-login-em-duas-etapas" class="anchor-heading"><a class="anchor-link" href="#v2-1-0-dezembro-2026-totp-individual-e-login-em-duas-etapas" aria-label="Link direto para v2.1.0 — dezembro/2026 (TOTP individual e login em duas etapas)">#</a>v2.1.0 — dezembro/2026 (TOTP individual e login em duas etapas)</h3>
+<ul>
+<li>Login em duas etapas: e-mail + senha, depois TOTP individual. A sessão só é criada após os dois fatores.</li>
+<li>Cada usuário tem segredo TOTP próprio, cifrado com AES-256-GCM; a seed gera um segredo por conta.</li>
+<li>Enrolment pelo próprio login, com QR Code, confirmação e <strong>códigos de recuperação</strong> exibidos uma única vez.</li>
+<li>Desafio de MFA com cookie <code>HttpOnly</code>, validade de 5 minutos, limite de 5 tentativas e poda agendada.</li>
+<li>Novos eventos de auditoria: <code>AUTH_TOTP_ENROLLED</code> e login por código de recuperação.</li>
+<li><code>/setup.html</code> agora mostra os QR Codes e segredos individuais de todas as contas.</li>
+<li>Schema <code>2026.12.2</code>: colunas de enrolment/recovery em <code>users</code> e tabela <code>auth_challenges</code>.</li>
+</ul>
 <h3 id="v2-0-2-dezembro-2026-limpeza-pos-avaliacao-e-preparacao-da-fase-2" class="anchor-heading"><a class="anchor-link" href="#v2-0-2-dezembro-2026-limpeza-pos-avaliacao-e-preparacao-da-fase-2" aria-label="Link direto para v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)">#</a>v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)</h3>
 <ul>
 <li>Removida a aba de roteiro interno e os materiais de demonstração; a aplicação passa a ter <strong>cinco abas</strong>.</li>
@@ -320,7 +328,7 @@
 <li><strong>Minor</strong> — nova funcionalidade compatível.</li>
 <li><strong>Patch</strong> — correção, documentação ou ajuste interno.</li>
 </ul>
-<p>A versão atual do app é <code>2.0.2</code>; o schema é <code>2026.12.1</code>; a política XAI é <code>2026.12-v1</code>. Mudanças de política devem atualizar a versão e o changelog.</p>
+<p>A versão atual do app é <code>2.1.0</code>; o schema é <code>2026.12.2</code>; a política XAI é <code>2026.12-v1</code>. Mudanças de política devem atualizar a versão e o changelog.</p>
 <h2 id="proximas-leituras" class="anchor-heading"><a class="anchor-link" href="#proximas-leituras" aria-label="Link direto para Próximas leituras">#</a>Próximas leituras</h2>
 <ul>
 <li><a href="/docs/">Introdução</a></li>
@@ -350,7 +358,7 @@
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-real">O que é real</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-dry-run">O que é dry-run</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes-conhecidas">Limitações conhecidas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#processo">Processo</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#dados-e-auditoria">Dados e auditoria</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao-e-seguranca">Operação e segurança</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-produto-nao-e">O que o produto não é</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#fase-2">Fase 2</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso-1">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#integracoes">Integrações</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditoria-e-dados">Auditoria e dados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao">Operação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#produto">Produto</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#changelog">Changelog</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-2-dezembro-2026-limpeza-pos-avaliacao-e-preparacao-da-fase-2">v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-1-dezembro-2026-correcoes-de-sod-ownership-e-simulador">v2.0.1 — dezembro/2026 (correções de SoD, ownership e simulador)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-0-dezembro-2026">v2.0.0 — dezembro/2026</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v1-x-prototipo">v1.x — protótipo</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#politica-de-versionamento">Política de versionamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-real">O que é real</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-e-dry-run">O que é dry-run</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes-conhecidas">Limitações conhecidas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#processo">Processo</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#dados-e-auditoria">Dados e auditoria</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao-e-seguranca">Operação e segurança</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-o-produto-nao-e">O que o produto não é</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#fase-2">Fase 2</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identidade-e-acesso-1">Identidade e acesso</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#integracoes">Integrações</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditoria-e-dados">Auditoria e dados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#operacao">Operação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#produto">Produto</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#changelog">Changelog</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-1-0-dezembro-2026-totp-individual-e-login-em-duas-etapas">v2.1.0 — dezembro/2026 (TOTP individual e login em duas etapas)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-2-dezembro-2026-limpeza-pos-avaliacao-e-preparacao-da-fase-2">v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-1-dezembro-2026-correcoes-de-sod-ownership-e-simulador">v2.0.1 — dezembro/2026 (correções de SoD, ownership e simulador)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v2-0-0-dezembro-2026">v2.0.0 — dezembro/2026</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#v1-x-prototipo">v1.x — protótipo</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#politica-de-versionamento">Política de versionamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -362,7 +370,7 @@
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.2</span>
+        <span>Documentação pública do MVP v2.1.0</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

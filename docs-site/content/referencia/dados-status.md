@@ -33,8 +33,9 @@ app_meta (metadados de schema/seed)
 
 | Tabela | Papel | Chave |
 | --- | --- | --- |
-| `users` | Contas humanas da plataforma, com papel e TOTP | `uuid` |
+| `users` | Contas humanas da plataforma, com papel, TOTP individual e recovery codes | `uuid` |
 | `sessions` | Sessões opacas; guarda o hash do token | `token_hash` |
+| `auth_challenges` | Desafios curtos entre senha e TOTP/enrolment | `token_hash` |
 | `vendors` | Fornecedores terceiros e seu tipo | `uuid` |
 | `contracts` | Contratos por fornecedor, com vigência e status | `uuid` |
 | `systems` | Sistemas internos, criticidade e proprietário | `uuid` |
@@ -48,15 +49,21 @@ app_meta (metadados de schema/seed)
 
 ### `users`
 
-Campos principais: `name`, `email` (único), `password_hash`, `role`, `title`, `totp_secret`, `totp_enabled`, `disabled`, `created_at`.
+Campos principais: `name`, `email` (único), `password_hash`, `role`, `title`, `totp_secret`, `totp_pending_secret`, `totp_enabled`, `totp_enrolled_at`, `recovery_codes`, `disabled`, `created_at`.
 
-O hash de senha usa **Argon2id** com memória de 19.456 KiB, 2 iterações e paralelismo 1. O segredo TOTP é cifrado com AES-256-GCM antes de ser gravado.
+O hash de senha usa **Argon2id** com memória de 19.456 KiB, 2 iterações e paralelismo 1. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser gravado. `totp_pending_secret` guarda o segredo temporário do enrolment; `recovery_codes` guarda apenas hashes SHA-256 dos códigos de recuperação.
+
+### `auth_challenges`
+
+Desafio emitido após a senha correta e antes do segundo fator. Campos: `token_hash`, `user_id`, `purpose` (`LOGIN` ou `ENROLL`), `attempts`, `ip`, `user_agent`, `created_at`, `expires_at`.
+
+O token opaco vai no cookie `HttpOnly` `mj_mfa`; o banco guarda apenas o hash. O desafio expira em 5 minutos, aceita no máximo 5 tentativas e é apagado após o uso.
 
 ### `sessions`
 
 O token opaco fica apenas no cookie; o banco guarda `sha256(token)` em `token_hash`. Campos: `user_id`, `created_at`, `expires_at`, `ip`, `user_agent`, `revoked_at`.
 
-A sessão padrão dura 8 horas (`SESSION_HOURS`). Sessões expiradas ou revogadas são rejeitadas na resolução. Não há job de limpeza agendado no MVP; a função de poda existe, mas não está no cron.
+A sessão padrão dura 8 horas (`SESSION_HOURS`). Sessões expiradas ou revogadas são rejeitadas na resolução. O job diário das 06:45 remove sessões expiradas há mais de 7 dias e desafios de MFA vencidos.
 
 ### `vendors` e `contracts`
 
@@ -124,7 +131,7 @@ Um trigger bloqueia `UPDATE` e `DELETE`. A inserção usa trava de advisory para
 
 ### `app_meta`
 
-Metadados chave-valor: `schema_version`, `seed_version`, `demo_seed_at`. O schema atual é `2026.12.1`.
+Metadados chave-valor: `schema_version`, `seed_version`, `demo_seed_at`. O schema atual é `2026.12.2`.
 
 ## Enums e estados
 

@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.2</span>
+      <span class="doc-version">MVP v2.1.0</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -156,11 +156,11 @@
 <h3 id="por-que-preciso-de-totp" class="anchor-heading"><a class="anchor-link" href="#por-que-preciso-de-totp" aria-label="Link direto para Por que preciso de TOTP?">#</a>Por que preciso de TOTP?</h3>
 <p>Porque senha sozinha não é suficiente para acesso a terceiros. O TOTP adiciona um segundo fator e reduz o risco de credencial comprometida.</p>
 <h3 id="o-codigo-totp-nao-funciona-o-que-fazer" class="anchor-heading"><a class="anchor-link" href="#o-codigo-totp-nao-funciona-o-que-fazer" aria-label="Link direto para O código TOTP não funciona. O que fazer?">#</a>O código TOTP não funciona. O que fazer?</h3>
-<p>Confira o relógio do celular, gere um código novo e tente novamente. O servidor aceita uma janela de tolerância de um período. Se continuar falhando, peça ao administrador para reconfigurar o autenticador.</p>
+<p>Confira o relógio do celular, gere um código novo e tente novamente. O servidor aceita uma janela de tolerância de um período. Se continuar falhando, use um dos códigos de recuperação exibidos no enrolment; se também não tiver, peça ao administrador para reconfigurar o autenticador.</p>
 <h3 id="posso-usar-sso-ou-login-corporativo" class="anchor-heading"><a class="anchor-link" href="#posso-usar-sso-ou-login-corporativo" aria-label="Link direto para Posso usar SSO ou login corporativo?">#</a>Posso usar SSO ou login corporativo?</h3>
-<p>Ainda não. O MVP usa autenticação local com Argon2id e TOTP. SSO/SAML/OIDC e MFA individual por usuário são fase 2.</p>
+<p>Ainda não. O MVP usa autenticação local em duas etapas, com Argon2id e <strong>TOTP individual por usuário</strong>. SSO/SAML/OIDC e MFA resistente a phishing (FIDO2) são fase 2.</p>
 <h3 id="a-senha-fica-gravada" class="anchor-heading"><a class="anchor-link" href="#a-senha-fica-gravada" aria-label="Link direto para A senha fica gravada?">#</a>A senha fica gravada?</h3>
-<p>Não em texto puro. O banco guarda um hash Argon2id. O segredo TOTP é cifrado com AES-256-GCM antes de ser persistido.</p>
+<p>Não em texto puro. O banco guarda um hash Argon2id. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser persistido. Os códigos de recuperação são guardados apenas como hash SHA-256.</p>
 <h2 id="uso-e-decisoes" class="anchor-heading"><a class="anchor-link" href="#uso-e-decisoes" aria-label="Link direto para Uso e decisões">#</a>Uso e decisões</h2>
 <h3 id="o-que-e-dry-run" class="anchor-heading"><a class="anchor-link" href="#o-que-e-dry-run" aria-label="Link direto para O que é dry-run?">#</a>O que é dry-run?</h3>
 <p>É uma integração simulada de forma explícita. Jira, Entra ID, BeyondTrust PAM e ERP/RH estão modelados, mas nenhuma chamada real é feita nesta fase. A interface mostra o selo <strong>Integrações dry-run</strong>.</p>
@@ -257,7 +257,7 @@
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.2</span>
+        <span>Documentação pública do MVP v2.1.0</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

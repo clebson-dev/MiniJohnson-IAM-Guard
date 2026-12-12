@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.2</span>
+      <span class="doc-version">MVP v2.1.0</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -125,7 +125,7 @@
           <p class="doc-page-description">Acesso, autenticação com TOTP, navegação pelas cinco abas e primeiras tarefas por perfil.</p>
           <div class="doc-page-meta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>3 min de leitura</span>
+            <span>4 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
             <span>Atualizado em 11 de dezembro de 2026</span>
           </div>
@@ -137,15 +137,16 @@
 <p>As credenciais são nominais e fornecidas pelo administrador da plataforma. Esta documentação é pública e <strong>não reproduz senhas, segredos TOTP, tokens de setup ou chaves de criptografia</strong>.</p>
 <div class="callout callout-warning">
 <p><strong>Nunca compartilhe seu código TOTP.</strong> O código de seis dígitos é pessoal e muda a cada 30 segundos. Em caso de perda do autenticador, acione o administrador para reconfigurar o segundo fator.</p>
-</div><h2 id="login-com-mfa" class="anchor-heading"><a class="anchor-link" href="#login-com-mfa" aria-label="Link direto para Login com MFA">#</a>Login com MFA</h2>
+</div><h2 id="login-em-duas-etapas" class="anchor-heading"><a class="anchor-link" href="#login-em-duas-etapas" aria-label="Link direto para Login em duas etapas">#</a>Login em duas etapas</h2>
 <ol>
 <li>Abra a URL da plataforma.</li>
-<li>Informe o <strong>e-mail corporativo</strong>.</li>
-<li>Informe a <strong>senha</strong>.</li>
-<li>Gere o código de <strong>6 dígitos</strong> no aplicativo autenticador e informe no campo TOTP.</li>
-<li>Clique em <strong>Entrar</strong>.</li>
+<li>Informe o <strong>e-mail corporativo</strong> e a <strong>senha</strong>.</li>
+<li>Clique em <strong>Continuar</strong>.</li>
+<li>Gere o código de <strong>6 dígitos</strong> no aplicativo autenticador <strong>daquela conta</strong> e informe na segunda etapa.</li>
+<li>Clique em <strong>Entrar com MFA</strong>.</li>
 </ol>
-<p>O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca. O cookie é <code>HttpOnly</code>, <code>SameSite=Lax</code> e <code>Secure</code> quando a aplicação está atrás de HTTPS.</p>
+<p>O servidor valida a senha com Argon2id, cria um desafio curto e só cria a sessão depois de validar o TOTP individual. O cookie de sessão é <code>HttpOnly</code>, <code>SameSite=Lax</code> e <code>Secure</code> quando a aplicação está atrás de HTTPS. O desafio expira em 5 minutos e aceita no máximo 5 tentativas.</p>
+<p><strong>Primeiro acesso sem TOTP:</strong> a própria tela de login exibe o QR Code, pede a confirmação de um código e mostra os <strong>códigos de recuperação</strong> uma única vez. Guarde-os fora do navegador. Cada usuário tem um segredo próprio; não existe segredo compartilhado entre perfis.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -155,7 +156,15 @@
 </thead>
 <tbody><tr>
 <td><code>INVALID_CREDENTIALS</code></td>
-<td>Confira e-mail, senha e relógio do celular; gere um novo TOTP</td>
+<td>Confira e-mail e senha</td>
+</tr>
+<tr>
+<td><code>INVALID_MFA</code></td>
+<td>Gere um novo TOTP; confira o relógio do celular ou use um código de recuperação</td>
+</tr>
+<tr>
+<td><code>MFA_CHALLENGE_EXPIRED</code></td>
+<td>Informe e-mail e senha novamente</td>
 </tr>
 <tr>
 <td>Sessão expirada</td>
@@ -163,7 +172,7 @@
 </tr>
 <tr>
 <td>TOTP sempre inválido</td>
-<td>Peça ao administrador para reconfigurar o autenticador</td>
+<td>Use um código de recuperação ou peça ao administrador para reconfigurar o autenticador</td>
 </tr>
 <tr>
 <td>Login em loop</td>
@@ -309,7 +318,7 @@ a auditoria ou os dados da plataforma.</li>
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#acesso">Acesso</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#login-com-mfa">Login com MFA</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#as-cinco-abas">As cinco abas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#simulador-visual">Simulador visual</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#primeiras-tarefas-por-perfil">Primeiras tarefas por perfil</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sponsor-ou-solicitante">Sponsor ou solicitante</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#aprovador-proprietario">Aprovador (proprietário)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#ciso">CISO</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditor">Auditor</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#analista-iam">Analista IAM</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#navegacao-e-atalhos">Navegação e atalhos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fazer-depois">O que fazer depois</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#acesso">Acesso</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#login-em-duas-etapas">Login em duas etapas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#as-cinco-abas">As cinco abas</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#simulador-visual">Simulador visual</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#primeiras-tarefas-por-perfil">Primeiras tarefas por perfil</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sponsor-ou-solicitante">Sponsor ou solicitante</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#aprovador-proprietario">Aprovador (proprietário)</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#ciso">CISO</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auditor">Auditor</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#analista-iam">Analista IAM</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#navegacao-e-atalhos">Navegação e atalhos</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fazer-depois">O que fazer depois</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -321,7 +330,7 @@ a auditoria ou os dados da plataforma.</li>
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.2</span>
+        <span>Documentação pública do MVP v2.1.0</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

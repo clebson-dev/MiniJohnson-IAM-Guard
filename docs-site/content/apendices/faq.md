@@ -42,15 +42,15 @@ Porque senha sozinha não é suficiente para acesso a terceiros. O TOTP adiciona
 
 ### O código TOTP não funciona. O que fazer?
 
-Confira o relógio do celular, gere um código novo e tente novamente. O servidor aceita uma janela de tolerância de um período. Se continuar falhando, peça ao administrador para reconfigurar o autenticador.
+Confira o relógio do celular, gere um código novo e tente novamente. O servidor aceita uma janela de tolerância de um período. Se continuar falhando, use um dos códigos de recuperação exibidos no enrolment; se também não tiver, peça ao administrador para reconfigurar o autenticador.
 
 ### Posso usar SSO ou login corporativo?
 
-Ainda não. O MVP usa autenticação local com Argon2id e TOTP. SSO/SAML/OIDC e MFA individual por usuário são fase 2.
+Ainda não. O MVP usa autenticação local em duas etapas, com Argon2id e **TOTP individual por usuário**. SSO/SAML/OIDC e MFA resistente a phishing (FIDO2) são fase 2.
 
 ### A senha fica gravada?
 
-Não em texto puro. O banco guarda um hash Argon2id. O segredo TOTP é cifrado com AES-256-GCM antes de ser persistido.
+Não em texto puro. O banco guarda um hash Argon2id. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser persistido. Os códigos de recuperação são guardados apenas como hash SHA-256.
 
 ## Uso e decisões
 

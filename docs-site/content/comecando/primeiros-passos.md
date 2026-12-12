@@ -12,21 +12,25 @@ As credenciais são nominais e fornecidas pelo administrador da plataforma. Esta
 <p><strong>Nunca compartilhe seu código TOTP.</strong> O código de seis dígitos é pessoal e muda a cada 30 segundos. Em caso de perda do autenticador, acione o administrador para reconfigurar o segundo fator.</p>
 </div>
 
-## Login com MFA
+## Login em duas etapas
 
 1. Abra a URL da plataforma.
-2. Informe o **e-mail corporativo**.
-3. Informe a **senha**.
-4. Gere o código de **6 dígitos** no aplicativo autenticador e informe no campo TOTP.
-5. Clique em **Entrar**.
+2. Informe o **e-mail corporativo** e a **senha**.
+3. Clique em **Continuar**.
+4. Gere o código de **6 dígitos** no aplicativo autenticador **daquela conta** e informe na segunda etapa.
+5. Clique em **Entrar com MFA**.
 
-O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca. O cookie é `HttpOnly`, `SameSite=Lax` e `Secure` quando a aplicação está atrás de HTTPS.
+O servidor valida a senha com Argon2id, cria um desafio curto e só cria a sessão depois de validar o TOTP individual. O cookie de sessão é `HttpOnly`, `SameSite=Lax` e `Secure` quando a aplicação está atrás de HTTPS. O desafio expira em 5 minutos e aceita no máximo 5 tentativas.
+
+**Primeiro acesso sem TOTP:** a própria tela de login exibe o QR Code, pede a confirmação de um código e mostra os **códigos de recuperação** uma única vez. Guarde-os fora do navegador. Cada usuário tem um segredo próprio; não existe segredo compartilhado entre perfis.
 
 | Situação | O que fazer |
 | --- | --- |
-| `INVALID_CREDENTIALS` | Confira e-mail, senha e relógio do celular; gere um novo TOTP |
+| `INVALID_CREDENTIALS` | Confira e-mail e senha |
+| `INVALID_MFA` | Gere um novo TOTP; confira o relógio do celular ou use um código de recuperação |
+| `MFA_CHALLENGE_EXPIRED` | Informe e-mail e senha novamente |
 | Sessão expirada | Faça login novamente; a sessão padrão dura 8 horas |
-| TOTP sempre inválido | Peça ao administrador para reconfigurar o autenticador |
+| TOTP sempre inválido | Use um código de recuperação ou peça ao administrador para reconfigurar o autenticador |
 | Login em loop | Verifique `COOKIE_SECURE` e `APP_ORIGIN` no deploy |
 
 ## As cinco abas

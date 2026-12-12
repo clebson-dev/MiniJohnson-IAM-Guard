@@ -28,6 +28,7 @@ Este guia é para quem opera a plataforma: subir o ambiente, atualizar, verifica
 | `TRUST_PROXY` | Não | `true` | Necessário atrás do túnel |
 | `SESSION_HOURS` | Não | `8` | Duração da sessão |
 | `TOTP_ISSUER` | Não | `MiniJohnson IAM Guard` | Nome exibido no autenticador |
+| `MFA_CHALLENGE_MINUTES` | Não | `5` | Validade do desafio entre senha e TOTP |
 | `DEMO_HINTS` | Não | `false` | **Mantenha `false` em produção** |
 | `LOG_LEVEL` | Não | `info` | Use `info` ou `warn` em produção |
 | `JOBS_ENABLED` | Não | `true` | Habilita TTL, órfãos e SLA |
@@ -98,7 +99,7 @@ docker compose logs -f app
 
 5. Valide:
    - `/healthz`;
-   - login com MFA;
+   - login em duas etapas com TOTP individual;
    - uma página de docs e o simulador;
    - `GET /api/audit/verify`;
    - uma operação de leitura e uma de escrita em ambiente de teste.
@@ -176,7 +177,7 @@ A seed não sobrescreve um banco populado sem confirmação explícita. Ainda as
 | `/healthz` falha | processo, porta, logs | Reinicie o app; veja o erro de inicialização |
 | Login em loop | `COOKIE_SECURE`, `APP_ORIGIN`, HTTPS | Ajuste a origem e o cookie |
 | `UNAUTHENTICATED` constante | expiração, relógio, cookie | Faça login; confira o horário do host |
-| TOTP inválido | relógio do celular, segredo | Sincronize o relógio; reconfigura o autenticador |
+| TOTP inválido | relógio do celular, segredo individual | Sincronize o relógio; use recovery code ou reenrole a conta |
 | Banco unhealthy | volume, senha, logs do `db` | Confira `POSTGRES_PASSWORD` e espaço |
 | 429 | rate limit | Aguarde a janela; revise automação |
 | Hash chain inválida | restauração, alteração manual | Investigue; preserve o CSV; não “conserte” o passado |
@@ -224,7 +225,8 @@ Em produção, o modo `production` e a trava `ALLOW_DESTRUCTIVE_SEED` impedem re
 - [ ] App atrás de HTTPS, com HSTS e CSP.
 - [ ] Porta do app restrita; banco sem porta pública.
 - [ ] `/healthz` saudável.
-- [ ] Login com TOTP validado.
+- [ ] Login em duas etapas com TOTP individual validado.
+- [ ] Enrolment e códigos de recuperação testados em uma conta de teste.
 - [ ] Portal `/docs/` validado.
 - [ ] Simulador `/simulator/` validado, sem chamadas à API.
 - [ ] Hash chain verificada.

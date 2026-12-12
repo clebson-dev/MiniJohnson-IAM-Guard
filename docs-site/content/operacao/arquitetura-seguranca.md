@@ -65,12 +65,13 @@ O MiniJohnson IAM Guard é uma aplicação web monolítica modular: um frontend 
 | Controle | Implementação |
 | --- | --- |
 | Senha | Argon2id, com parâmetros explícitos |
-| Segundo fator | TOTP de 6 dígitos, janela de tolerância de 1 período |
+| Segundo fator | TOTP individual de 6 dígitos, janela de ±1 período, ou código de recuperação de uso único |
+| Desafio de MFA | Cookie `HttpOnly` `mj_mfa`, 5 minutos, 5 tentativas, hash do token no banco |
 | Erros | Mensagem genérica para credencial inválida |
-| Rate limit | 10 tentativas de login por minuto por IP |
-| Sessão | Token opaco de 32 bytes; banco guarda apenas SHA-256 |
+| Rate limit | 10 tentativas por minuto por IP em cada etapa |
+| Sessão | Criada somente após os dois fatores; token opaco de 32 bytes; banco guarda apenas SHA-256 |
 | Cookie | `HttpOnly`, `SameSite=Lax`, `Secure` atrás de HTTPS, expiração de 8h |
-| Segredo TOTP | Cifrado com AES-256-GCM; chave em variável de ambiente |
+| Segredo TOTP | Individual por usuário, cifrado com AES-256-GCM; chave em variável de ambiente |
 
 O `TOTP_ENCRYPTION_KEY` é obrigatório em produção e precisa ter 32 bytes em base64. Sem ele, a aplicação não inicia.
 
@@ -157,7 +158,7 @@ O portal `/docs/` é **público**. Ele é gerado a partir de conteúdo sanitizad
 | SQL injection | Consultas parametrizadas, Zod | — |
 | Escalonamento de privilégio | RBAC, SoD, ownership, CISO | Regras textuais de privilégio |
 | Adulteração da auditoria | Append-only, hash chain | Admin do banco pode desativar trigger |
-| Vazamento de segredo | Env, AES-GCM, docs sanitizados | Segredo TOTP compartilhado na demo |
+| Vazamento de segredo | Env, AES-GCM, docs sanitizados | Rotação da chave exige reenrolamento |
 | DDoS | Cloudflare, rate limit | Sem plano de capacidade dedicado |
 | Supply chain | Lockfile, `npm ci`, dependências fixadas | Sem CI/CD ou SBOM formal |
 | Perda de dados | Backup diário local, 14 dias | Sem cópia off-site |
@@ -165,14 +166,13 @@ O portal `/docs/` é **público**. Ele é gerado a partir de conteúdo sanitizad
 
 ## Limitações de segurança do MVP
 
-1. **TOTP compartilhado na demonstração.** Todos os perfis usam o mesmo segredo. Em produção real, cada usuário precisa de um segredo individual e enrolment.
-2. **Sem SSO/SAML/OIDC.** A autenticação é local.
-3. **Sem WORM externo.** A cadeia prova integridade local, não custódia.
-4. **Sem SIEM.** Não há envio contínuo de eventos.
-5. **Sem MFA resistente a phishing.** TOTP é melhor que senha, mas não é FIDO2.
-6. **Sem segregação de rede avançada.** O MVP depende da rede privada e do túnel.
-7. **Sem pentest formal.** O código tem testes e smoke test, não uma certificação.
-8. **Sem LGPD/DPA completa.** Os dados são sintéticos; uso com dados reais exige avaliação jurídica e de privacidade.
+1. **Sem SSO/SAML/OIDC.** A autenticação é local, com TOTP individual.
+2. **Sem WORM externo.** A cadeia prova integridade local, não custódia.
+3. **Sem SIEM.** Não há envio contínuo de eventos.
+4. **Sem MFA resistente a phishing.** TOTP é melhor que senha, mas não é FIDO2.
+5. **Sem segregação de rede avançada.** O MVP depende da rede privada e do túnel.
+6. **Sem pentest formal.** O código tem testes e smoke test, não uma certificação.
+7. **Sem LGPD/DPA completa.** Os dados são sintéticos; uso com dados reais exige avaliação jurídica e de privacidade.
 
 ## Checklist de endurecimento
 

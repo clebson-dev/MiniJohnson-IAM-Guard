@@ -6,6 +6,32 @@ import { one, query } from './db.js';
 import { httpError, randomToken, sha256 } from './utils.js';
 
 export const SESSION_COOKIE = 'mj_sid';
+export const CHALLENGE_COOKIE = 'mj_mfa';
+
+const RECOVERY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+export function generateTotpSecret() {
+  return authenticator.generateSecret();
+}
+
+export function generateRecoveryCodes(count = 8) {
+  const codes = [];
+  for (let index = 0; index < count; index += 1) {
+    const bytes = crypto.randomBytes(8);
+    let raw = '';
+    for (const byte of bytes) raw += RECOVERY_ALPHABET[byte % RECOVERY_ALPHABET.length];
+    codes.push(`${raw.slice(0, 4)}-${raw.slice(4, 8)}`);
+  }
+  return codes;
+}
+
+export function normalizeRecoveryCode(value) {
+  return String(value ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+export function hashRecoveryCode(value) {
+  return sha256(normalizeRecoveryCode(value));
+}
 
 export function normalizeEmail(value) {
   return String(value ?? '').trim().toLowerCase();
@@ -90,6 +116,83 @@ export async function createSession(user, request) {
   );
 
   return { token, expiresAt };
+}
+
+/**
+ * Cria um desafio curto (senha validada, aguardando segundo fator ou
+ * confirmação de enrolment). O token vai em cookie HttpOnly; o banco
+ * armazena apenas o hash.
+ */
+export async function createChallenge(user, purpose, request) {
+  const token = randomToken(32);
+  const expiresAt = new Date(Date.now() + config.mfaChallengeMinutes * 60_000);
+
+  await query('DELETE FROM auth_challenges WHERE expires_at < now()');
+  await query(
+    `INSERT INTO auth_challenges (token_hash, user_id, purpose, ip, user_agent, expires_at)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      sha256(token),
+      user.id,
+      purpose,
+      request.ip ?? null,
+      String(request.headers['user-agent'] ?? '').slice(0, 300),
+      expiresAt,
+    ],
+  );
+
+  return { token, expiresAt };
+}
+
+export async function resolveChallenge(token) {
+  if (!token) return null;
+  const row = await one(
+    `SELECT c.token_hash, c.purpose, c.attempts, c.expires_at,
+            u.id, u.name, u.email, u.role, u.title,
+            u.totp_secret, u.totp_pending_secret, u.totp_enabled,
+            u.recovery_codes, u.disabled
+       FROM auth_challenges c
+       JOIN users u ON u.id = c.user_id
+      WHERE c.token_hash = $1`,
+    [sha256(token)],
+  );
+
+  if (!row || row.disabled) return null;
+  if (new Date(row.expires_at).getTime() <= Date.now()) return null;
+  return row;
+}
+
+export async function registerChallengeAttempt(token) {
+  if (!token) return null;
+  const row = await one(
+    'UPDATE auth_challenges SET attempts = attempts + 1 WHERE token_hash = $1 RETURNING attempts',
+    [sha256(token)],
+  );
+  return row?.attempts ?? null;
+}
+
+export async function deleteChallenge(token) {
+  if (!token) return;
+  await query('DELETE FROM auth_challenges WHERE token_hash = $1', [sha256(token)]);
+}
+
+export function setChallengeCookie(reply, token, expiresAt) {
+  reply.setCookie(CHALLENGE_COOKIE, token, {
+    path: '/',
+    httpOnly: true,
+    secure: config.cookieSecure,
+    sameSite: 'lax',
+    expires: expiresAt,
+  });
+}
+
+export function clearChallengeCookie(reply) {
+  reply.clearCookie(CHALLENGE_COOKIE, {
+    path: '/',
+    httpOnly: true,
+    secure: config.cookieSecure,
+    sameSite: 'lax',
+  });
 }
 
 export function setSessionCookie(reply, token, expiresAt) {
@@ -186,4 +289,5 @@ export function assertSameOrigin(request) {
 
 export async function pruneSessions() {
   await query('DELETE FROM sessions WHERE expires_at < now() - interval \'7 days\'');
+  await query('DELETE FROM auth_challenges WHERE expires_at < now()');
 }

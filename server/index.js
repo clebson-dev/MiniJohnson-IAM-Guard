@@ -61,7 +61,9 @@ app.addHook('onRequest', async (request) => {
 
 app.addHook('onSend', async (request, reply, payload) => {
   reply.header('X-Content-Type-Options', 'nosniff');
-  if (!request.url.startsWith('/api/')) {
+  if (request.url.startsWith('/api/auth') || request.url.startsWith('/api/setup')) {
+    reply.header('Cache-Control', 'no-store');
+  } else if (!request.url.startsWith('/api/')) {
     reply.header('Cache-Control', 'no-cache');
   }
   return payload;

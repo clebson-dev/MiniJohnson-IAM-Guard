@@ -114,11 +114,11 @@ O servidor:
 | `schema.sql` | Tabelas, índices, constraints e trigger append-only |
 | `migrate.js` | Aplica o schema de forma idempotente |
 | `seed.js` | Cria usuários, fornecedores, sistemas, contratos, campanha, identidades, solicitações e eventos iniciais |
-| `auth.js` | Argon2id, TOTP, criptografia do segredo, sessões, cookies, autorização e origem |
+| `auth.js` | Argon2id, TOTP individual, desafios de MFA, recovery codes, criptografia do segredo, sessões, cookies, autorização e origem |
 | `audit.js` | Inserção com `pg_advisory_xact_lock`, hash chain e verificação |
 | `xai.js` | Política determinística versionada |
-| `jobs.js` | TTL diário, varredura de órfãos e SLA D+7 |
-| `routes/auth.js` | Login, logout, sessão, configuração pública e setup TOTP |
+| `jobs.js` | TTL diário, varredura de órfãos, SLA D+7 e poda de sessões/desafios |
+| `routes/auth.js` | Login em duas etapas, enrolment, logout, sessão, configuração pública e setup TOTP |
 | `routes/core.js` | Estado, solicitações, aprovações, campanha, ABAC, ciclo, órfãos, SLA e auditoria |
 | `index.js` | Composição do Fastify, segurança, estáticos, healthcheck e shutdown |
 
@@ -128,18 +128,26 @@ O servidor:
 
 ```text
 POST /api/auth/login
-  → valida e-mail, senha e TOTP com Zod
-  → busca usuário ativo com TOTP habilitado
+  → valida e-mail e senha com Zod
+  → busca usuário ativo
   → verifica Argon2id
-  → descriptografa o segredo TOTP (AES-256-GCM)
+  → se não houver TOTP individual, inicia enrolment (segredo pendente + QR)
+  → caso contrário, cria desafio curto (cookie mj_mfa, hash no banco)
+  → NÃO cria sessão ainda
+
+POST /api/auth/login/totp
+  → lê o desafio mj_mfa
+  → descriptografa o segredo TOTP individual (AES-256-GCM)
   → valida o código com janela de ±1 período
+  → aceita código de recuperação (hash SHA-256, consumo único)
   → cria sessão opaca (token aleatório; hash SHA-256 no banco)
   → grava cookie HttpOnly/SameSite=Lax/Secure
   → audita AUTH_LOGIN
 ```
 
-O erro é genérico para não revelar qual fator falhou. O login tem rate limit de
-10 tentativas por minuto por IP.
+A sessão só nasce depois dos dois fatores. O erro é genérico para não revelar
+qual fator falhou. Cada etapa tem rate limit de 10 tentativas por minuto por IP,
+e o desafio expira em 5 minutos (`MFA_CHALLENGE_MINUTES`).
 
 ### 6.2 Solicitação e aprovação
 
@@ -194,12 +202,13 @@ GET /api/audit/verify
 | Controle | Implementação |
 | --- | --- |
 | Senha | Argon2id, `memoryCost=19456`, `timeCost=2`, `parallelism=1` |
-| Segundo fator | TOTP SHA-1, 6 dígitos, período de 30s, janela ±1 |
-| Segredo TOTP | AES-256-GCM com IV aleatório e auth tag |
+| Segundo fator | TOTP SHA-1 individual, 6 dígitos, período de 30s, janela ±1; códigos de recuperação de uso único |
+| Desafio de MFA | Token opaco em cookie `HttpOnly` `mj_mfa`, hash no banco, 5 min e 5 tentativas |
+| Segredo TOTP | AES-256-GCM com IV aleatório e auth tag; recovery codes com hash SHA-256 |
 | Sessão | Token de 32 bytes, hash SHA-256 no banco, expiração padrão de 8h |
 | Cookie | `HttpOnly`, `SameSite=Lax`, `Secure` quando HTTPS |
 | CSRF | `SameSite=Lax` + validação de `Origin` em mutações |
-| Rate limit | 300 req/min global; 10 req/min no login |
+| Rate limit | 300 req/min global; 10 req/min em cada etapa do login |
 | Headers | Helmet, CSP restritiva, `X-Content-Type-Options`, HSTS |
 | Autorização | `authenticate` + `requireRole` por rota |
 | SoD | Solicitante ≠ aprovador; proprietário obrigatório; CISO para privilégio |
@@ -268,7 +277,7 @@ flowchart LR
 | XAI determinístico | Explicável e reproduzível | Não é um modelo de linguagem |
 | Dry-run explícito | Demonstração segura sem credenciais corporativas | Não comprova provisionamento real |
 | Simulador estático | Demonstração visual sem tocar na seed ou na API | Não substitui o motor ABAC real |
-| TOTP compartilhado | Facilita a demonstração | Não serve para produção real |
+| TOTP individual | Cada usuário tem segredo e recovery codes próprios | Enrolment e suporte exigem operação dedicada |
 
 ## 12. Limitações arquiteturais
 

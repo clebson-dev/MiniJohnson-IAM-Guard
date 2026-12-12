@@ -1,0 +1,167 @@
+﻿# Plano de Preparação — MJ IAM Guard (pré-Fase 2)
+
+**Objetivo:** Preparar a aplicação para a Fase 2, removendo resquícios da banca, padronizando o nome/marca como "MJ IAM Guard", implementando TOTP individual por usuário, criando o painel administrativo na mesma SPA e abstraindo o cofre de segredos (BeyondTrust PAM como primeiro provedor).
+
+---
+
+## Contexto — decisões já tomadas
+
+| # | Decisão | Impacto |
+|---|---------|---------|
+| 1 | Remover todos os materiais de apresentação/banca | `docs/06-roteiro-banca.md`, roteiros de 3 min, aba "Roteiro da Banca" já excluídos do código |
+| 2 | Renomear produto para "MJ IAM Guard" | Nome e logo customizáveis pelo ADMIN; não hardcoded |
+| 3 | Painel administrativo na mesma aplicação (SPA) | Nova área restrita ao papel `ADMIN` |
+| 4 | Cofre de segredos abstraído | BeyondTrust PAM como primeiro provedor; suporte a outros (HashiCorp Vault, AWS Secrets Manager) pela interface Strategy |
+| 5 | TOTP individual por usuário | Fluxo em 2 etapas: (1) email + senha, (2) código TOTP de 6 dígitos; cada usuário tem seu próprio segredo |
+
+---
+
+## Fase 0 — Limpeza e base (já concluída)
+
+- [x] Remoção da aba "Roteiro da Banca", `presentation-page.js`, `06-roteiro-banca.md` e roteiros de apresentação
+- [x] Neutralização de referências à banca em README, docs internas, portal público e FAQ
+- [x] Atualização da versão para `2.0.2` (package.json, package-lock.json, docs-site/config.mjs, cabeçalho, docs)
+- [x] Validação de produção: 5 abas, Mermaid renderizando, seed limpa restaurada (8 usuários, 7 identidades, 4 fornecedores, 3 solicitações, 5 eventos), `/healthz` saudável
+- [x] Commit `0abc73e` e push em `origin/main`
+
+---
+
+## Fase 1 — Autenticação: TOTP individual e fluxo em 2 etapas
+
+**Objetivo:** Cada usuário tenha seu próprio segredo TOTP; o login aconteça em duas etapas (senha, depois código).
+
+### Tarefas
+
+- [x] **Ajustar schema do banco**: `totp_pending_secret`, `totp_enrolled_at`, `recovery_codes` em `users` e tabela `auth_challenges`
+- [x] **Ajustar seed**: segredo TOTP único por usuário; `demo/setup.json` só em desenvolvimento
+- [x] **Backend**: login em duas etapas (`/api/auth/login` → `/api/auth/login/totp`), desafio `mj_mfa`, enrolment (`/api/auth/enroll/verify`) e `/api/setup` com QR Codes individuais
+- [x] **Frontend**: tela 1 (e-mail + senha), tela 2 (TOTP/recovery), enrolment com QR e códigos de recuperação
+- [x] **Testes**: `test/auth.test.js` cobre segredos, recovery codes e TOTP; `npm test` com 19 testes verdes
+
+### Critérios de aceitação
+- [ ] Login funciona em duas etapas visivelmente no navegador (validar no deploy)
+- [ ] Dois usuários diferentes conseguem usar TOTPs diferentes simultaneamente (validar no deploy)
+- [x] Sem segredo TOTP compartilhado hardcoded no código ou no `.env` público
+- [x] `npm test` continua passando (19 testes)
+
+---
+
+## Fase 2 — Rebranding: "MJ IAM Guard" com marca customizável
+
+**Objetivo:** Remover hardcode de "MiniJohnson IAM Guard"; nome, logo e cores devem ser configuráveis pelo ADMIN.
+
+### Tarefas
+
+1. **Criar modelo de marca (tenant branding)**
+   - Tabela no PostgreSQL: `tenant_brand` (id, nome_exibicao, logo_url/base64, cor_primaria, cor_secundaria, atualizado_em, atualizado_por)
+   - Valor padrão inicial: "MJ IAM Guard", cor `#D71600` (vermelho J&J como padrão de fábrica)
+
+2. **Backend — endpoint de marca**
+   - `GET /api/branding`: retorna nome, logo, cores para o frontend aplicar dinamicamente
+   - `PUT /api/branding`: apenas `ADMIN` pode atualizar (auditado na hash chain)
+
+3. **Frontend — consumir branding**
+   - `public/src/js/components/app-header.js`: ler nome/logo da API e renderizar dinamicamente
+   - `public/src/css/styles.css`: variáveis CSS injetadas via `<style>` ou variáveis CSS custom properties a partir da API
+   - `public/login.html`, `public/index.html`: usar branding dinâmico
+
+4. **Documentação e repositório**
+   - Substituir "MiniJohnson IAM Guard" por "MJ IAM Guard" em README, docs/, docs-site/, package.json (nome amigável)
+   - Manter URL do túnel (`minijohnsoniamguard.clebson.dev.br`) como infraestrutura de deploy, não como nome do produto no código
+
+### Critérios de aceitação
+- [ ] O nome exibido no cabeçalho e login vem da API/banco, não hardcoded
+- [ ] O ADMIN consegue alterar nome/logo/cores e vê refletido na aplicação
+- [ ] Valor padrão inicial é "MJ IAM Guard"
+
+---
+
+## Fase 3 — Painel administrativo na mesma SPA
+
+**Objetivo:** Criar área restrita ao `ADMIN` dentro da aplicação atual, sem nova aplicação separada.
+
+### Tarefas
+
+1. **Rotas e navegação**
+   - Nova aba no menu principal visível apenas para `ADMIN` (ex: "Administração" ou ícone de engrenagem)
+   - Sub-módulos iniciais: Identidades, NHI, Contratos/Fornecedores, Conectores, Cofre de Segredos, Jobs, Auditoria, Operação, Branding
+
+2. **Módulo: Identidades e NHI**
+   - CRUD de usuários humanos (criar, editar papel, desativar)
+   - CRUD de NHI (criar, vincular dono humano responsável, sistema destino, TTL)
+   - Listagem de identidades órfãs e ação de suspensão/revogação
+
+3. **Módulo: Contratos e Fornecedores**
+   - Cadastro de fornecedores e contratos
+   - Vinculação de identidades (humanas e NHI) a contratos
+   - Definição de `valid_until` (TTL) por contrato
+
+4. **Módulo: Conectores (pré-parado)**
+   - Tela para configurar provedores de integração (Jira, Entra ID, PAM, SAP/SCADA/IoT)
+   - Seleção do provedor de cofre de segredos (BeyondTrust PAM padrão, estrutura aberta para outros)
+
+5. **Módulo: Operação**
+   - Health check, logs, status do banco, backup/restore (somente leitura ou ação controlada)
+   - Nenhum botão de reset destrutivo na interface (restauração de seed continua via CLI com `FORCE_SEED` + `ALLOW_DESTRUCTIVE_SEED`)
+
+### Regras de segurança
+- [ ] Apenas `ADMIN` acessa o painel
+- [ ] Toda ação gera evento na hash chain (auditoria imutável)
+- [ ] `ADMIN` não aprova acessos privilegiados sozinho (continua exigindo CISO ou ADMIN na etapa 2)
+
+### Critérios de aceitação
+- [ ] ABA "Administração" visível apenas para usuário com papel `ADMIN`
+- [ ] CRUD básico de usuário e NHI funcionando
+- [ ] Nenhuma ação destrutiva de seed disponível via interface
+
+---
+
+## Fase 4 — Abstração do cofre de segredos (Strategy)
+
+**Objetivo:** Suportar BeyondTrust PAM como primeiro provedor, com arquitetura pronta para outros.
+
+### Tarefas
+
+1. **Definir interface no backend (`server/`)**
+   - `SecretVault` (interface/abstrato): `getSecret`, `setSecret`, `rotateSecret`, `listSecrets`, `healthCheck`
+
+2. **Implementação BeyondTrust PAM**
+   - `BeyondTrustPAMVault`: implementa a interface usando a API do PAM (dry-run documentado hoje; chamada real na Fase 2)
+
+3. **Configuração via variável de ambiente**
+   - `SECRET_VAULT_PROVIDER=beyondtrust` (ou futuro `hashicorp`, `aws`, etc.)
+   - Credenciais de conexão ao cofre nunca hardcoded (ler de `.env` ou secrets do Docker)
+
+4. **Integração com o painel admin**
+   - Módulo "Cofre de Segredos" exibe segredos gerenciados e permite rotação (via adapter selecionado)
+
+### Critérios de aceitação
+- [ ] Código não faz chamada direta hardcoded ao BeyondTrust; usa a interface abstraída
+- [ ] Troca de provedor requer apenas mudança de variável de ambiente + nova implementação da interface
+
+---
+
+## Ordem sugerida de execução
+
+1. **Fase 1 (Auth/TOTP individual)** — Fundamento de segurança; afeta login e sessão.
+2. **Fase 2 (Rebranding)** — Baixa complexidade, alto impacto visual; facilita open source futuro.
+3. **Fase 3 (Painel Admin)** — Depende da auth já estar sólida (para proteger rotas de admin).
+4. **Fase 4 (Cofre abstrato)** — Depende do painel admin existir para expor a configuração.
+
+---
+
+## Riscos e dependências
+
+| Risco | Mitigação |
+|-------|-----------|
+| Quebrar login existente ao mudar para TOTP individual | Manter retrocompatibilidade em modo de teste; rodar `npm test` e smoke test após cada mudança |
+| Perder segredos TOTP ao recriar seed | Documentar procedimento de enrolamento individual; não publicar segredos no git |
+| Customização de marca quebrar layout J&J | Manter CSS base com variáveis; validar contraste mínimo após troca de cores |
+| Painel admin acessível por papéis não-ADMIN | Testes de role-based access control (RBAC) em rotas de admin |
+
+---
+
+## Próximo passo imediato
+
+Sair do **Plan mode** e começar a implementar pela **Fase 1 (TOTP individual e fluxo de login em 2 etapas)**, seguida do rebranding.
+

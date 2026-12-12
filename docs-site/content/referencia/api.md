@@ -19,17 +19,26 @@ A API do MiniJohnson IAM Guard é uma API HTTP/JSON servida pelo Fastify. Ela al
 
 ### Autenticação
 
-1. Faça `POST /api/auth/login` com e-mail, senha e código TOTP de 6 dígitos.
-2. O servidor valida Argon2id e TOTP e cria uma sessão opaca.
-3. O cookie `mj_sid` é devolvido; guarde-o no client.
-4. Envie o cookie em todas as chamadas autenticadas.
-5. `POST /api/auth/logout` revoga a sessão.
+1. Faça `POST /api/auth/login` com e-mail e senha.
+2. Se a conta ainda não tiver TOTP individual, a resposta traz `status: "enrollment_required"` com QR Code e segredo pendente.
+3. Caso contrário, a resposta traz `status: "totp_required"` e o servidor grava um desafio curto no cookie `mj_mfa` (5 minutos).
+4. Faça `POST /api/auth/login/totp` com o código de 6 dígitos (ou um código de recuperação).
+5. O servidor valida o TOTP individual e só então cria a sessão opaca no cookie `mj_sid`.
+6. Envie o cookie `mj_sid` em todas as chamadas autenticadas.
+7. `POST /api/auth/logout` revoga a sessão.
 
 ```bash
+# Etapa 1: senha
 curl -sS -c cookies.txt \
   -H 'Content-Type: application/json' \
-  -d '{"email":"seu.email@example.com","password":"SUA_SENHA","token":"123456"}' \
+  -d '{"email":"seu.email@example.com","password":"SUA_SENHA"}' \
   https://minijohnsoniamguard.clebson.dev.br/api/auth/login
+
+# Etapa 2: TOTP individual (o cookie mj_mfa vai no cookie jar)
+curl -sS -b cookies.txt -c cookies.txt \
+  -H 'Content-Type: application/json' \
+  -d '{"token":"123456"}' \
+  https://minijohnsoniamguard.clebson.dev.br/api/auth/login/totp
 ```
 
 ```bash
@@ -37,7 +46,7 @@ curl -sS -b cookies.txt \
   https://minijohnsoniamguard.clebson.dev.br/api/state
 ```
 
-O código TOTP muda a cada 30 segundos. Em automação, gere-o com a mesma semente cadastrada no autenticador; nunca coloque a semente no código-fonte.
+O código TOTP muda a cada 30 segundos. Em automação, gere-o com a semente **daquele usuário**; nunca coloque a semente no código-fonte. Cada conta tem um segredo próprio, configurável em `/setup.html?token=...` ou pelo enrolment no primeiro login.
 
 ### Origem e CSRF
 
@@ -59,8 +68,10 @@ O cookie `SameSite=Lax` é a primeira camada; a validação de origem é a camad
 | --- | --- | --- | --- |
 | `GET` | `/healthz` | Público | Prontidão do processo (sem banco) |
 | `GET` | `/api/health` | Público | Saúde da API e do banco |
-| `GET` | `/api/setup?token=...` | Token de setup | Bootstrap operacional: QR Code e segredo TOTP |
-| `POST` | `/api/auth/login` | Público | Login com senha + TOTP |
+| `GET` | `/api/setup?token=...` | Token de setup | Bootstrap operacional: QR Codes e segredos TOTP individuais |
+| `POST` | `/api/auth/login` | Público | Etapa 1: valida e-mail + senha e cria o desafio de MFA |
+| `POST` | `/api/auth/login/totp` | Público + desafio | Etapa 2: valida TOTP/recovery e cria a sessão |
+| `POST` | `/api/auth/enroll/verify` | Público + desafio | Confirma o enrolment e devolve recovery codes |
 | `POST` | `/api/auth/logout` | Público | Encerra a sessão |
 | `GET` | `/api/auth/session` | Público | Usuário da sessão atual ou `null` |
 | `GET` | `/api/config` | Público | Modo da aplicação e configuração visível |
@@ -109,10 +120,61 @@ Consulta o banco e retorna o horário do servidor.
 
 ### `POST /api/auth/login`
 
+Etapa 1. Valida e-mail e senha, mas **não cria sessão**.
+
 ```json
 {
   "email": "seu.email@example.com",
-  "password": "SUA_SENHA",
+  "password": "SUA_SENHA"
+}
+```
+
+Resposta quando o TOTP já está configurado:
+
+```json
+{
+  "status": "totp_required",
+  "email": "seu.email@example.com",
+  "challengeExpiresAt": "2026-12-11T12:05:00.000Z"
+}
+```
+
+Resposta quando a conta ainda não tem TOTP (enrolment):
+
+```json
+{
+  "status": "enrollment_required",
+  "email": "seu.email@example.com",
+  "issuer": "MJ IAM Guard",
+  "challengeExpiresAt": "2026-12-11T12:05:00.000Z",
+  "enrollment": {
+    "secret": "BASE32SECRET",
+    "uri": "otpauth://totp/...",
+    "qrDataUrl": "data:image/png;base64,..."
+  }
+}
+```
+
+Erros de credencial são genéricos (`INVALID_CREDENTIALS`) para não revelar se o e-mail existe.
+
+### `POST /api/auth/login/totp`
+
+Etapa 2. Envie o cookie `mj_mfa` recebido na etapa 1.
+
+```json
+{
+  "token": "123456"
+}
+```
+
+Também aceita um código de recuperação no formato `XXXX-XXXX`. Em caso de sucesso, retorna o usuário, o método (`TOTP` ou `RECOVERY_CODE`) e grava o cookie de sessão `mj_sid`. O evento `AUTH_LOGIN` é registrado na auditoria. O desafio tem no máximo 5 tentativas e expira em 5 minutos.
+
+### `POST /api/auth/enroll/verify`
+
+Conclui o enrolment iniciado pela etapa 1. Envie o cookie `mj_mfa` e o primeiro código gerado pelo autenticador.
+
+```json
+{
   "token": "123456"
 }
 ```
@@ -121,19 +183,12 @@ Resposta:
 
 ```json
 {
-  "user": {
-    "id": "00000000-0000-0000-0000-000000000000",
-    "name": "Nome do Usuário",
-    "email": "seu.email@example.com",
-    "role": "APPROVER",
-    "roleLabel": "Gerente Aprovador",
-    "title": "Gerente de TI",
-    "totpEnabled": true
-  }
+  "user": { "id": "...", "name": "...", "totpEnabled": true },
+  "recoveryCodes": ["ABCD-EFGH", "..."]
 }
 ```
 
-Erros de credencial são genéricos (`INVALID_CREDENTIALS`) para não revelar se o e-mail existe. O login também registra `AUTH_LOGIN` na auditoria.
+Os códigos de recuperação são exibidos **uma única vez**; o banco guarda apenas o hash SHA-256 de cada um. O evento `AUTH_TOTP_ENROLLED` é auditado.
 
 ### `POST /api/auth/logout`
 
@@ -411,8 +466,11 @@ Retorna `text/csv; charset=utf-8` com BOM, em anexo. Colunas: `ID`, `DataHoraUTC
 | `VALIDATION` | 400 | Corpo inválido segundo o schema Zod |
 | `CONTRACT_END` | 400 | Data de contrato ausente, inválida ou passada |
 | `INVALID_REFERENCE` | 400 | Fornecedor, sistema ou proprietário inexistente |
-| `INVALID_LOGIN` | 400 | Corpo de login incompleto |
-| `INVALID_CREDENTIALS` | 401 | E-mail, senha ou TOTP inválidos |
+| `INVALID_LOGIN` | 400 | Corpo da etapa 1 incompleto |
+| `INVALID_CREDENTIALS` | 401 | E-mail ou senha inválidos |
+| `INVALID_MFA` | 401 | TOTP ou código de recuperação inválido/expirado |
+| `MFA_CHALLENGE_EXPIRED` | 401 | Desafio ausente ou expirado; refaça a etapa 1 |
+| `MFA_TOO_MANY_ATTEMPTS` | 429 | Limite de 5 tentativas do desafio excedido |
 | `UNAUTHENTICATED` | 401 | Sessão ausente, expirada ou revogada |
 | `FORBIDDEN` | 403 | Papel sem permissão para a operação |
 | `SOD_VIOLATION` | 403 | Conflito de segregação de funções |

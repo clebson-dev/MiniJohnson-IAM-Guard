@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.2</span>
+      <span class="doc-version">MVP v2.1.0</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -127,7 +127,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>7 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 10 de dezembro de 2026</span>
+            <span>Atualizado em 11 de dezembro de 2026</span>
           </div>
         </header>
 
@@ -228,6 +228,12 @@
 <td align="center">Não</td>
 <td><code>MiniJohnson IAM Guard</code></td>
 <td>Nome exibido no autenticador</td>
+</tr>
+<tr>
+<td><code>MFA_CHALLENGE_MINUTES</code></td>
+<td align="center">Não</td>
+<td><code>5</code></td>
+<td>Validade do desafio entre senha e TOTP</td>
 </tr>
 <tr>
 <td><code>DEMO_HINTS</code></td>
@@ -362,7 +368,7 @@ docker compose up -d app
 <ol start="5">
 <li>Valide:<ul>
 <li><code>/healthz</code>;</li>
-<li>login com MFA;</li>
+<li>login em duas etapas com TOTP individual;</li>
 <li>uma página de docs e o simulador;</li>
 <li><code>GET /api/audit/verify</code>;</li>
 <li>uma operação de leitura e uma de escrita em ambiente de teste.</li>
@@ -474,8 +480,8 @@ find /backups -mtime +14 -delete
 </tr>
 <tr>
 <td>TOTP inválido</td>
-<td>relógio do celular, segredo</td>
-<td>Sincronize o relógio; reconfigura o autenticador</td>
+<td>relógio do celular, segredo individual</td>
+<td>Sincronize o relógio; use recovery code ou reenrole a conta</td>
 </tr>
 <tr>
 <td>Banco unhealthy</td>
@@ -539,7 +545,8 @@ docker compose logs -f backup
 <li><input disabled="" type="checkbox"> App atrás de HTTPS, com HSTS e CSP.</li>
 <li><input disabled="" type="checkbox"> Porta do app restrita; banco sem porta pública.</li>
 <li><input disabled="" type="checkbox"> <code>/healthz</code> saudável.</li>
-<li><input disabled="" type="checkbox"> Login com TOTP validado.</li>
+<li><input disabled="" type="checkbox"> Login em duas etapas com TOTP individual validado.</li>
+<li><input disabled="" type="checkbox"> Enrolment e códigos de recuperação testados em uma conta de teste.</li>
 <li><input disabled="" type="checkbox"> Portal <code>/docs/</code> validado.</li>
 <li><input disabled="" type="checkbox"> Simulador <code>/simulator/</code> validado, sem chamadas à API.</li>
 <li><input disabled="" type="checkbox"> Hash chain verificada.</li>
@@ -593,7 +600,7 @@ docker compose logs -f backup
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.2</span>
+        <span>Documentação pública do MVP v2.1.0</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

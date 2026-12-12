@@ -33,7 +33,7 @@ async function request(path, options = {}) {
     data = await response.text().catch(() => '');
   }
 
-  if (response.status === 401 && !path.endsWith('/auth/login')) {
+  if (response.status === 401 && !path.startsWith('/api/auth/')) {
     redirectToLogin();
     throw new ApiError('Sessão expirada.', 401, 'UNAUTHENTICATED');
   }

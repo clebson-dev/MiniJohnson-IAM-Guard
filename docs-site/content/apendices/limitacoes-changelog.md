@@ -5,7 +5,7 @@ Esta página separa o que é real, o que é simulado e o que fica para a próxim
 ## O que é real
 
 - Backend Fastify com rotas, validação Zod, transações e PostgreSQL 16.
-- Login com Argon2id, TOTP, sessões persistidas e cookie `HttpOnly`.
+- Login em duas etapas com Argon2id, TOTP individual, códigos de recuperação, sessões persistidas e cookie `HttpOnly`.
 - RBAC, segregação de funções, ownership e dupla aprovação para privilégio.
 - Solicitações, aprovações, provisionamento, TTL e campanha persistidos.
 - Motor ABAC executado e persistido no servidor.
@@ -33,43 +33,41 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 
 ### Identidade e acesso
 
-1. **TOTP compartilhado na demonstração.** Todos os perfis usam o mesmo segredo. Em produção real, cada usuário precisa de segredo e enrolment individuais.
-2. **Sem SSO/SAML/OIDC.** O login é local.
-3. **Papel `THIRD_PARTY` não usado.** Existe no schema, mas não no fluxo.
-4. **Criação de NHI pelo portal não existe.** A NHI da seed é o exemplo; o provisionamento cria identidades humanas.
-5. **Detecção textual de privilégio.** Depende de palavras como `admin`, `root`, `global`, `privilegiad` e `superuser`.
-6. **Redução de permissão por regras textuais.** Não há catálogo real de entitlements.
+1. **Sem SSO/SAML/OIDC.** O login é local, com TOTP individual.
+2. **Papel `THIRD_PARTY` não usado.** Existe no schema, mas não no fluxo.
+3. **Criação de NHI pelo portal não existe.** A NHI da seed é o exemplo; o provisionamento cria identidades humanas.
+4. **Detecção textual de privilégio.** Depende de palavras como `admin`, `root`, `global`, `privilegiad` e `superuser`.
+5. **Redução de permissão por regras textuais.** Não há catálogo real de entitlements.
 
 ### Processo
 
-7. **Status `Aprovada` e `Cancelada` não são usados.** A solicitação permanece `Pendente` enquanto aguarda CISO.
-8. **Triagem não aplica efeito operacional.** Ela grava decisão e evidência; status, permissão e TTL dependem das decisões formais e dos jobs.
-9. **Não há cancelamento de solicitação pela interface.**
-10. **Não há delegação de aprovação.** O `ADMIN` atua como contingência.
-11. **Não há notificações reais.** D+5 é um marco operacional; não há e-mail, Teams ou Jira real.
-12. **Não há reavaliação XAI em tempo real.** A recomendação é persistida e atualizada por eventos.
+6. **Status `Aprovada` e `Cancelada` não são usados.** A solicitação permanece `Pendente` enquanto aguarda CISO.
+7. **Triagem não aplica efeito operacional.** Ela grava decisão e evidência; status, permissão e TTL dependem das decisões formais e dos jobs.
+8. **Não há cancelamento de solicitação pela interface.**
+9. **Não há delegação de aprovação.** O `ADMIN` atua como contingência.
+10. **Não há notificações reais.** D+5 é um marco operacional; não há e-mail, Teams ou Jira real.
+11. **Não há reavaliação XAI em tempo real.** A recomendação é persistida e atualizada por eventos.
 
 ### Dados e auditoria
 
-13. **WORM externo não existe.** A trilha é append-only no banco, com trigger e hash chain.
-14. **Sem timestamp autoritativo de terceiro.**
-15. **Sem SIEM.** Não há envio contínuo de eventos.
-16. **Backup local de 14 dias.** Não há cópia off-site no MVP.
-17. **Sessões não têm poda agendada.** A função existe, mas não está no cron.
-18. **Sem retenção formal de dados.** Uso com dados reais exige política de retenção e LGPD.
-19. **CSV não é assinado digitalmente.**
+12. **WORM externo não existe.** A trilha é append-only no banco, com trigger e hash chain.
+13. **Sem timestamp autoritativo de terceiro.**
+14. **Sem SIEM.** Não há envio contínuo de eventos.
+15. **Backup local de 14 dias.** Não há cópia off-site no MVP.
+16. **Sem retenção formal de dados.** Uso com dados reais exige política de retenção e LGPD.
+17. **CSV não é assinado digitalmente.**
 
 ### Operação e segurança
 
-20. **Sem HA, réplica ou failover.** Um host, um banco.
-21. **Sem CI/CD nem imagem versionada por tag.**
-22. **Sem pentest formal.**
-23. **Sem MFA resistente a phishing (FIDO2).**
-24. **Sem CAPTCHA ou bloqueio geográfico.**
-25. **Sem catálogo de integrações reais.**
-26. **Sem observabilidade dedicada.** Logs do Docker e `/healthz`.
-27. **Sem testes de carga.**
-28. **Sem acessibilidade certificada.** Há skip link, foco, contraste e responsividade, mas não uma auditoria WCAG formal.
+18. **Sem HA, réplica ou failover.** Um host, um banco.
+19. **Sem CI/CD nem imagem versionada por tag.**
+20. **Sem pentest formal.**
+21. **Sem MFA resistente a phishing (FIDO2).**
+22. **Sem CAPTCHA ou bloqueio geográfico.**
+23. **Sem catálogo de integrações reais.**
+24. **Sem observabilidade dedicada.** Logs do Docker e `/healthz`.
+25. **Sem testes de carga.**
+26. **Sem acessibilidade certificada.** Há skip link, foco, contraste e responsividade, mas não uma auditoria WCAG formal.
 
 ## O que o produto não é
 
@@ -85,10 +83,10 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 ### Identidade e acesso
 
 - SSO/SAML/OIDC com MFA individual.
-- Enrolment e recovery de TOTP por usuário.
 - FIDO2/WebAuthn.
+- Painel administrativo na SPA: usuários, NHI, contratos, conectores, cofre, jobs e branding.
+- Criação, rotação e revogação de NHI com proprietário humano responsável.
 - Catálogo real de entitlements.
-- Criação e rotação de NHI.
 - Delegação e ausência de aprovadores.
 
 ### Integrações
@@ -126,6 +124,16 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - Auditoria de acessibilidade WCAG.
 
 ## Changelog
+
+### v2.1.0 — dezembro/2026 (TOTP individual e login em duas etapas)
+
+- Login em duas etapas: e-mail + senha, depois TOTP individual. A sessão só é criada após os dois fatores.
+- Cada usuário tem segredo TOTP próprio, cifrado com AES-256-GCM; a seed gera um segredo por conta.
+- Enrolment pelo próprio login, com QR Code, confirmação e **códigos de recuperação** exibidos uma única vez.
+- Desafio de MFA com cookie `HttpOnly`, validade de 5 minutos, limite de 5 tentativas e poda agendada.
+- Novos eventos de auditoria: `AUTH_TOTP_ENROLLED` e login por código de recuperação.
+- `/setup.html` agora mostra os QR Codes e segredos individuais de todas as contas.
+- Schema `2026.12.2`: colunas de enrolment/recovery em `users` e tabela `auth_challenges`.
 
 ### v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)
 
@@ -169,7 +177,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - **Minor** — nova funcionalidade compatível.
 - **Patch** — correção, documentação ou ajuste interno.
 
-A versão atual do app é `2.0.2`; o schema é `2026.12.1`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
+A versão atual do app é `2.1.0`; o schema é `2026.12.2`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
 
 ## Próximas leituras
 

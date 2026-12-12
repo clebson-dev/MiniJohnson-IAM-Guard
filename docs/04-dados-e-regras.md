@@ -10,6 +10,7 @@ Entidades principais:
 
 ```text
 users ──┬── sessions
+        ├── auth_challenges
         ├── requests ── approvals
         ├── identities ── abac_evaluations
         └── audit_log
@@ -30,7 +31,10 @@ campaigns ───────────── identities
 | `password_hash` | Argon2id |
 | `role` | `ADMIN`, `SPONSOR`, `THIRD_PARTY`, `IAM_ANALYST`, `APPROVER`, `AUDITOR` ou `CISO` |
 | `title` | Cargo exibido no log |
-| `totp_secret` | Segredo TOTP criptografado (AES-256-GCM) |
+| `totp_secret` | Segredo TOTP individual criptografado (AES-256-GCM) |
+| `totp_pending_secret` | Segredo temporário do enrolment |
+| `totp_enrolled_at` | Data do enrolment do TOTP |
+| `recovery_codes` | Hashes SHA-256 dos códigos de recuperação |
 | `totp_enabled` | Exige segundo fator no login |
 | `disabled` | Bloqueia login e remove do estado |
 
@@ -44,16 +48,27 @@ campaigns ───────────── identities
 | `revoked_at` | Logout/exclusão lógica |
 | `ip`, `user_agent` | Contexto da sessão |
 
-### 2.3 `vendors` e `contracts`
+### 2.3 `auth_challenges`
+
+| Campo | Uso |
+| --- | --- |
+| `token_hash` | SHA-256 do token opaco do cookie `mj_mfa` |
+| `user_id` | Usuário que validou a senha |
+| `purpose` | `LOGIN` (TOTP) ou `ENROLL` (primeiro acesso) |
+| `attempts` | Tentativas de código; máximo 5 |
+| `expires_at` | Validade de 5 minutos (`MFA_CHALLENGE_MINUTES`) |
+| `ip`, `user_agent` | Contexto do desafio |
+
+### 2.4 `vendors` e `contracts`
 
 - `vendors`: fornecedor e tipo de terceiro.
 - `contracts`: código, início, fim e status (`Ativo`, `Encerrado`, `Suspenso`).
 
-### 2.4 `systems`
+### 2.5 `systems`
 
 Sistema acessado, criticidade (`Baixa` a `Crítica`) e proprietário interno.
 
-### 2.5 `campaigns`
+### 2.6 `campaigns`
 
 | Campo | Valor na seed |
 | --- | --- |
@@ -66,7 +81,7 @@ Sistema acessado, criticidade (`Baixa` a `Crítica`) e proprietário interno.
 | `d7_on` | 11/12/2026 |
 | `status` | `Em andamento` |
 
-### 2.6 `identities`
+### 2.7 `identities`
 
 | Campo | Uso |
 | --- | --- |
@@ -87,7 +102,7 @@ Sistema acessado, criticidade (`Baixa` a `Crítica`) e proprietário interno.
 | `valid_from`, `valid_until` | Janela de TTL |
 | `campaign_id` | Campanha |
 
-### 2.7 `requests` e `approvals`
+### 2.8 `requests` e `approvals`
 
 - `requests`: ticket único, solicitante, identidade, fornecedor, sistema, tipo,
   permissão, justificativa, fim de contrato, proprietário, flag `privileged`,
@@ -96,12 +111,12 @@ Sistema acessado, criticidade (`Baixa` a `Crítica`) e proprietário interno.
 - `approvals`: estágio (`OWNER` ou `CISO`), decisão (`Aprovado` ou `Rejeitado`),
   justificativa, aprovador e timestamp.
 
-### 2.8 `abac_evaluations`
+### 2.9 `abac_evaluations`
 
 Guarda os quatro atributos avaliados, a decisão (`PERMITIDO`, `NEGADO`,
 `DESAFIO_MFA`, `RESTRITO`), o motivo, o ator e o timestamp.
 
-### 2.9 `audit_log`
+### 2.10 `audit_log`
 
 | Campo | Uso |
 | --- | --- |
@@ -117,7 +132,7 @@ Guarda os quatro atributos avaliados, a decisão (`PERMITIDO`, `NEGADO`,
 
 Um trigger bloqueia `UPDATE` e `DELETE` na tabela.
 
-### 2.10 `app_meta`
+### 2.11 `app_meta`
 
 Metadados de execução, versão do seed e data da última carga.
 
@@ -136,7 +151,7 @@ Metadados de execução, versão do seed e data da última carga.
 | Helena Souza | `helena.souza@minijohnson.local` | AUDITOR |
 | Rafael Mendes | `rafael.mendes@minijohnson.local` | IAM_ANALYST |
 
-Todos usam a senha de demonstração e o mesmo segredo TOTP.
+Todos usam a senha de demonstração, mas cada conta tem um **segredo TOTP individual** gerado pela seed. O enrolment pelo login também gera códigos de recuperação de uso único.
 
 ### 3.2 Fornecedores (4) e tipos de terceiros (3)
 

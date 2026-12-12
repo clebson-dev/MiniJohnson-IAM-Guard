@@ -1,13 +1,61 @@
 import 'dotenv/config';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { authenticator } from 'otplib';
 
 const BASE = process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3000';
 const PASSWORD = process.env.DEMO_PASSWORD || 'MiniJohnson#2026';
-const TOTP_SECRET = process.env.DEMO_TOTP_SECRET || 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
+const LEGACY_TOTP_SECRET = process.env.DEMO_TOTP_SECRET || '';
 
 const results = [];
 let failures = 0;
+let totpSecrets = null;
+
+function cookieHeader(response) {
+  return (response.headers.getSetCookie?.() ?? [])
+    .map((value) => value.split(';')[0])
+    .filter((value) => value && !value.endsWith('='))
+    .join('; ');
+}
+
+async function loadTotpSecrets() {
+  if (totpSecrets) return totpSecrets;
+
+  if (process.env.SMOKE_TOTP_SECRETS) {
+    totpSecrets = JSON.parse(process.env.SMOKE_TOTP_SECRETS);
+    return totpSecrets;
+  }
+
+  if (process.env.SETUP_TOKEN) {
+    const response = await fetch(
+      `${BASE}/api/setup?token=${encodeURIComponent(process.env.SETUP_TOKEN)}`,
+    );
+    if (response.ok) {
+      const data = await response.json();
+      totpSecrets = Object.fromEntries(data.accounts.map((account) => [account.email, account.secret]));
+      return totpSecrets;
+    }
+  }
+
+  try {
+    const file = path.resolve(process.cwd(), 'demo', 'setup.json');
+    const data = JSON.parse(await readFile(file, 'utf8'));
+    totpSecrets = Object.fromEntries(
+      (data.accounts || []).map((account) => [account.email, account.totpSecret]),
+    );
+    return totpSecrets;
+  } catch {
+    // Sem arquivo local: usa o fallback legado, se existir.
+  }
+
+  totpSecrets = {};
+  return totpSecrets;
+}
+
+function totpSecretFor(email) {
+  return totpSecrets?.[email] || LEGACY_TOTP_SECRET;
+}
 
 function ok(label, extra = '') {
   results.push(`  ✓ ${label}${extra ? ` — ${extra}` : ''}`);
@@ -38,18 +86,43 @@ class Session {
   }
 
   async login() {
-    const token = authenticator.generate(TOTP_SECRET);
-    const response = await fetch(`${BASE}/api/auth/login`, {
+    const secret = totpSecretFor(this.email);
+    if (!secret) {
+      throw new Error(
+        `segredo TOTP não encontrado para ${this.email}; rode a seed ou defina SETUP_TOKEN/SMOKE_TOTP_SECRETS`,
+      );
+    }
+
+    const start = await fetch(`${BASE}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: BASE },
-      body: JSON.stringify({ email: this.email, password: PASSWORD, token }),
+      body: JSON.stringify({ email: this.email, password: PASSWORD }),
     });
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(`login ${this.email}: ${response.status} ${data.error}`);
+    const startData = await start.json();
+    if (!start.ok) {
+      throw new Error(`login ${this.email}: ${start.status} ${startData.error}`);
     }
-    const cookies = response.headers.getSetCookie?.() ?? [];
-    this.cookie = cookies.map((value) => value.split(';')[0]).join('; ');
+    if (startData.status === 'enrollment_required') {
+      throw new Error(`login ${this.email}: conta exige enrolment de TOTP`);
+    }
+
+    const challengeCookie = cookieHeader(start);
+    const token = authenticator.generate(secret);
+    const verify = await fetch(`${BASE}/api/auth/login/totp`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: BASE,
+        Cookie: challengeCookie,
+      },
+      body: JSON.stringify({ token }),
+    });
+    const data = await verify.json();
+    if (!verify.ok) {
+      throw new Error(`login ${this.email}: ${verify.status} ${data.error}`);
+    }
+
+    this.cookie = cookieHeader(verify);
     this.user = data.user;
     return data.user;
   }
@@ -107,7 +180,8 @@ await step('healthcheck', async () => {
   assert.equal(data.ok, true);
 });
 
-await step('login dos 5 perfis com TOTP', async () => {
+await step('login dos 5 perfis com TOTP individual', async () => {
+  await loadTotpSecrets();
   for (const session of [admin, sponsor, approver, ciso, auditor]) await session.login();
   return `${admin.user.role}, ${sponsor.user.role}, ${approver.user.role}, ${ciso.user.role}, ${auditor.user.role}`;
 });
@@ -228,7 +302,7 @@ await step('APPROVER não decide identidade de outro proprietário', async () =>
 });
 
 await step('decisão Reduzir altera a permissão e o estado', async () => {
-  const result = await approver.post('/api/identities/ID-002/decision', {
+  const result = await ciso.post('/api/identities/ID-002/decision', {
     action: 'Reduzir',
     deadline: '90 dias (smoke)',
     justification: 'Uso apenas em QA; remover privilégio administrativo de produção.',

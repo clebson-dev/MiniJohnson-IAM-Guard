@@ -3,12 +3,26 @@ import { api } from './services/api.js';
 const nextParam = new URLSearchParams(window.location.search).get('next');
 const next = nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/';
 
-const form = document.getElementById('login-form');
 const errorBox = document.getElementById('login-error');
-const submit = document.getElementById('login-submit');
+const credentialsForm = document.getElementById('credentials-form');
+const mfaForm = document.getElementById('mfa-form');
+const enrollForm = document.getElementById('enroll-form');
+const recoveryPanel = document.getElementById('recovery-panel');
+
 const emailInput = document.getElementById('login-email');
 const passwordInput = document.getElementById('login-password');
-const tokenInput = document.getElementById('login-token');
+const mfaInput = document.getElementById('login-token');
+const enrollInput = document.getElementById('enroll-token');
+
+const submitButton = document.getElementById('login-submit');
+const verifyButton = document.getElementById('login-verify');
+const enrollButton = document.getElementById('enroll-verify');
+
+const mfaLabel = document.getElementById('mfa-label');
+const mfaHint = document.getElementById('mfa-hint');
+const recoveryToggle = document.getElementById('recovery-toggle');
+
+let recoveryMode = false;
 
 function refreshIcons() {
   if (typeof window.lucide?.createIcons === 'function') window.lucide.createIcons();
@@ -22,6 +36,64 @@ function showError(message) {
 
 function hideError() {
   errorBox?.classList.add('hidden');
+}
+
+function setStep(step) {
+  credentialsForm?.classList.toggle('hidden', step !== 'credentials');
+  mfaForm?.classList.toggle('hidden', step !== 'mfa');
+  enrollForm?.classList.toggle('hidden', step !== 'enroll');
+  recoveryPanel?.classList.toggle('hidden', step !== 'recovery');
+  hideError();
+  if (step === 'mfa') mfaInput?.focus();
+  if (step === 'enroll') enrollInput?.focus();
+}
+
+function setBusy(button, busy, label, icon) {
+  if (!button) return;
+  button.disabled = busy;
+  button.innerHTML = busy
+    ? '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Validando...</span>'
+    : `<i data-lucide="${icon}" class="w-4 h-4"></i><span>${label}</span>`;
+  refreshIcons();
+}
+
+function setRecoveryMode(enabled) {
+  recoveryMode = enabled;
+  if (!mfaInput || !mfaLabel || !mfaHint || !recoveryToggle) return;
+  mfaInput.value = '';
+  if (enabled) {
+    mfaLabel.textContent = 'Código de recuperação';
+    mfaHint.textContent = 'Informe um dos códigos exibidos no enrolment (formato XXXX-XXXX).';
+    mfaInput.placeholder = 'XXXX-XXXX';
+    mfaInput.maxLength = 9;
+    mfaInput.inputMode = 'text';
+    mfaInput.removeAttribute('pattern');
+    mfaInput.classList.remove('tracking-[0.35em]');
+    recoveryToggle.textContent = 'Usar código TOTP';
+  } else {
+    mfaLabel.textContent = 'Código TOTP (6 dígitos)';
+    mfaHint.textContent = 'Abra o aplicativo autenticador e informe o código atual.';
+    mfaInput.placeholder = '000000';
+    mfaInput.maxLength = 6;
+    mfaInput.inputMode = 'numeric';
+    mfaInput.setAttribute('pattern', '[0-9]{6}');
+    mfaInput.classList.add('tracking-[0.35em]');
+    recoveryToggle.textContent = 'Usar código de recuperação';
+  }
+  mfaInput.focus();
+}
+
+function renderRecoveryCodes(codes) {
+  const list = document.getElementById('recovery-codes');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const code of codes) {
+    const item = document.createElement('li');
+    item.className = 'login-recovery-code';
+    item.textContent = code;
+    list.appendChild(item);
+  }
+  document.getElementById('recovery-continue')?.setAttribute('href', next);
 }
 
 async function redirectIfAuthenticated() {
@@ -79,32 +151,117 @@ document.getElementById('toggle-password')?.addEventListener('click', () => {
   refreshIcons();
 });
 
-form?.addEventListener('submit', async (event) => {
+credentialsForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   hideError();
 
-  submit.disabled = true;
-  submit.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Validando MFA...</span>';
-  refreshIcons();
-
+  setBusy(submitButton, true, 'Continuar', 'log-in');
   try {
-    await api.post('/api/auth/login', {
+    const data = await api.post('/api/auth/login', {
       email: emailInput.value.trim(),
       password: passwordInput.value,
-      token: tokenInput.value.trim(),
     });
-    window.location.replace(next);
+
+    const email = data.email || emailInput.value.trim();
+    if (data.status === 'enrollment_required') {
+      document.getElementById('enroll-email').textContent = email;
+      document.getElementById('enroll-qr').src = data.enrollment.qrDataUrl;
+      document.getElementById('enroll-secret').textContent = data.enrollment.secret;
+      document.getElementById('enroll-token').value = '';
+      setStep('enroll');
+    } else {
+      document.getElementById('mfa-email').textContent = email;
+      setRecoveryMode(false);
+      setStep('mfa');
+    }
   } catch (error) {
     showError(
-      error.status === 401
-        ? 'Credenciais inválidas ou código TOTP expirado. Verifique o horário do autenticador.'
-        : error.message,
+      error.status === 401 ? 'E-mail ou senha inválidos.' : error.message,
     );
-    tokenInput.value = '';
-    tokenInput.focus();
-    submit.disabled = false;
-    submit.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Entrar com MFA</span>';
-    refreshIcons();
+    passwordInput.focus();
+    passwordInput.select();
+  } finally {
+    setBusy(submitButton, false, 'Continuar', 'log-in');
+  }
+});
+
+mfaForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  hideError();
+
+  setBusy(verifyButton, true, 'Entrar com MFA', 'shield-check');
+  try {
+    await api.post('/api/auth/login/totp', { token: mfaInput.value.trim() });
+    window.location.replace(next);
+  } catch (error) {
+    if (
+      error.code === 'MFA_CHALLENGE_EXPIRED' ||
+      error.code === 'ENROLLMENT_REQUIRED' ||
+      error.code === 'MFA_TOO_MANY_ATTEMPTS'
+    ) {
+      setStep('credentials');
+      showError(error.message);
+      passwordInput.focus();
+    } else {
+      showError(
+        error.status === 401
+          ? 'Código inválido ou expirado. Gere um novo código e tente novamente.'
+          : error.message,
+      );
+      mfaInput.value = '';
+      mfaInput.focus();
+    }
+  } finally {
+    setBusy(verifyButton, false, 'Entrar com MFA', 'shield-check');
+  }
+});
+
+enrollForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  hideError();
+
+  setBusy(enrollButton, true, 'Ativar MFA', 'shield-check');
+  try {
+    const data = await api.post('/api/auth/enroll/verify', { token: enrollInput.value.trim() });
+    renderRecoveryCodes(data.recoveryCodes || []);
+    setStep('recovery');
+  } catch (error) {
+    if (error.code === 'MFA_CHALLENGE_EXPIRED' || error.code === 'MFA_TOO_MANY_ATTEMPTS') {
+      setStep('credentials');
+      showError(error.message);
+      passwordInput.focus();
+    } else {
+      showError(error.message);
+      enrollInput.value = '';
+      enrollInput.focus();
+    }
+  } finally {
+    setBusy(enrollButton, false, 'Ativar MFA', 'shield-check');
+  }
+});
+
+recoveryToggle?.addEventListener('click', () => {
+  setRecoveryMode(!recoveryMode);
+});
+
+document.getElementById('login-back')?.addEventListener('click', () => {
+  setStep('credentials');
+  passwordInput.focus();
+});
+
+document.getElementById('enroll-back')?.addEventListener('click', () => {
+  setStep('credentials');
+  passwordInput.focus();
+});
+
+document.getElementById('copy-enroll-secret')?.addEventListener('click', async () => {
+  const secret = document.getElementById('enroll-secret')?.textContent ?? '';
+  try {
+    await navigator.clipboard.writeText(secret);
+    const button = document.getElementById('copy-enroll-secret');
+    if (button) button.textContent = 'Copiado!';
+  } catch {
+    // Clipboard pode ser bloqueado; o segredo continua visível.
   }
 });
 

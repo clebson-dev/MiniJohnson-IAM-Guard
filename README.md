@@ -27,12 +27,14 @@ sessões, auditoria persistida e deploy em produção.
 | Item | Valor |
 | --- | --- |
 | Senha de todos os usuários | `MiniJohnson#2026` |
-| Segredo TOTP compartilhado | `JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP` |
+| Segredo TOTP | Individual por usuário, gerado pela seed |
 | QR Code / configuração do autenticador | `/setup.html?token=<SETUP_TOKEN>` |
 
-O `SETUP_TOKEN` fica no `.env` do servidor e não deve ser divulgado. O segredo
-TOTP é compartilhado apenas para a demonstração; em uso real, cada usuário deve
-ter um segredo próprio.
+O `SETUP_TOKEN` fica no `.env` do servidor e não deve ser divulgado. A página de
+setup mostra um QR Code e o segredo individual de cada conta. O login acontece
+em duas etapas: primeiro e-mail e senha; depois o código de 6 dígitos do
+autenticador daquela conta. No primeiro acesso sem TOTP configurado, a própria
+tela de login conduz o enrolment e exibe os códigos de recuperação uma única vez.
 
 | Usuário | E-mail | Papel | Uso |
 | --- | --- | --- | --- |
@@ -49,8 +51,9 @@ ter um segredo próprio.
 
 - Cinco abas funcionais: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC,
   Campanha e Auditoria & Exceções.
-- Login local com senha Argon2id, TOTP de 6 dígitos, sessão em banco e cookie
-  `HttpOnly`, `SameSite=Lax` e `Secure` atrás de HTTPS.
+- Login local em duas etapas: e-mail + senha Argon2id e, depois, TOTP individual
+  de 6 dígitos; sessão em banco e cookie `HttpOnly`, `SameSite=Lax` e `Secure`
+  atrás de HTTPS. Enrolment individual com códigos de recuperação.
 - PostgreSQL 16 com migrações idempotentes e seed de demonstração.
 - Solicitações de acesso com ticket Jira (dry-run), aprovação do proprietário e
   aprovação adicional do CISO para acesso privilegiado.
@@ -189,7 +192,7 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 ├── tailwind.simulator.config.js
 ├── public/
 │   ├── index.html              # Shell da aplicação autenticada
-│   ├── login.html              # Login com senha + TOTP
+│   ├── login.html              # Login em duas etapas (senha + TOTP)
 │   ├── setup.html              # QR Code do autenticador (token privado)
 │   ├── 404.html                # Página de erro estática
 │   ├── src/css/                # Tailwind compilado + estilos
@@ -331,7 +334,8 @@ O `APP_ORIGIN` de produção é `https://minijohnsoniamguard.clebson.dev.br` e
   evidência, mas não chamam APIs reais.
 - A trilha de auditoria é append-only no banco e verificável por hash chain, mas
   ainda não é WORM externo/SIEM.
-- O TOTP é compartilhado entre os usuários de demonstração.
+- Cada usuário tem TOTP individual e códigos de recuperação; não há SSO/SAML/OIDC
+  nem MFA resistente a phishing (FIDO2).
 - O simulador é uma demonstração visual estática: não consulta a API, não grava
   dados e não substitui o motor ABAC real do servidor.
 - Backup é local no CT; falta retenção off-site.
@@ -355,7 +359,7 @@ e em [Limitações e changelog](https://minijohnsoniamguard.clebson.dev.br/docs/
 
 - Jira, Entra ID, BeyondTrust PAM e ERP/RH com APIs reais, outbox e retentativa.
 - Exportação contínua da trilha para WORM/SIEM.
-- TOTP individual por usuário e recovery codes.
+- SSO/SAML/OIDC e MFA resistente a phishing (FIDO2).
 
 ## Documentação
 

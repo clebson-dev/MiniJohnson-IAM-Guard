@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import { withTransaction } from './db.js';
 import { appendAudit } from './audit.js';
+import { pruneSessions } from './auth.js';
 import { todayIso } from './utils.js';
 
 const tasks = [];
@@ -116,6 +117,7 @@ export function startJobs(app) {
   schedule('0 6 * * *', 'expiração de TTL', expireIdentities);
   schedule('15 6 * * *', 'varredura de órfãos', scanOrphans);
   schedule('30 6 * * *', 'SLA D+7', enforceSla);
+  schedule('45 6 * * *', 'poda de sessões e desafios', pruneSessions);
   app.log.info('jobs agendados: TTL 06:00, órfãos 06:15, SLA 06:30 (America/Sao_Paulo)');
 }
 

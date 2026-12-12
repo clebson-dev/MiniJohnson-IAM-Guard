@@ -5,6 +5,7 @@ import { pool, withTransaction } from './db.js';
 import { appendAudit } from './audit.js';
 import {
   encryptTotpSecret,
+  generateTotpSecret,
   hashPassword,
   normalizeEmail,
   totpProvisioningUri,
@@ -298,19 +299,22 @@ async function seedDemo() {
   const vendorIds = {};
   const systemIds = {};
   const contractIds = {};
+  const totpAccounts = [];
   const passwordHash = await hashPassword(DEMO_PASSWORD);
-  const totpSecret = config.demoTotpSecret;
 
   await withTransaction(async (db) => {
     if (FORCE) {
       await db.query(`TRUNCATE approvals, requests, abac_evaluations, identities, systems,
-        contracts, vendors, campaigns, sessions, users, audit_log, app_meta RESTART IDENTITY CASCADE`);
+        contracts, vendors, campaigns, sessions, auth_challenges, users, audit_log, app_meta RESTART IDENTITY CASCADE`);
     }
 
     for (const user of USERS) {
+      const totpSecret = generateTotpSecret();
       const result = await db.query(
-        `INSERT INTO users (name, email, password_hash, role, title, totp_secret, totp_enabled)
-         VALUES ($1, $2, $3, $4, $5, $6, true) RETURNING id`,
+        `INSERT INTO users
+           (name, email, password_hash, role, title, totp_secret, totp_enabled, totp_enrolled_at)
+         VALUES ($1, $2, $3, $4, $5, $6, true, now())
+         RETURNING id`,
         [
           user.name,
           normalizeEmail(user.email),
@@ -321,6 +325,14 @@ async function seedDemo() {
         ],
       );
       userIds[user.key] = result.rows[0].id;
+      totpAccounts.push({
+        name: user.name,
+        email: normalizeEmail(user.email),
+        role: user.role,
+        title: user.title,
+        totpSecret,
+        provisioningUri: totpProvisioningUri(normalizeEmail(user.email), totpSecret),
+      });
     }
 
     for (const vendor of VENDORS) {
@@ -537,16 +549,14 @@ async function seedDemo() {
 
     await db.query(
       `INSERT INTO app_meta (key, value) VALUES
-        ('seed_version', '{"version":"2026.12.1"}'::jsonb),
+        ('seed_version', '{"version":"2026.12.2"}'::jsonb),
         ('demo_seed_at', jsonb_build_object('at', now()))
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
     );
   });
 
-  const credentials = USERS.map((user) => ({
-    name: user.name,
-    email: user.email,
-    role: user.role,
+  const credentials = totpAccounts.map((account) => ({
+    ...account,
     password: DEMO_PASSWORD,
   }));
 
@@ -559,10 +569,8 @@ async function seedDemo() {
         JSON.stringify(
           {
             generatedAt: new Date().toISOString(),
-            totpSecret,
-            provisioningUri: totpProvisioningUri(USERS[0].email, totpSecret),
             accounts: credentials,
-            note: 'Segredo TOTP compartilhado apenas para a demonstração. Em produção, cada usuário deve ter segredo próprio.',
+            note: 'Segredos TOTP individuais gerados pela seed de desenvolvimento. Este arquivo não deve ser versionado.',
           },
           null,
           2,
@@ -577,8 +585,8 @@ async function seedDemo() {
   console.log('[seed] concluído.');
   console.log(`[seed] ${USERS.length} usuários, ${IDENTITIES.length} identidades, ${VENDORS.length} fornecedores.`);
   console.log(`[seed] senha de demonstração: ${DEMO_PASSWORD}`);
-  console.log(`[seed] TOTP compartilhado (demo): ${totpSecret}`);
-  console.log(`[seed] URI TOTP: ${totpProvisioningUri(USERS[0].email, totpSecret)}`);
+  console.log(`[seed] TOTP individual gerado para ${totpAccounts.length} usuários.`);
+  console.log('[seed] Use /setup.html?token=<SETUP_TOKEN> para exibir os QR codes individuais.');
 
   await pool.end();
 }
