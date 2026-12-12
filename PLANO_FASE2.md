@@ -107,15 +107,16 @@
    - `public/src/css/styles.css`: variáveis `--brand-primary-color`, `--brand-secondary-color` com fallback J&J
    - `public/src/js/pages/admin-page.js`: formulário de marca no painel ADMIN (salvar/redefinir)
 
-4. **Documentação e repositório** — em andamento
+4. **Documentação e repositório** — concluída
    - Valor padrão de marca atualizado para "MJ IAM Guard" no schema e `TOTP_ISSUER`
+   - Tela de login sem bloco de demonstração (senha/contas) e sem link "Documentação da plataforma"
    - Manter URL do túnel (`minijohnsoniamguard.clebson.dev.br`) como infraestrutura de deploy
 
 ### Critérios de aceitação
 - [x] O nome exibido no cabeçalho e login vem da API/banco, não hardcoded
 - [x] O ADMIN consegue alterar nome/logo/cores e vê refletido na aplicação
 - [x] Valor padrão inicial é "MJ IAM Guard"
-- [ ] Rebuild de produção validado com schema `2026.12.4` e marca "MJ IAM Guard" visível
+- [x] Rebuild de produção validado com schema `2026.12.4` e marca "MJ IAM Guard" visível
 
 ---
 
