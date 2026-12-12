@@ -40,7 +40,7 @@
 
 ### Critérios de aceitação
 - [x] Login funciona em duas etapas visivelmente no navegador (validado localmente e em produção)
-- [ ] Dois usuários diferentes conseguem usar TOTPs diferentes simultaneamente (validado localmente; produção depende do re-seed para gerar segredos individuais)
+- [ ] Dois usuários diferentes conseguem usar TOTPs diferentes simultaneamente (validado localmente; em produção cada conta gera o próprio segredo no primeiro acesso após o re-seed)
 - [x] Sem segredo TOTP compartilhado hardcoded no código ou no `.env` público
 - [x] `npm test` continua passando (20 testes)
 - [x] Deploy em produção com schema `2026.12.2`, seed preservada e smoke de login em duas etapas aprovado
@@ -201,5 +201,5 @@
 
 ## Próximo passo imediato
 
-A Fase 1.5 está em produção com schema `2026.12.3` e sem re-seed destrutivo. O próximo passo é o **re-seed de produção em modo `pending`**, que depende de confirmação explícita do usuário porque apaga os dados atuais e a auditoria acumulada. Após o re-seed, cada conta configura o autenticador no primeiro login ou por link one-time do ADMIN. Em seguida, iniciar a **Fase 2 (rebranding)**.
+A Fase 1.5 está em produção com schema `2026.12.3`. O re-seed destrutivo foi executado em 12/12/2026 com confirmação explícita e backup prévio em `backups/pre-reseed-20261212-050631.sql.gz`; a baseline limpa tem 8 contas pendentes de primeiro-login, 7 identidades, 3 solicitações e 5 eventos de auditoria. Cada conta configura o autenticador no primeiro acesso ou por link one-time do ADMIN. O próximo passo é a **Fase 2 (rebranding: "MJ IAM Guard" com marca customizável)**.
 
