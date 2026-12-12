@@ -11,7 +11,6 @@ import { createMatrixPage } from './pages/matrix-page.js';
 import { createLifecyclePage } from './pages/lifecycle-page.js';
 import { createCampaignPage } from './pages/campaign-page.js';
 import { createAuditPage } from './pages/audit-page.js';
-import { createPresentationPage } from './pages/presentation-page.js';
 
 const appRoot = document.getElementById('app');
 const overlayRoot = document.getElementById('overlay-root');
@@ -50,7 +49,6 @@ const pages = [
   createLifecyclePage({ store }),
   createCampaignPage({ store }),
   createAuditPage({ store }),
-  createPresentationPage(),
 ];
 
 const decisionModal = createDecisionModal({ store });

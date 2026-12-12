@@ -1,6 +1,6 @@
 # Fluxo de Solicitação e Aprovação de Acesso
 
-Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.0.1: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.
+Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.0.2: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.
 
 ## Diagrama do fluxo
 
@@ -41,7 +41,7 @@ flowchart TD
     class AUD auditoria;
 ```
 
-## Pontos de atenção para a banca
+## Pontos de atenção
 
 - **SoD (Segregação de Funções):** o solicitante não aprova a própria solicitação, mesmo sendo `ADMIN`.
 - **Acesso privilegiado:** permissões como `Admin Financeiro + QA` ou `Admin Temporário DB (JIT)` exigem **CISO ou ADMIN** na segunda etapa. Qualquer decisão sobre privilégio (Manter/Reduzir/Revogar) bloqueia `APPROVER` sozinho com `403 CISO_REQUIRED`.

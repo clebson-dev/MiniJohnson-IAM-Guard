@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.1</span>
+      <span class="doc-version">MVP v2.0.2</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.1 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -127,7 +127,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>5 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 09 de dezembro de 2026</span>
+            <span>Atualizado em 11 de dezembro de 2026</span>
           </div>
         </header>
 
@@ -303,7 +303,7 @@
 <h2 id="exportacao-csv" class="anchor-heading"><a class="anchor-link" href="#exportacao-csv" aria-label="Link direto para Exportação CSV">#</a>Exportação CSV</h2>
 <p><code>GET /api/audit/export.csv</code> exporta <strong>todos</strong> os eventos, em ordem crescente, com BOM UTF-8 para abrir corretamente no Excel. As colunas são:</p>
 <p><code>ID</code>, <code>DataHoraUTC</code>, <code>Evento</code>, <code>Identidade</code>, <code>Acao</code>, <code>Ator</code>, <code>Justificativa</code>, <code>Evidencia</code>, <code>HashAnterior</code>, <code>Hash</code>.</p>
-<p>O CSV é a evidência portátil para a banca, auditoria interna ou armazenamento externo. Ele não substitui o banco, mas permite provar a trilha mesmo fora do ambiente.</p>
+<p>O CSV é a evidência portátil para auditoria interna ou armazenamento externo. Ele não substitui o banco, mas permite provar a trilha mesmo fora do ambiente.</p>
 <h2 id="o-que-fica-visivel-na-interface" class="anchor-heading"><a class="anchor-link" href="#o-que-fica-visivel-na-interface" aria-label="Link direto para O que fica visível na interface">#</a>O que fica visível na interface</h2>
 <ul>
 <li>A aba <strong>Auditoria &amp; Exceções</strong> carrega os 400 eventos mais recentes.</li>
@@ -342,7 +342,7 @@
 </tr>
 </tbody></table></div>
 <p>O auditor pode consultar, verificar e exportar, mas não aprovar, recertificar ou alterar o estado. Essa separação é intencional.</p>
-<h2 id="evidencias-por-criterio-da-banca" class="anchor-heading"><a class="anchor-link" href="#evidencias-por-criterio-da-banca" aria-label="Link direto para Evidências por critério da banca">#</a>Evidências por critério da banca</h2>
+<h2 id="evidencias-para-auditoria" class="anchor-heading"><a class="anchor-link" href="#evidencias-para-auditoria" aria-label="Link direto para Evidências para auditoria">#</a>Evidências para auditoria</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -441,7 +441,7 @@
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#modelo-da-trilha">Modelo da trilha</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#como-o-hash-e-calculado">Como o hash é calculado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#verificacao-de-integridade">Verificação de integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#eventos-principais">Eventos principais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exportacao-csv">Exportação CSV</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fica-visivel-na-interface">O que fica visível na interface</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#quem-pode-acessar">Quem pode acessar</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#evidencias-por-criterio-da-banca">Evidências por critério da banca</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#boas-praticas-operacionais">Boas práticas operacionais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes">Limitações</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#modelo-da-trilha">Modelo da trilha</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#como-o-hash-e-calculado">Como o hash é calculado</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#verificacao-de-integridade">Verificação de integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#eventos-principais">Eventos principais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#exportacao-csv">Exportação CSV</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#o-que-fica-visivel-na-interface">O que fica visível na interface</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#quem-pode-acessar">Quem pode acessar</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#evidencias-para-auditoria">Evidências para auditoria</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#boas-praticas-operacionais">Boas práticas operacionais</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limitacoes">Limitações</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -453,7 +453,7 @@
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.1</span>
+        <span>Documentação pública do MVP v2.0.2</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

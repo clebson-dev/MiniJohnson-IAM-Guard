@@ -162,7 +162,7 @@ A Visão Geral e a aba de Campanha usam os dados persistidos para mostrar:
 - órfãos ativos;
 - decisões dentro e fora do prazo.
 
-## Evidências para a banca
+## Evidências para auditoria
 
 | Critério | Evidência |
 | --- | --- |

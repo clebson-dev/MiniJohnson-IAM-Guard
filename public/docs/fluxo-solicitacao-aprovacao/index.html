@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.0.1</span>
+      <span class="doc-version">MVP v2.0.2</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.0.1 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.0.2 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -127,11 +127,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>2 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 10 de dezembro de 2026</span>
+            <span>Atualizado em 11 de dezembro de 2026</span>
           </div>
         </header>
 
-        <div class="doc-prose"><p>Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.0.1: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.</p>
+        <div class="doc-prose"><p>Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.0.2: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.</p>
 <h2 id="diagrama-do-fluxo" class="anchor-heading"><a class="anchor-link" href="#diagrama-do-fluxo" aria-label="Link direto para Diagrama do fluxo">#</a>Diagrama do fluxo</h2>
 <div class="mermaid">flowchart TD
     %% Início
@@ -168,7 +168,7 @@
     class AP1,CISO decisao;
     class AUD auditoria;
 </div>
-<h2 id="pontos-de-atencao-para-a-banca" class="anchor-heading"><a class="anchor-link" href="#pontos-de-atencao-para-a-banca" aria-label="Link direto para Pontos de atenção para a banca">#</a>Pontos de atenção para a banca</h2>
+<h2 id="pontos-de-atencao" class="anchor-heading"><a class="anchor-link" href="#pontos-de-atencao" aria-label="Link direto para Pontos de atenção">#</a>Pontos de atenção</h2>
 <ul>
 <li><strong>SoD (Segregação de Funções):</strong> o solicitante não aprova a própria solicitação, mesmo sendo <code>ADMIN</code>.</li>
 <li><strong>Acesso privilegiado:</strong> permissões como <code>Admin Financeiro + QA</code> ou <code>Admin Temporário DB (JIT)</code> exigem <strong>CISO ou ADMIN</strong> na segunda etapa. Qualquer decisão sobre privilégio (Manter/Reduzir/Revogar) bloqueia <code>APPROVER</code> sozinho com <code>403 CISO_REQUIRED</code>.</li>
@@ -242,7 +242,7 @@
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#diagrama-do-fluxo">Diagrama do fluxo</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#pontos-de-atencao-para-a-banca">Pontos de atenção para a banca</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#rastreabilidade-com-o-codigo">Rastreabilidade com o código</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#links-relacionados">Links relacionados</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#diagrama-do-fluxo">Diagrama do fluxo</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#pontos-de-atencao">Pontos de atenção</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#rastreabilidade-com-o-codigo">Rastreabilidade com o código</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#links-relacionados">Links relacionados</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -254,7 +254,7 @@
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.0.1</span>
+        <span>Documentação pública do MVP v2.0.2</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

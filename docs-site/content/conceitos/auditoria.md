@@ -108,7 +108,7 @@ Cada evento tem um `payload` próprio. Exemplos:
 
 `ID`, `DataHoraUTC`, `Evento`, `Identidade`, `Acao`, `Ator`, `Justificativa`, `Evidencia`, `HashAnterior`, `Hash`.
 
-O CSV é a evidência portátil para a banca, auditoria interna ou armazenamento externo. Ele não substitui o banco, mas permite provar a trilha mesmo fora do ambiente.
+O CSV é a evidência portátil para auditoria interna ou armazenamento externo. Ele não substitui o banco, mas permite provar a trilha mesmo fora do ambiente.
 
 ## O que fica visível na interface
 
@@ -130,7 +130,7 @@ O CSV é a evidência portátil para a banca, auditoria interna ou armazenamento
 
 O auditor pode consultar, verificar e exportar, mas não aprovar, recertificar ou alterar o estado. Essa separação é intencional.
 
-## Evidências por critério da banca
+## Evidências para auditoria
 
 | Critério | Onde provar |
 | --- | --- |

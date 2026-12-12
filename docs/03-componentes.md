@@ -18,7 +18,7 @@
 
 Shell da aplicação autenticada:
 
-- `#app`: cabeçalho + `<main>` com as seis abas.
+- `#app`: cabeçalho + `<main>` com as cinco abas.
 - `#overlay-root`: modais e toast.
 - Carrega `src/js/main.js` como módulo.
 
@@ -209,10 +209,6 @@ Notificação temporária com `role="status"` e `aria-live="polite"`.
 - `#btn-simulate-sla` → suspensão real e auditoria.
 - `#btn-verify-chain` → verifica a hash chain.
 - `#btn-export-csv` → baixa o CSV real da API.
-
-### `pages/presentation-page.js`
-
-Página estática com papéis da banca, perguntas orientadoras e roteiro.
 
 ## 7. Serviços do frontend
 

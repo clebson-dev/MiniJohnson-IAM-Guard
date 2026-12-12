@@ -5,7 +5,7 @@ terceiros, com ABAC, PAM, identidades não-humanas (NHI), agente de triagem
 explicável, aprovações com segregação de funções, auditoria encadeada e
 persistência em PostgreSQL.
 
-O layout e as seis abas do protótipo original foram preservados. O que mudou é
+O layout e as cinco abas do protótipo original foram preservados. O que mudou é
 que agora existe backend real, autenticação local com MFA/TOTP, banco de dados,
 sessões, auditoria persistida e deploy em produção.
 
@@ -34,7 +34,7 @@ O `SETUP_TOKEN` fica no `.env` do servidor e não deve ser divulgado. O segredo
 TOTP é compartilhado apenas para a demonstração; em uso real, cada usuário deve
 ter um segredo próprio.
 
-| Usuário | E-mail | Papel | Uso na banca |
+| Usuário | E-mail | Papel | Uso |
 | --- | --- | --- | --- |
 | Ana Ribeiro | `admin@minijohnson.local` | ADMIN | Administração e visão completa |
 | Clebson Johnson | `clebson@minijohnson.local` | SPONSOR | Abrir solicitações |
@@ -47,8 +47,8 @@ ter um segredo próprio.
 
 ## O que está implementado
 
-- Seis abas preservadas: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC,
-  Campanha, Auditoria & Exceções e Roteiro da Banca.
+- Cinco abas funcionais: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC,
+  Campanha e Auditoria & Exceções.
 - Login local com senha Argon2id, TOTP de 6 dígitos, sessão em banco e cookie
   `HttpOnly`, `SameSite=Lax` e `Secure` atrás de HTTPS.
 - PostgreSQL 16 com migrações idempotentes e seed de demonstração.
@@ -176,8 +176,7 @@ Exemplo de smoke test contra produção:
 $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 ```
 
-> O smoke test **altera o banco**. Depois dele, restaure a seed limpa antes da
-> apresentação.
+> O smoke test **altera o banco**. Depois dele, restaure a seed limpa.
 
 ## Estrutura
 
@@ -201,7 +200,7 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 │   │   ├── services/api.js     # Cliente HTTP e tratamento de 401
 │   │   ├── services/store.js   # Snapshot da API + ações assíncronas
 │   │   ├── components/         # Cabeçalho, cards, gráficos e modais
-│   │   └── pages/              # As seis abas
+│   │   └── pages/              # As cinco abas
 │   ├── simulator/              # Simulador visual estático (HTML/CSS/JS)
 │   ├── docs/                   # Portal de documentação gerado
 │   ├── vendor/                 # Chart.js e Lucide locais
@@ -339,6 +338,25 @@ O `APP_ORIGIN` de produção é `https://minijohnsoniamguard.clebson.dev.br` e
 - A restauração da seed é destrutiva e exige variáveis explícitas; não há botão
   de reset na interface.
 
+## Próxima fase
+
+O roadmap completo está em
+[Desenvolvimento, deploy e operação](./docs/05-desenvolvimento.md#8-limitações-e-próximos-passos)
+e em [Limitações e changelog](https://minijohnsoniamguard.clebson.dev.br/docs/limitacoes-changelog/).
+
+**Prioridades imediatas**
+
+- CI/CD com imagem versionada, testes automáticos e rollback.
+- Backup off-site com teste de restauração e retenção formal.
+- Observabilidade: métricas, traces e alertas.
+- Testes dedicados para ABAC, SoD e hash chain.
+
+**Integrações reais**
+
+- Jira, Entra ID, BeyondTrust PAM e ERP/RH com APIs reais, outbox e retentativa.
+- Exportação contínua da trilha para WORM/SIEM.
+- TOTP individual por usuário e recovery codes.
+
 ## Documentação
 
 - [Portal público de documentação](https://minijohnsoniamguard.clebson.dev.br/docs/)
@@ -348,4 +366,3 @@ O `APP_ORIGIN` de produção é `https://minijohnsoniamguard.clebson.dev.br` e
 - [Componentes e páginas](./docs/03-componentes.md)
 - [Dados e regras de negócio](./docs/04-dados-e-regras.md)
 - [Desenvolvimento, deploy e operação](./docs/05-desenvolvimento.md)
-- [Roteiro operacional da banca](./docs/06-roteiro-banca.md)

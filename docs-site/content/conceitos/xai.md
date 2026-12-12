@@ -14,7 +14,7 @@ O MiniJohnson IAM Guard usa um **agente explicável determinístico** para recom
 | Recomendação sujeita a decisão humana | Ação automática irreversível |
 | Executado no servidor | Cálculo no navegador |
 
-A mesma entrada produz a mesma saída. Isso é intencional: a banca e o auditor precisam conseguir reproduzir a recomendação.
+A mesma entrada produz a mesma saída. Isso é intencional: o auditor e o operador precisam conseguir reproduzir a recomendação.
 
 ## Entradas usadas
 

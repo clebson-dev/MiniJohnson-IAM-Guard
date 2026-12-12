@@ -1086,16 +1086,6 @@ svg {
   font-weight: 600;
 }
 
-.question-card {
-  padding: 14px 16px;
-  border: 1px solid var(--jj-line);
-  border-left: 3px solid var(--jj-red);
-  border-radius: var(--jj-radius);
-  background: var(--jj-surface-2);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
 .ai-note {
   display: flex;
   align-items: flex-start;

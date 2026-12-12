@@ -16,16 +16,15 @@ Sponsors e solicitantes abrem pedidos; gerentes aprovam; o CISO aprova acesso pr
 
 Não. A plataforma é web e funciona no navegador. Você precisa de um aplicativo autenticador TOTP no celular para o segundo fator.
 
-### Quais são as seis abas?
+### Quais são as cinco abas?
 
 1. Visão Geral & Tese
 2. Inventário & Matriz
 3. Ciclo de Vida & ABAC
 4. Campanha de Recertificação
 5. Auditoria & Exceções
-6. Roteiro da Banca
 
-A documentação é um portal separado em `/docs/`, não uma sétima aba.
+A documentação é um portal separado em `/docs/`, não uma sexta aba.
 
 ### O que é o simulador?
 

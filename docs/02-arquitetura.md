@@ -87,7 +87,7 @@ O servidor:
 
 ## 4. Frontend
 
-- `public/index.html` é o shell autenticado com as seis abas e os modais.
+- `public/index.html` é o shell autenticado com as cinco abas e os modais.
 - `public/login.html` e `public/setup.html` são páginas públicas independentes.
 - `main.js` valida a sessão em `/api/auth/session`, busca o snapshot em
   `/api/state` e só então renderiza a aplicação.
@@ -268,7 +268,7 @@ flowchart LR
 | XAI determinístico | Explicável e reproduzível | Não é um modelo de linguagem |
 | Dry-run explícito | Demonstração segura sem credenciais corporativas | Não comprova provisionamento real |
 | Simulador estático | Demonstração visual sem tocar na seed ou na API | Não substitui o motor ABAC real |
-| TOTP compartilhado | Facilita a banca | Não serve para produção real |
+| TOTP compartilhado | Facilita a demonstração | Não serve para produção real |
 
 ## 12. Limitações arquiteturais
 

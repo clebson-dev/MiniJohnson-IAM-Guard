@@ -196,7 +196,7 @@ No fluxo atual:
 | Contrato provisionado | `CT-<ticket>` | `CT-JIRA-5122` |
 | Evento de auditoria | `bigserial` | `1`, `2`, ... |
 
-Os IDs de identidade e solicitação são gerados com trava de concorrência e preenchimento com zeros. A sequência é legível para a banca e para o suporte.
+Os IDs de identidade e solicitação são gerados com trava de concorrência e preenchimento com zeros. A sequência é legível para auditoria e suporte.
 
 ## Baseline da seed
 

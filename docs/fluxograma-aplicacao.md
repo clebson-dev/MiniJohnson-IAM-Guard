@@ -1,6 +1,6 @@
-# Fluxograma da Aplicação — MiniJohnson IAM Guard MVP v2.0.1
+# Fluxograma da Aplicação — MiniJohnson IAM Guard MVP v2.0.2
 
-Os diagramas abaixo descrevem os fluxos reais do código e da documentação. Use-os na apresentação da banca (11/12/2026).
+Os diagramas abaixo descrevem os fluxos reais do código e da documentação.
 
 ---
 
@@ -45,7 +45,7 @@ flowchart TD
     class AUD auditoria;
 ```
 
-**Pontos de atenção para a banca:**
+**Pontos de atenção:**
 - SoD: o solicitante não aprova a própria solicitação (nem sendo ADMIN).
 - Acesso privilegiado (`Admin Financeiro + QA`, `Admin Temporário DB (JIT)`, etc.) exige **CISO ou ADMIN** na segunda etapa — qualquer decisão sobre privilégio (Manter/Reduzir/Revogar) bloqueia `APPROVER` sozinho com `403 CISO_REQUIRED`.
 - O provisionamento grava `valid_until` (TTL) e é verificado pelo job diário de TTL.
@@ -87,7 +87,7 @@ flowchart TD
     class MANT,RED,REV,SUSP resultado;
 ```
 
-**Pontos de atenção para a banca:**
+**Pontos de atenção:**
 - A triagem XAI só se aplica a identidades de **risco Baixo** e decisão `Pendente`, por `ADMIN` ou `IAM_ANALYST`.
 - Qualquer decisão sobre identidade com permissão privilegiada exige **CISO ou ADMIN**.
 - O job de SLA D+7 (06:30, 11/12/2026) suspende preventivamente identidades ainda `Pendente` e `Ativo`.
@@ -127,18 +127,3 @@ flowchart LR
     class APP,DB,BK infra;
     class SIM,DOCS service;
 ```
-
----
-
-## 4. Fluxo resumido para fala de 3 minutos
-
-Se precisar de uma versão linear para a fala:
-
-1. **Login** — Usuário entra com e-mail + senha + TOTP (6 dígitos). Sessão `HttpOnly`, `SameSite=Lax`, `Secure`.
-2. **Solicitação** — SPONSOR ou IAM_ANALYST cria solicitação com justificativa, fornecedor, sistema e fim de contrato.
-3. **Aprovação 1** — APPROVER proprietário aprova. SoD: solicitante não aprova a própria solicitação.
-4. **Aprovação 2 (privilégio)** — Se a permissão for privilegiada, CISO ou ADMIN deve aprovar. Caso contrário, `403 CISO_REQUIRED`.
-5. **Provisionamento** — Identidade ativada com TTL (`valid_until`). Motor ABAC avalia contrato, MFA, TTL e PAM antes de liberar a sessão.
-6. **Recertificação** — Campanha com D+5 (09/12) e D+7 (11/12). XAI recomenda; decisão humana registra `Manter`, `Reduzir` ou `Revogar`. Privilégio exige CISO/ADMIN.
-7. **Auditoria** — Cada evento grava `hash_anterior` e `hash` (hash chain SHA-256). CSV exportável com verificação de integridade.
-8. **Simulador** — Página pública em `/simulator/`, dados fictícios, sem chamadas à API, aberta pelo botão do cabeçalho.

@@ -4,7 +4,7 @@ export const site = {
   tagline: 'Governança, certificação e recertificação de acessos de terceiros',
   description:
     'Documentação oficial do MiniJohnson IAM Guard: conceitos, guias de uso, referência da API, modelo de dados, arquitetura, segurança e operação.',
-  version: '2.0.1',
+  version: '2.0.2',
   url: 'https://minijohnsoniamguard.clebson.dev.br',
   appUrl: '/',
   simulatorUrl: '/simulator/',
@@ -29,7 +29,7 @@ export const sections = [
         title: 'Primeiros passos',
         file: 'comecando/primeiros-passos.md',
         description:
-          'Acesso, autenticação com TOTP, navegação pelas seis abas e primeiras tarefas por perfil.',
+          'Acesso, autenticação com TOTP, navegação pelas cinco abas e primeiras tarefas por perfil.',
       },
       {
         slug: 'perfis-permissoes',

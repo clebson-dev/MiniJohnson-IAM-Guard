@@ -28,7 +28,7 @@ export function createAppHeader() {
                   <div class="brand-name">MiniJohnson <span class="brand-suffix">IAM Guard</span></div>
                   <p class="brand-tagline">Governança, Certificação e Recertificação de Acessos de Terceiros (ABAC + PAM + Agente Autônomo)</p>
                   <div class="header-badges">
-                    <span class="chip chip-neutral">MVP v2.0.1</span>
+                    <span class="chip chip-neutral">MVP v2.0.2</span>
                     <span id="connectors-badge" class="chip chip-brand" title="Integrações Jira, Entra ID, PAM e ERP simuladas nesta fase">Integrações dry-run</span>
                   </div>
                 </div>
@@ -78,9 +78,6 @@ export function createAppHeader() {
               <button type="button" role="tab" aria-selected="false" data-tab="audit" class="nav-tab tab-inactive">
                 <i data-lucide="file-search" class="w-3.5 h-3.5"></i> Auditoria & Exceções
                 <span id="badge-orphans" class="tab-count tab-count-alert">0</span>
-              </button>
-              <button type="button" role="tab" aria-selected="false" data-tab="presentation" class="nav-tab tab-inactive">
-                <i data-lucide="users" class="w-3.5 h-3.5"></i> Roteiro da Banca (6 Papéis)
               </button>
             </nav>
           </div>

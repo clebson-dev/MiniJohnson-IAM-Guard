@@ -1,6 +1,6 @@
 # Limitações e changelog
 
-Esta página separa o que é real, o que é simulado e o que fica para a próxima fase. Ela existe para evitar que a demonstração seja confundida com um produto corporativo completo — e para dar à banca uma visão honesta do escopo.
+Esta página separa o que é real, o que é simulado e o que fica para a próxima fase. Ela existe para evitar que a demonstração seja confundida com um produto corporativo completo — e para dar ao leitor uma visão honesta do escopo.
 
 ## O que é real
 
@@ -127,6 +127,14 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 
 ## Changelog
 
+### v2.0.2 — dezembro/2026 (limpeza pós-avaliação e preparação da fase 2)
+
+- Removida a aba de roteiro interno e os materiais de demonstração; a aplicação passa a ter **cinco abas**.
+- Documentação revisada para refletir as **cinco abas** e o estado atual de produção.
+- Diagramas Mermaid do portal passaram a usar bundle local, com CSP estrita e renderização validada.
+- Botão **Simulador** no cabeçalho da aplicação; retorno do simulador para `/docs/`.
+- Roadmap da fase 2 consolidado em [Limitações e changelog](#fase-2) e no README.
+
 ### v2.0.1 — dezembro/2026 (correções de SoD, ownership e simulador)
 
 - **ID-007**: proprietário alterado de `ciso` para `fernanda` (APPROVER), separando a operação de auditoria da decisão de segurança do CISO.
@@ -161,7 +169,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - **Minor** — nova funcionalidade compatível.
 - **Patch** — correção, documentação ou ajuste interno.
 
-A versão atual do app é `2.0.1`; o schema é `2026.12.1`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
+A versão atual do app é `2.0.2`; o schema é `2026.12.1`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
 
 ## Próximas leituras
 

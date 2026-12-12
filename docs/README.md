@@ -14,7 +14,6 @@ explicável e auditoria encadeada.
 | [Componentes e páginas](./03-componentes.md) | Catálogo do frontend, contratos, IDs do DOM e módulos do backend |
 | [Dados e regras de negócio](./04-dados-e-regras.md) | Schema, seed, ABAC, ciclo de vida, campanha, SLA, XAI e auditoria |
 | [Desenvolvimento e operação](./05-desenvolvimento.md) | Execução local, variáveis, testes, deploy, backup e diagnóstico |
-| [Roteiro operacional da banca](./06-roteiro-banca.md) | Sequência de demonstração, papéis, plano B e frases de arguição |
 
 ## Resumo em 30 segundos
 
@@ -38,7 +37,7 @@ explicável e auditoria encadeada.
 
 | Item | Situação |
 | --- | --- |
-| Seis abas e layout original | Preservados |
+| Cinco abas e layout original | Preservados |
 | Backend e banco | Implementados e validados |
 | Login/TOTP e sessões | Implementados e validados |
 | Solicitações, SoD e CISO | Implementados e validados |

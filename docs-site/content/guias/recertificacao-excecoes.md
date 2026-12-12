@@ -1,6 +1,6 @@
 # Recertificação e exceções
 
-Este guia cobre a operação da campanha: revisar a fila, decidir com evidência, aplicar a triagem de baixo risco, tratar órfãos, simular o SLA e exportar a trilha. Ele foi escrito para quem vai operar a plataforma na banca e para quem precisa reproduzir o fluxo depois.
+Este guia cobre a operação da campanha: revisar a fila, decidir com evidência, aplicar a triagem de baixo risco, tratar órfãos, simular o SLA e exportar a trilha. Ele foi escrito para quem opera a plataforma no dia a dia e para quem precisa reproduzir o fluxo depois.
 
 ## Antes de decidir
 

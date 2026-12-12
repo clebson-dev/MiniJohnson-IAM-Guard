@@ -140,7 +140,7 @@ O smoke test valida:
 20. exportação CSV com hash chain;
 21. logout invalidando a sessão.
 
-> O smoke test **modifica o banco**. Restaure a seed antes da banca.
+> O smoke test **modifica o banco**. Depois dele, restaure a seed limpa.
 
 ### 3.2 Restaurar a seed limpa
 
@@ -359,7 +359,7 @@ npm test
 
 Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 
-## 7. Checklist antes da banca
+## 7. Checklist antes do deploy
 
 - [ ] `docker compose ps` com `app` e `db` saudáveis.
 - [ ] `/healthz` retorna `{"ok":true,"mode":"production"}`.
@@ -368,14 +368,14 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - [ ] Campanha `CAMP-Q4-2026` com D+5 e D+7 visíveis.
 - [ ] Login testado com admin, sponsor, aprovador, CISO e auditor.
 - [ ] Solicitação normal e privilegiada testadas.
-- [ ] SoD demonstrada.
-- [ ] Decisão, ABAC, ciclo de vida, órfãos e SLA demonstrados.
+- [ ] SoD validada.
+- [ ] Decisão, ABAC, ciclo de vida, órfãos e SLA validados.
 - [ ] Hash chain verificada e CSV baixado.
 - [ ] URL pública abrindo em janela anônima.
 - [ ] Simulador abrindo em `/simulator/` e botão **Simulador** visível no cabeçalho.
-- [ ] Portal de documentação abrindo em `/docs/`.
-- [ ] Plano B: acesso local via Proxmox/SSH se o túnel falhar.
-- [ ] Credenciais da banca impressas ou em local seguro.
+- [ ] Portal de documentação abrindo em `/docs/`, com os diagramas Mermaid renderizados.
+- [ ] Fallback de acesso local via Proxmox/SSH se o túnel falhar.
+- [ ] Credenciais de demonstração guardadas em local seguro.
 
 ## 8. Limitações e próximos passos
 

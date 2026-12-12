@@ -1,5 +1,5 @@
 /**
- * Conteúdo estático da apresentação (tese, matriz, ciclo de vida e roteiro).
+ * Conteúdo estático da aplicação (tese, matriz, ciclo de vida e controles).
  * Textos com HTML são confiáveis e fazem parte do protótipo.
  */
 
@@ -173,59 +173,3 @@ export const IAM_CONTROLS = [
   '<strong>Identidades Não-Humanas (NHI):</strong> Tokens e service accounts de terceiros possuem proprietário humano responsável e rotação automatizada.',
 ];
 
-export const PRESENTATION_ROLES = [
-  {
-    slot: 'Integrante 1 • 2 min',
-    title: 'Funcionário / Sponsor (Solicitante)',
-    bodyHtml:
-      'Apresenta o problema da MiniJohnson (contratos encerrados com contas ativas) e abre a solicitação no <strong>Jira</strong>.',
-  },
-  {
-    slot: 'Integrante 2 • 2,5 min',
-    title: 'Terceirizado (Consultor / Suporte / NHI)',
-    bodyHtml:
-      'Demonstra o uso com conta individual, MFA e sessão gravada via <strong>BeyondTrust PAM</strong>, além dos limites de menor privilégio.',
-  },
-  {
-    slot: 'Integrante 3 • 2,5 min',
-    title: 'Analista IAM / Arquiteto ABAC',
-    bodyHtml:
-      'Explica a transição <strong>RBAC → ABAC</strong>, data de expiração (TTL) e o controle sobre Identidades Não-Humanas (NHI).',
-  },
-  {
-    slot: 'Integrante 4 • 3 min',
-    title: 'Gerente Aprovador (Fadiga vs. Agente IA)',
-    bodyHtml:
-      'Executa a <strong>Campanha de Recertificação</strong> ao vivo neste protótipo, mostrando como o Agente Autônomo combate a fadiga.',
-  },
-  {
-    slot: 'Integrante 5 • 2,5 min',
-    title: 'Auditor de Segurança',
-    bodyHtml:
-      'Mostra a <strong>Auditoria Imutável</strong>, detecção de acessos órfãos, escalonamento de SLA atrasado e explicabilidade (XAI).',
-  },
-  {
-    slot: 'Integrante 6 • 2,5 min',
-    title: 'Líder Técnico / Conclusão & Limitações',
-    bodyHtml:
-      'Consolida resultados, riscos residuais, limitações (dependência de integração RH/Compras) e responde à banca.',
-  },
-];
-
-export const GUIDING_QUESTIONS = [
-  {
-    question: '1. O que impede um contrato encerrado de manter acesso?',
-    answerHtml:
-      'A combinação de <strong>data de expiração automática (TTL)</strong> no provisionamento, avaliação contínua via <strong>ABAC</strong> (atributo <code class="code-chip">contrato_ativo == true</code>) integrada ao RH/Compras, e varredura automatizada de acessos órfãos.',
-  },
-  {
-    question: '2. Quem deve aprovar permissões sensíveis?',
-    answerHtml:
-      'O <strong>Proprietário do Recurso / Gestor da Área</strong> em conjunto com o time de <strong>Segurança / PAM (BeyondTrust)</strong> (dupla aprovação / segregação de funções). O Agente de IA nunca aprova sozinho acessos críticos — apenas recomenda.',
-  },
-  {
-    question: '3. Como demonstrar a execução de uma recertificação?',
-    answerHtml:
-      'Pelo <strong>Registro de Auditoria Imutável</strong> contendo identidade, proprietário, decisão (manter/reduzir/revogar), justificativa, timestamp, evidência de uso e ID do ticket no Jira.',
-  },
-];

@@ -29,7 +29,7 @@ O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca.
 | TOTP sempre inválido | Peça ao administrador para reconfigurar o autenticador |
 | Login em loop | Verifique `COOKIE_SECURE` e `APP_ORIGIN` no deploy |
 
-## As seis abas
+## As cinco abas
 
 | Aba | Para que serve |
 | --- | --- |
@@ -38,7 +38,6 @@ O servidor valida a senha com Argon2id, confere o TOTP e cria uma sessão opaca.
 | **Ciclo de Vida & ABAC** | Seis etapas do ciclo, simulador ABAC, eventos de contrato, função e inatividade |
 | **Campanha de Recertificação** | Fila de revisão, recomendações do agente, decisões e solicitações pendentes |
 | **Auditoria & Exceções** | Órfãos, SLA, verificação da hash chain, log e exportação CSV |
-| **Roteiro da Banca** | Papéis, perguntas orientadoras e sequência de demonstração |
 
 O botão **Nova Solicitação (Jira)** aparece para ADMIN, SPONSOR e IAM_ANALYST. O botão **Sair** encerra a sessão no servidor e limpa o cookie.
 

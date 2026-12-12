@@ -60,7 +60,7 @@ A aplicação combina controles preventivos, detectivos e corretivos:
 A seed possui oito contas: um administrador, um sponsor, três aprovadores, um
 CISO, um auditor e um analista IAM.
 
-## 5. As seis abas
+## 5. As cinco abas
 
 | Aba | ID da seção | Propósito |
 | --- | --- | --- |
@@ -69,7 +69,6 @@ CISO, um auditor e um analista IAM.
 | Ciclo de Vida & ABAC | `tab-lifecycle` | Fluxograma de seis etapas, eventos reais e simulador ABAC |
 | Campanha de Recertificação | `tab-campaign` | Revisão das sete identidades, triagem XAI e solicitações |
 | Auditoria & Exceções | `tab-audit` | Órfãos, SLA, integridade da cadeia, log e exportação CSV |
-| Roteiro da Banca | `tab-presentation` | Divisão da apresentação e respostas às perguntas orientadoras |
 
 A navegação é feita por abas no cabeçalho. A sessão é validada no bootstrap; sem
 sessão, o usuário é redirecionado para `/login.html`.
@@ -92,9 +91,9 @@ sessão, o usuário é redirecionado para `/login.html`.
 6. Alteração / revogação + auditoria append-only com hash chain
 ```
 
-### 6.1 Critérios da banca atendidos
+### 6.1 Requisitos do escopo atendidos
 
-| Critério | Onde demonstrar |
+| Critério | Onde comprovar |
 | --- | --- |
 | Três tipos de terceiros | Aba Inventário: Consultoria de TI & Cloud, Manutenção Predial & IoT e Suporte Técnico & Service Desk |
 | Sete identidades (6 humanas + 1 NHI) | Campanha: `ID-001` a `ID-007`; `ID-004` é a NHI |

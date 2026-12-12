@@ -1,6 +1,6 @@
 # Fluxo de Recertificação (Campanha + XAI)
 
-Este fluxo descreve o ciclo de recertificação de acessos no MiniJohnson IAM Guard MVP v2.0.1: da campanha à decisão humana, passando pela recomendação do agente XAI e pelos jobs automáticos de TTL, órfãos e SLA.
+Este fluxo descreve o ciclo de recertificação de acessos no MiniJohnson IAM Guard MVP v2.0.2: da campanha à decisão humana, passando pela recomendação do agente XAI e pelos jobs automáticos de TTL, órfãos e SLA.
 
 ## Diagrama do fluxo
 
@@ -37,7 +37,7 @@ flowchart TD
     class MANT,RED,REV,SUSP resultado;
 ```
 
-## Pontos de atenção para a banca
+## Pontos de atenção
 
 - **Triagem XAI:** só se aplica a identidades de **risco Baixo** e decisão `Pendente`, executada por `ADMIN` ou `IAM_ANALYST`.
 - **Decisão sobre privilégio:** qualquer decisão (Manter, Reduzir ou Revogar) sobre identidade com permissão privilegiada exige **CISO ou ADMIN**.

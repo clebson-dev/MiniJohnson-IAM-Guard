@@ -147,7 +147,7 @@ Todos usam a senha de demonstração e o mesmo segredo TOTP.
 | HelpDesk Pro | Suporte Técnico & Service Desk |
 | CyberAudit Partners | Consultoria de TI & Cloud |
 
-A banca exige **três tipos**; a seed tem quatro fornecedores distribuídos em três
+O escopo exige **três tipos**; a seed tem quatro fornecedores distribuídos em três
 tipos.
 
 ### 3.3 Identidades (7)
