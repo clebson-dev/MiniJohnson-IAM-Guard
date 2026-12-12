@@ -1,7 +1,23 @@
 import { api } from './services/api.js';
 import { refreshIcons } from './core/icons.js';
+import { getBranding, applyBranding, defaultBrandName } from './services/branding.js';
 
 const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+
+(async function applyPageBranding() {
+  try {
+    const branding = await getBranding();
+    applyBranding(branding);
+    const nameEl = document.querySelector('.brand-name');
+    const markEl = document.querySelector('.brand-mark');
+    if (branding?.displayName && nameEl) nameEl.textContent = branding.displayName;
+    else if (nameEl) nameEl.textContent = defaultBrandName();
+    if (branding?.displayName && markEl) markEl.textContent = branding.displayName.charAt(0);
+    else if (markEl) markEl.textContent = defaultBrandName().charAt(0);
+  } catch {
+    // Sem marca customizada: usa padrão de fábrica.
+  }
+})();
 const queryParams = new URLSearchParams(window.location.search);
 const token = hashParams.get('token') || queryParams.get('token') || '';
 

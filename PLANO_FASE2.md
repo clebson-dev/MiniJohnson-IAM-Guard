@@ -89,27 +89,33 @@
 
 ### Tarefas
 
-1. **Criar modelo de marca (tenant branding)**
-   - Tabela no PostgreSQL: `tenant_brand` (id, nome_exibicao, logo_url/base64, cor_primaria, cor_secundaria, atualizado_em, atualizado_por)
+1. **Criar modelo de marca (tenant branding)** — concluída
+   - Tabela no PostgreSQL: `tenant_brand` (id, display_name, logo_data_url, primary_color, secondary_color, updated_at, updated_by)
    - Valor padrão inicial: "MJ IAM Guard", cor `#D71600` (vermelho J&J como padrão de fábrica)
+   - Inserida via `schema.sql` com `ON CONFLICT DO NOTHING`
 
-2. **Backend — endpoint de marca**
-   - `GET /api/branding`: retorna nome, logo, cores para o frontend aplicar dinamicamente
+2. **Backend — endpoint de marca** — concluída
+   - `GET /api/branding`: retorna nome, logo, cores (público, sem autenticação)
    - `PUT /api/branding`: apenas `ADMIN` pode atualizar (auditado na hash chain)
+   - Implementado em `server/routes/admin.js`
 
-3. **Frontend — consumir branding**
-   - `public/src/js/components/app-header.js`: ler nome/logo da API e renderizar dinamicamente
-   - `public/src/css/styles.css`: variáveis CSS injetadas via `<style>` ou variáveis CSS custom properties a partir da API
-   - `public/login.html`, `public/index.html`: usar branding dinâmico
+3. **Frontend — consumir branding** — concluída
+   - `public/src/js/services/branding.js`: `getBranding()` e `applyBranding()`
+   - `public/src/js/components/app-header.js`: busca e renderiza nome/logo/cores dinamicamente
+   - `public/src/js/main.js`: aguarda a marca antes de renderizar o header
+   - `public/src/js/login.js` e `public/src/js/enroll.js`: aplicam marca nas páginas de auth
+   - `public/src/css/styles.css`: variáveis `--brand-primary-color`, `--brand-secondary-color` com fallback J&J
+   - `public/src/js/pages/admin-page.js`: formulário de marca no painel ADMIN (salvar/redefinir)
 
-4. **Documentação e repositório**
-   - Substituir "MiniJohnson IAM Guard" por "MJ IAM Guard" em README, docs/, docs-site/, package.json (nome amigável)
-   - Manter URL do túnel (`minijohnsoniamguard.clebson.dev.br`) como infraestrutura de deploy, não como nome do produto no código
+4. **Documentação e repositório** — em andamento
+   - Valor padrão de marca atualizado para "MJ IAM Guard" no schema e `TOTP_ISSUER`
+   - Manter URL do túnel (`minijohnsoniamguard.clebson.dev.br`) como infraestrutura de deploy
 
 ### Critérios de aceitação
-- [ ] O nome exibido no cabeçalho e login vem da API/banco, não hardcoded
-- [ ] O ADMIN consegue alterar nome/logo/cores e vê refletido na aplicação
-- [ ] Valor padrão inicial é "MJ IAM Guard"
+- [x] O nome exibido no cabeçalho e login vem da API/banco, não hardcoded
+- [x] O ADMIN consegue alterar nome/logo/cores e vê refletido na aplicação
+- [x] Valor padrão inicial é "MJ IAM Guard"
+- [ ] Rebuild de produção validado com schema `2026.12.4` e marca "MJ IAM Guard" visível
 
 ---
 

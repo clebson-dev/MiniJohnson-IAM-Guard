@@ -37,6 +37,11 @@
   --jj-font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --jj-serif: Georgia, 'Times New Roman', serif;
   --jj-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Marca customizável pelo ADMIN (valores padrão de fábrica: identidade J&J 2023). */
+  --brand-primary-color: var(--jj-red);
+  --brand-secondary-color: var(--jj-ink-soft);
+  --brand-focus: var(--jj-focus);
 }
 
 /* Base -------------------------------------------------------------------- */
@@ -60,7 +65,7 @@ body {
 }
 
 ::selection {
-  background: var(--jj-red);
+  background: var(--brand-primary-color);
   color: var(--jj-white);
 }
 
@@ -273,7 +278,7 @@ svg {
   height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: var(--jj-red);
+  background: var(--brand-primary-color);
   color: var(--jj-white);
   font-family: var(--jj-serif);
   font-style: italic;
@@ -1782,4 +1787,84 @@ svg {
   .login-demo-account {
     font-size: 10px;
   }
+}
+
+/* Identidade visual customizável (admin) --------------------------------- */
+
+.panel-branding {
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius-md);
+  padding: 20px;
+  background: var(--jj-white);
+  box-shadow: var(--jj-shadow-card);
+}
+
+.panel-branding-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--jj-ink);
+  margin: 0 0 6px;
+}
+
+.panel-branding-subtitle {
+  font-size: 12px;
+  color: var(--jj-ink-soft);
+  margin: 0 0 16px;
+}
+
+.branding-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--jj-ink);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--jj-ink-soft);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius-sm);
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--jj-radius-sm);
 }

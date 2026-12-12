@@ -1,4 +1,4 @@
--- MiniJohnson IAM Guard — schema PostgreSQL 16
+-- MJ IAM Guard — schema PostgreSQL 16
 -- Executado por server/migrate.js. Todas as instruções são idempotentes.
 
 CREATE TABLE IF NOT EXISTS users (
@@ -223,3 +223,19 @@ CREATE TABLE IF NOT EXISTS app_meta (
   value jsonb NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Marca da plataforma (linha única). O ADMIN altera nome, logo e cores pela SPA.
+-- O logo é guardado como data URL no banco para sobreviver a rebuilds do container.
+CREATE TABLE IF NOT EXISTS tenant_brand (
+  id smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  display_name text NOT NULL,
+  logo_data_url text,
+  primary_color text NOT NULL,
+  secondary_color text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by uuid REFERENCES users(id) ON DELETE SET NULL
+);
+
+INSERT INTO tenant_brand (id, display_name, logo_data_url, primary_color, secondary_color)
+VALUES (1, 'MJ IAM Guard', NULL, '#D71600', '#5C5C5C')
+ON CONFLICT (id) DO NOTHING;

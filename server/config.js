@@ -35,7 +35,7 @@ export const config = {
   trustProxy: process.env.TRUST_PROXY !== 'false',
   sessionHours: Number(process.env.SESSION_HOURS || 8),
   mfaChallengeMinutes: Number(process.env.MFA_CHALLENGE_MINUTES || 5),
-  totpIssuer: process.env.TOTP_ISSUER || 'MiniJohnson IAM Guard',
+  totpIssuer: process.env.TOTP_ISSUER || 'MJ IAM Guard',
   totpEncryptionKey: encryptionKey(),
   demoPassword: process.env.DEMO_PASSWORD || 'MiniJohnson#2026',
   demoHints: process.env.DEMO_HINTS === 'true',

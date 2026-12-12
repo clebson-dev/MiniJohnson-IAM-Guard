@@ -1,6 +1,22 @@
 import { api } from './services/api.js';
+import { getBranding, applyBranding, defaultBrandName } from './services/branding.js';
 
 const nextParam = new URLSearchParams(window.location.search).get('next');
+
+(async function applyPageBranding() {
+  try {
+    const branding = await getBranding();
+    applyBranding(branding);
+    const nameEl = document.querySelector('.brand-name');
+    const markEl = document.querySelector('.brand-mark');
+    if (branding?.displayName && nameEl) nameEl.textContent = branding.displayName;
+    else if (nameEl) nameEl.textContent = defaultBrandName();
+    if (branding?.displayName && markEl) markEl.textContent = branding.displayName.charAt(0);
+    else if (markEl) markEl.textContent = defaultBrandName().charAt(0);
+  } catch {
+    // Sem marca customizada: usa padrão de fábrica.
+  }
+})();
 const next = nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/';
 
 const errorBox = document.getElementById('login-error');

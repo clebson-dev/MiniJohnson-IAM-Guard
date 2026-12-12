@@ -13,77 +13,79 @@ import { createCampaignPage } from './pages/campaign-page.js';
 import { createAuditPage } from './pages/audit-page.js';
 import { createAdminPage } from './pages/admin-page.js';
 
-const appRoot = document.getElementById('app');
-const overlayRoot = document.getElementById('overlay-root');
+(async () => {
+  const appRoot = document.getElementById('app');
+  const overlayRoot = document.getElementById('overlay-root');
 
-if (!appRoot || !overlayRoot) {
-  throw new Error('Elementos raiz do aplicativo não encontrados.');
-}
-
-const store = createStore();
-
-try {
-  const authenticated = await store.init();
-  if (!authenticated) {
-    // O store já redireciona para /login.html.
-    throw new Error('Sessão não autenticada.');
+  if (!appRoot || !overlayRoot) {
+    throw new Error('Elementos raiz do aplicativo não encontrados.');
   }
-} catch (error) {
-  appRoot.innerHTML = `
-    <div class="min-h-screen flex items-center justify-center p-6">
-      <div class="panel max-w-md w-full text-center">
-        <span class="brand-mark mx-auto mb-4" aria-hidden="true">&amp;</span>
-        <h1 class="panel-title">Não foi possível carregar a plataforma</h1>
-        <p class="panel-subtitle">${String(error.message || error)}</p>
-        <a href="/login.html" class="btn btn-primary mt-5">Ir para o login</a>
+
+  const store = createStore();
+
+  try {
+    const authenticated = await store.init();
+    if (!authenticated) {
+      // O store já redireciona para /login.html.
+      throw new Error('Sessão não autenticada.');
+    }
+  } catch (error) {
+    appRoot.innerHTML = `
+      <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="panel max-w-md w-full text-center">
+          <span class="brand-mark mx-auto mb-4" aria-hidden="true">&amp;</span>
+          <h1 class="panel-title">Não foi possível carregar a plataforma</h1>
+          <p class="panel-subtitle">${String(error.message || error)}</p>
+          <a href="/login.html" class="btn btn-primary mt-5">Ir para o login</a>
+        </div>
       </div>
-    </div>
+    `;
+    throw error;
+  }
+
+  const header = createAppHeader();
+
+  const pages = [
+    createOverviewPage(),
+    createMatrixPage(),
+    createLifecyclePage({ store }),
+    createCampaignPage({ store }),
+    createAuditPage({ store }),
+    createAdminPage(),
+  ];
+
+  const decisionModal = createDecisionModal({ store });
+  const newRequestModal = createNewRequestModal({ store });
+  const approvalModal = createApprovalModal({ store });
+
+  appRoot.innerHTML = `
+    ${header.render()}
+    <main class="page-main">
+      ${pages.map((page) => page.render()).join('')}
+    </main>
   `;
-  throw error;
-}
 
-const header = createAppHeader();
+  overlayRoot.innerHTML = `
+    ${decisionModal.render()}
+    ${newRequestModal.render()}
+    ${approvalModal.render()}
+    ${toast.render()}
+  `;
 
-const pages = [
-  createOverviewPage(),
-  createMatrixPage(),
-  createLifecyclePage({ store }),
-  createCampaignPage({ store }),
-  createAuditPage({ store }),
-  createAdminPage(),
-];
+  await header.mount();
+  pages.forEach((page) => page.mount?.());
+  decisionModal.mount();
+  newRequestModal.mount();
+  approvalModal.mount();
 
-const decisionModal = createDecisionModal({ store });
-const newRequestModal = createNewRequestModal({ store });
-const approvalModal = createApprovalModal({ store });
+  bus.on(EVENTS.LOGOUT, () => store.logout());
 
-appRoot.innerHTML = `
-  ${header.render()}
-  <main class="page-main">
-    ${pages.map((page) => page.render()).join('')}
-  </main>
-`;
+  function render(state) {
+    header.update(state);
+    pages.forEach((page) => page.update?.(state));
+    refreshIcons();
+  }
 
-overlayRoot.innerHTML = `
-  ${decisionModal.render()}
-  ${newRequestModal.render()}
-  ${approvalModal.render()}
-  ${toast.render()}
-`;
-
-header.mount();
-pages.forEach((page) => page.mount?.());
-decisionModal.mount();
-newRequestModal.mount();
-approvalModal.mount();
-
-bus.on(EVENTS.LOGOUT, () => store.logout());
-
-function render(state) {
-  header.update(state);
-  pages.forEach((page) => page.update?.(state));
-  refreshIcons();
-}
-
-store.subscribe(render);
-render(store.getState());
+  store.subscribe(render);
+  render(store.getState());
+})();

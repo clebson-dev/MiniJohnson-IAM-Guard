@@ -1,8 +1,36 @@
 import { qs, qsa } from '../core/dom.js';
 import { bus, EVENTS } from '../core/bus.js';
 import { selectKpis } from '../core/selectors.js';
+import { getBranding, applyBranding, defaultBrandName } from '../services/branding.js';
 
 export function createAppHeader() {
+  let branding = null;
+
+  async function initBranding() {
+    try {
+      branding = await getBranding();
+    } catch {
+      branding = null;
+    }
+    applyBranding(branding);
+    renderBrand();
+  }
+
+  function renderBrand() {
+    const name = qs('.brand-name');
+    const mark = qs('.brand-mark');
+    if (branding?.displayName && name) {
+      name.textContent = branding.displayName;
+    } else if (name) {
+      name.textContent = defaultBrandName();
+    }
+    if (branding?.displayName && mark) {
+      mark.textContent = branding.displayName.charAt(0);
+    } else if (mark) {
+      mark.textContent = defaultBrandName().charAt(0);
+    }
+  }
+
   function activateTab(tab) {
     qsa('.nav-tab').forEach((button) => {
       const isActive = button.getAttribute('data-tab') === tab;
@@ -88,7 +116,9 @@ export function createAppHeader() {
       `;
     },
 
-    mount() {
+    async mount() {
+      await initBranding();
+
       qsa('.nav-tab').forEach((button) => {
         button.addEventListener('click', () => {
           activateTab(button.getAttribute('data-tab'));
