@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
   title text,
   totp_secret text,
   totp_pending_secret text,
+  totp_pending_created_at timestamptz,
   totp_enabled boolean NOT NULL DEFAULT false,
   totp_enrolled_at timestamptz,
   recovery_codes jsonb,
@@ -19,6 +20,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- Migração idempotente para bancos criados antes do TOTP individual.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_pending_secret text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_pending_created_at timestamptz;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_enrolled_at timestamptz;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_codes jsonb;
 
@@ -48,6 +50,25 @@ CREATE TABLE IF NOT EXISTS auth_challenges (
 );
 CREATE INDEX IF NOT EXISTS auth_challenges_user_idx ON auth_challenges (user_id);
 CREATE INDEX IF NOT EXISTS auth_challenges_expires_idx ON auth_challenges (expires_at);
+
+-- Links de enrolment/recuperação de autenticador gerados por um ADMIN.
+-- O token em claro só existe na URL entregue ao usuário; o banco guarda o hash.
+CREATE TABLE IF NOT EXISTS enrollment_tokens (
+  token_hash text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_by uuid REFERENCES users(id) ON DELETE SET NULL,
+  attempts integer NOT NULL DEFAULT 0,
+  ip text,
+  user_agent text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL,
+  password_verified_at timestamptz,
+  used_at timestamptz
+);
+-- Migração idempotente para bancos criados antes do fluxo de link one-time.
+ALTER TABLE enrollment_tokens ADD COLUMN IF NOT EXISTS password_verified_at timestamptz;
+CREATE INDEX IF NOT EXISTS enrollment_tokens_user_idx ON enrollment_tokens (user_id);
+CREATE INDEX IF NOT EXISTS enrollment_tokens_expires_idx ON enrollment_tokens (expires_at);
 
 CREATE TABLE IF NOT EXISTS vendors (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

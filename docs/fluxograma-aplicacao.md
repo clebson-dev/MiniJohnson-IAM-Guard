@@ -1,4 +1,4 @@
-# Fluxograma da Aplicação — MiniJohnson IAM Guard MVP v2.1.0
+# Fluxograma da Aplicação — MiniJohnson IAM Guard MVP v2.1.1
 
 Os diagramas abaixo descrevem os fluxos reais do código e da documentação.
 

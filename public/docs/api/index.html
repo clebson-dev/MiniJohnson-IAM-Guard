@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.1.0</span>
+      <span class="doc-version">MVP v2.1.1</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.1 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -125,7 +125,7 @@
           <p class="doc-page-description">Autenticação, endpoints, exemplos de requisição e resposta, códigos de erro e limites.</p>
           <div class="doc-page-meta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>10 min de leitura</span>
+            <span>12 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
             <span>Atualizado em 11 de dezembro de 2026</span>
           </div>
@@ -218,7 +218,7 @@ curl -sS -b cookies.txt -c cookies.txt \
   https://minijohnsoniamguard.clebson.dev.br/api/state
 </code></pre>
     </div>
-<p>O código TOTP muda a cada 30 segundos. Em automação, gere-o com a semente <strong>daquele usuário</strong>; nunca coloque a semente no código-fonte. Cada conta tem um segredo próprio, configurável em <code>/setup.html?token=...</code> ou pelo enrolment no primeiro login.</p>
+<p>O código TOTP muda a cada 30 segundos. Em automação, gere-o com a semente <strong>daquele usuário</strong>; nunca coloque a semente no código-fonte. Cada conta tem um segredo próprio, configurado no primeiro login ou por um link one-time gerado pelo ADMIN. O endpoint de bootstrap <code>/api/setup</code> existe apenas em desenvolvimento (<code>SETUP_ENABLED=true</code>).</p>
 <h3 id="origem-e-csrf" class="anchor-heading"><a class="anchor-link" href="#origem-e-csrf" aria-label="Link direto para Origem e CSRF">#</a>Origem e CSRF</h3>
 <p>Requisições de mutação (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>) feitas pelo navegador enviam o header <code>Origin</code>. O servidor aceita a origem configurada em <code>APP_ORIGIN</code> ou a origem do próprio host. Uma origem diferente retorna <code>CSRF_ORIGIN</code>.</p>
 <div class="code-block">
@@ -259,8 +259,8 @@ curl -sS -b cookies.txt -c cookies.txt \
 <tr>
 <td><code>GET</code></td>
 <td><code>/api/setup?token=...</code></td>
-<td>Token de setup</td>
-<td>Bootstrap operacional: QR Codes e segredos TOTP individuais</td>
+<td>Token de setup (dev)</td>
+<td>Bootstrap de desenvolvimento; 404 em produção</td>
 </tr>
 <tr>
 <td><code>POST</code></td>
@@ -282,6 +282,24 @@ curl -sS -b cookies.txt -c cookies.txt \
 </tr>
 <tr>
 <td><code>POST</code></td>
+<td><code>/api/enrollment/inspect</code></td>
+<td>Público</td>
+<td>Valida o link one-time e mascara o e-mail</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/enrollment/start</code></td>
+<td>Público</td>
+<td>Confirma a senha e revela o QR/segredo pendente</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/enrollment/verify</code></td>
+<td>Público</td>
+<td>Ativa o TOTP, cria sessão e devolve recovery codes</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
 <td><code>/api/auth/logout</code></td>
 <td>Público</td>
 <td>Encerra a sessão</td>
@@ -291,6 +309,24 @@ curl -sS -b cookies.txt -c cookies.txt \
 <td><code>/api/auth/session</code></td>
 <td>Público</td>
 <td>Usuário da sessão atual ou <code>null</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/admin/users</code></td>
+<td><code>ADMIN</code></td>
+<td>Lista contas e estado de MFA</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/admin/users/:id/enrollment-link</code></td>
+<td><code>ADMIN</code></td>
+<td>Gera link one-time de enrolment</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/admin/users/:id/reset-totp</code></td>
+<td><code>ADMIN</code></td>
+<td>Apaga TOTP/recovery e revoga sessões</td>
 </tr>
 <tr>
 <td><code>GET</code></td>
@@ -464,7 +500,7 @@ curl -sS -b cookies.txt -c cookies.txt \
       <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enrollment_required&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;seu.email@example.com&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;issuer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MJ IAM Guard&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;issuer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MiniJohnson IAM Guard&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;challengeExpiresAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-12-11T12:05:00.000Z&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;enrollment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;secret&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;BASE32SECRET&quot;</span><span class="hljs-punctuation">,</span>
@@ -513,6 +549,65 @@ curl -sS -b cookies.txt -c cookies.txt \
 </code></pre>
     </div>
 <p>Os códigos de recuperação são exibidos <strong>uma única vez</strong>; o banco guarda apenas o hash SHA-256 de cada um. O evento <code>AUTH_TOTP_ENROLLED</code> é auditado.</p>
+<h3 id="post-api-enrollment-inspect" class="anchor-heading"><a class="anchor-link" href="#post-api-enrollment-inspect" aria-label="Link direto para POST /api/enrollment/inspect">#</a><code>POST /api/enrollment/inspect</code></h3>
+<p>Valida um link one-time de enrolment gerado pelo ADMIN. O token de 256 bits é
+enviado no corpo, nunca na URL do servidor.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TOKEN_ONE_TIME&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta: <code>{ &quot;emailMasked&quot;: &quot;fe***@minijohnson.local&quot;, &quot;expiresAt&quot;: &quot;...&quot; }</code>.
+O e-mail completo não é revelado. Link inválido, expirado ou já usado retorna
+404; tentativas excessivas retornam 429.</p>
+<h3 id="post-api-enrollment-start" class="anchor-heading"><a class="anchor-link" href="#post-api-enrollment-start" aria-label="Link direto para POST /api/enrollment/start">#</a><code>POST /api/enrollment/start</code></h3>
+<p>Confirma a senha atual do próprio usuário e inicia o enrolment.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TOKEN_ONE_TIME&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;password&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SUA_SENHA&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta: <code>{ &quot;status&quot;: &quot;totp_required&quot;, &quot;enrollment&quot;: { &quot;secret&quot;: &quot;...&quot;, &quot;uri&quot;: &quot;...&quot;, &quot;qrDataUrl&quot;: &quot;data:image/png;base64,...&quot; } }</code>.
+O segredo só aparece depois da senha correta. Cada token aceita no máximo 5
+tentativas e expira em <code>ENROLLMENT_LINK_MINUTES</code> (15 por padrão).</p>
+<h3 id="post-api-enrollment-verify" class="anchor-heading"><a class="anchor-link" href="#post-api-enrollment-verify" aria-label="Link direto para POST /api/enrollment/verify">#</a><code>POST /api/enrollment/verify</code></h3>
+<p>Ativa o TOTP com o primeiro código do autenticador.</p>
+<div class="code-block">
+      <div class="code-block-head">
+        <span class="code-lang">json</span>
+        <button type="button" class="copy-code" aria-label="Copiar código">Copiar</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TOKEN_ONE_TIME&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123456&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+    </div>
+<p>Resposta: <code>{ &quot;user&quot;: { ... }, &quot;recoveryCodes&quot;: [&quot;ABCD-EFGH&quot;, &quot;...&quot;] }</code>. O token
+é consumido, as sessões antigas são revogadas, uma nova sessão é criada e o
+evento é auditado. O link é de uso único.</p>
+<h3 id="get-api-admin-users" class="anchor-heading"><a class="anchor-link" href="#get-api-admin-users" aria-label="Link direto para GET /api/admin/users">#</a><code>GET /api/admin/users</code></h3>
+<p>Lista contas com papel, título, estado de MFA, data de enrolment e validade do
+link ativo. Exige <code>ADMIN</code>; qualquer outro papel autenticado recebe 403.</p>
+<h3 id="post-api-admin-users-id-enrollment-link" class="anchor-heading"><a class="anchor-link" href="#post-api-admin-users-id-enrollment-link" aria-label="Link direto para POST /api/admin/users/:id/enrollment-link">#</a><code>POST /api/admin/users/:id/enrollment-link</code></h3>
+<p>Gera um link one-time <code>/enroll.html#token=...</code>. O token fica no fragmento da URL
+e não é enviado ao servidor nem registrado em logs de proxy. A resposta inclui
+<code>link</code>, <code>expiresAt</code> e os dados públicos do usuário. Requer <code>ADMIN</code>.</p>
+<h3 id="post-api-admin-users-id-reset-totp" class="anchor-heading"><a class="anchor-link" href="#post-api-admin-users-id-reset-totp" aria-label="Link direto para POST /api/admin/users/:id/reset-totp">#</a><code>POST /api/admin/users/:id/reset-totp</code></h3>
+<p>Apaga o segredo TOTP, os códigos de recuperação e os links pendentes do usuário,
+revoga todas as sessões e registra auditoria. O próximo login volta ao enrolment.
+Requer <code>ADMIN</code>.</p>
 <h3 id="post-api-auth-logout" class="anchor-heading"><a class="anchor-link" href="#post-api-auth-logout" aria-label="Link direto para POST /api/auth/logout">#</a><code>POST /api/auth/logout</code></h3>
 <p>Encerra a sessão, revoga o token no banco e limpa o cookie. Retorna <code>{ &quot;ok&quot;: true }</code>.</p>
 <h3 id="get-api-auth-session" class="anchor-heading"><a class="anchor-link" href="#get-api-auth-session" aria-label="Link direto para GET /api/auth/session">#</a><code>GET /api/auth/session</code></h3>
@@ -960,7 +1055,7 @@ curl -sS -b cookies.txt -c cookies.txt \
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#convencoes">Convenções</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#autenticacao">Autenticação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#origem-e-csrf">Origem e CSRF</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#resumo-dos-endpoints">Resumo dos endpoints</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#detalhes">Detalhes</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-healthz">GET /healthz</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-health">GET /api/health</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-login">POST /api/auth/login</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-login-totp">POST /api/auth/login/totp</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-enroll-verify">POST /api/auth/enroll/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-logout">POST /api/auth/logout</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-auth-session">GET /api/auth/session</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-config">GET /api/config</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-state">GET /api/state</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-requests">GET /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests">POST /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-approve">POST /api/requests/:id/approve</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-reject">POST /api/requests/:id/reject</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-identities-id-decision">POST /api/identities/:id/decision</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-campaigns-id-triage">POST /api/campaigns/:id/triage</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-abac-evaluate">POST /api/abac/evaluate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-lifecycle-events">POST /api/lifecycle/events</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-orphans-scan">GET /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-orphans-scan">POST /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-sla-simulate">POST /api/sla/simulate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-identities">GET /api/identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-limit-400">GET /api/audit?limit=400</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-verify">GET /api/audit/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-export-csv">GET /api/audit/export.csv</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#formato-de-erro">Formato de erro</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limites-e-comportamento">Limites e comportamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#convencoes">Convenções</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#autenticacao">Autenticação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#origem-e-csrf">Origem e CSRF</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#resumo-dos-endpoints">Resumo dos endpoints</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#detalhes">Detalhes</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-healthz">GET /healthz</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-health">GET /api/health</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-login">POST /api/auth/login</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-login-totp">POST /api/auth/login/totp</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-enroll-verify">POST /api/auth/enroll/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-enrollment-inspect">POST /api/enrollment/inspect</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-enrollment-start">POST /api/enrollment/start</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-enrollment-verify">POST /api/enrollment/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-admin-users">GET /api/admin/users</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-admin-users-id-enrollment-link">POST /api/admin/users/:id/enrollment-link</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-admin-users-id-reset-totp">POST /api/admin/users/:id/reset-totp</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-auth-logout">POST /api/auth/logout</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-auth-session">GET /api/auth/session</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-config">GET /api/config</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-state">GET /api/state</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-requests">GET /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests">POST /api/requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-approve">POST /api/requests/:id/approve</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-requests-id-reject">POST /api/requests/:id/reject</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-identities-id-decision">POST /api/identities/:id/decision</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-campaigns-id-triage">POST /api/campaigns/:id/triage</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-abac-evaluate">POST /api/abac/evaluate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-lifecycle-events">POST /api/lifecycle/events</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-orphans-scan">GET /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-orphans-scan">POST /api/orphans/scan</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#post-api-sla-simulate">POST /api/sla/simulate</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-identities">GET /api/identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-limit-400">GET /api/audit?limit=400</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-verify">GET /api/audit/verify</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#get-api-audit-export-csv">GET /api/audit/export.csv</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#formato-de-erro">Formato de erro</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#limites-e-comportamento">Limites e comportamento</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -972,7 +1067,7 @@ curl -sS -b cookies.txt -c cookies.txt \
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.1.0</span>
+        <span>Documentação pública do MVP v2.1.1</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

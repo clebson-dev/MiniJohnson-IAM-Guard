@@ -18,7 +18,7 @@ O MVP foi construído sobre cinco princípios:
 ```mermaid
 flowchart TB
     subgraph CLIENT["Navegador"]
-        HTML["index.html / login.html / setup.html"]
+        HTML["index.html / login.html / enroll.html / setup.html"]
         MAIN["main.js"]
         STORE["services/store.js"]
         PAGES["pages/*.js"]
@@ -88,7 +88,9 @@ O servidor:
 ## 4. Frontend
 
 - `public/index.html` é o shell autenticado com as cinco abas e os modais.
-- `public/login.html` e `public/setup.html` são páginas públicas independentes.
+- `public/login.html`, `public/enroll.html` e `public/setup.html` são páginas
+  públicas independentes. O `setup.html` só é servido com `SETUP_ENABLED=true`
+  (desenvolvimento); o `enroll.html` recebe o token no fragmento da URL.
 - `main.js` valida a sessão em `/api/auth/session`, busca o snapshot em
   `/api/state` e só então renderiza a aplicação.
 - `services/store.js` mantém o último snapshot e expõe ações assíncronas. Após

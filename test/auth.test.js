@@ -7,6 +7,7 @@ import {
   normalizeRecoveryCode,
   verifyTotp,
 } from '../server/auth.js';
+import { maskEmail } from '../server/utils.js';
 
 test('generateTotpSecret gera segredo base32 utilizável', () => {
   const secret = generateTotpSecret();
@@ -43,4 +44,12 @@ test('verifyTotp aceita código gerado para o segredo individual', async () => {
   assert.equal(verifyTotp(token, secret), true);
   assert.equal(verifyTotp(token, generateTotpSecret()), false);
   assert.equal(verifyTotp('12345', secret), false);
+});
+
+test('maskEmail não revela o endereço completo da conta', () => {
+  assert.equal(maskEmail('admin@minijohnson.local'), 'ad***@minijohnson.local');
+  assert.equal(maskEmail('a@b.com'), 'a***@b.com');
+  assert.equal(maskEmail('sem-arroba'), 'conta protegida');
+  assert.equal(maskEmail(''), 'conta protegida');
+  assert.ok(!maskEmail('carlos.silva@minijohnson.local').includes('carlos'));
 });

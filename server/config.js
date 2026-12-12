@@ -40,6 +40,10 @@ export const config = {
   demoPassword: process.env.DEMO_PASSWORD || 'MiniJohnson#2026',
   demoHints: process.env.DEMO_HINTS === 'true',
   setupToken: process.env.SETUP_TOKEN || '',
+  setupEnabled:
+    process.env.SETUP_ENABLED === 'true' ||
+    (process.env.SETUP_ENABLED !== 'false' && (process.env.NODE_ENV || 'development') !== 'production'),
+  enrollmentLinkMinutes: Number(process.env.ENROLLMENT_LINK_MINUTES || 15),
   appOrigin: process.env.APP_ORIGIN || '',
   logLevel: process.env.LOG_LEVEL || 'info',
   jobsEnabled: process.env.JOBS_ENABLED !== 'false',

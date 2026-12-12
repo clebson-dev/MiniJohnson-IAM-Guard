@@ -24,7 +24,7 @@ await pool.query(sql);
 
 const version = await pool.query(
   `INSERT INTO app_meta (key, value)
-   VALUES ('schema_version', '{"version": "2026.12.2"}'::jsonb)
+   VALUES ('schema_version', '{"version": "2026.12.3"}'::jsonb)
    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()
    RETURNING value`,
 );

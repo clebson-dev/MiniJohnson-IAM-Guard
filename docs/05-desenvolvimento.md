@@ -25,18 +25,20 @@ Preencha pelo menos:
 ```dotenv
 POSTGRES_PASSWORD=uma-senha-forte
 TOTP_ENCRYPTION_KEY=<32 bytes em base64>
-SETUP_TOKEN=<token aleatório>
 APP_ORIGIN=http://127.0.0.1:3000
 COOKIE_SECURE=false
 DEMO_PASSWORD="MiniJohnson#2026"
+# Bootstrap de desenvolvimento (opcional e nunca em produção):
+SETUP_ENABLED=true
+SETUP_TOKEN=<token aleatório>
 ```
 
 Gere os segredos:
 
 ```bash
-openssl rand -base64 32
-openssl rand -hex 32
-openssl rand -hex 24
+openssl rand -base64 32   # TOTP_ENCRYPTION_KEY
+openssl rand -hex 32      # SETUP_TOKEN (somente desenvolvimento)
+openssl rand -hex 24      # POSTGRES_PASSWORD
 ```
 
 Suba:
@@ -50,7 +52,9 @@ curl -fsS http://127.0.0.1:3000/healthz
 Acesse:
 
 - aplicação: `http://127.0.0.1:3000/login.html`
-- setup TOTP: `http://127.0.0.1:3000/setup.html?token=<SETUP_TOKEN>`
+- enrolment: no primeiro login ou por link one-time gerado na aba **Administração**
+- bootstrap de desenvolvimento: `http://127.0.0.1:3000/setup.html?token=<SETUP_TOKEN>`
+  (somente com `SETUP_ENABLED=true`)
 
 ### 2.2 Node.js + PostgreSQL local
 
@@ -62,9 +66,11 @@ npm run db:seed
 npm start
 ```
 
-O seed grava `demo/setup.json` quando `NODE_ENV !== 'production'`. O arquivo
-contém os segredos TOTP individuais de cada conta e não deve ser versionado.
-Em produção, use `/setup.html?token=<SETUP_TOKEN>` para exibir os QR Codes.
+O seed grava `demo/setup.json` apenas em desenvolvimento com
+`SEED_TOTP_MODE=individual`. O arquivo contém os segredos TOTP individuais de
+cada conta e não deve ser versionado. Com `SEED_TOTP_MODE=pending` — padrão em
+produção — as contas nascem sem segredo e o primeiro login conduz ao enrolment.
+O `/setup.html?token=...` é exclusivo de desenvolvimento (`SETUP_ENABLED=true`).
 
 ### 2.3 Variáveis de ambiente
 
@@ -85,8 +91,11 @@ Em produção, use `/setup.html?token=<SETUP_TOKEN>` para exibir os QR Codes.
 | `TOTP_ENCRYPTION_KEY` | Produção | — | 32 bytes em base64 |
 | `DEMO_PASSWORD` | Não | `MiniJohnson#2026` | Senha da seed (entre aspas por causa do `#`) |
 | `MFA_CHALLENGE_MINUTES` | Não | `5` | Validade do desafio entre senha e TOTP |
+| `ENROLLMENT_LINK_MINUTES` | Não | `15` | Validade do link one-time de enrolment (5 a 60) |
+| `SEED_TOTP_MODE` | Não | `pending` em produção, `individual` em dev | `pending`: contas sem segredo; `individual`: gera segredos e `demo/setup.json` em dev |
 | `DEMO_HINTS` | Não | `false` | Mostra dicas/contas na tela de login |
-| `SETUP_TOKEN` | Sim | vazio | Protege `/api/setup` e `/setup.html` |
+| `SETUP_ENABLED` | Não | `false` | Habilita `/setup.html` e `/api/setup` apenas em desenvolvimento |
+| `SETUP_TOKEN` | Dev | vazio | Protege o bootstrap `/api/setup` e `/setup.html` |
 | `JOBS_ENABLED` | Não | `true` | Liga os jobs de TTL/órfãos/SLA |
 | `AUTO_MIGRATE` | Não | `true` | Migração no start do container |
 | `LOG_LEVEL` | Não | `info` | Nível do Pino |
@@ -118,9 +127,12 @@ $env:SMOKE_BASE_URL='http://127.0.0.1:3000'; npm run smoke
 ```
 
 Os segredos TOTP individuais são resolvidos nesta ordem: `SMOKE_TOTP_SECRETS`
-(JSON `{ "email": "segredo" }`), `GET /api/setup?token=...` quando `SETUP_TOKEN`
-está definido e `demo/setup.json` no ambiente local. O fallback
-`DEMO_TOTP_SECRET` só existe para bancos antigos com segredo compartilhado.
+(JSON `{ "email": "segredo" }`), `GET /api/setup?token=...` quando
+`SETUP_ENABLED=true` e `SETUP_TOKEN` estão definidos, e `demo/setup.json` no
+ambiente local. O fallback `DEMO_TOTP_SECRET` só existe para bancos antigos com
+segredo compartilhado. Em ambientes com seed `pending`, nenhum segredo existe
+antes do primeiro login; nesse caso forneça `SMOKE_TOTP_SECRETS` ou valide o
+fluxo pelo navegador.
 
 O smoke test valida:
 
@@ -146,7 +158,10 @@ O smoke test valida:
 20. exportação CSV com hash chain;
 21. logout invalidando a sessão.
 
-> O smoke test **modifica o banco**. Depois dele, restaure a seed limpa.
+> O smoke test **modifica o banco**. Depois dele, restaure a seed limpa. Com a
+> seed de produção em modo `pending`, as contas voltam a exigir enrolment no
+> primeiro login; em desenvolvimento, use `SETUP_ENABLED=true` para o bootstrap
+> ou gere links one-time pelo ADMIN.
 
 ### 3.2 Restaurar a seed limpa
 
@@ -375,6 +390,8 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - [ ] `ID-005` está pendente e elegível para triagem XAI.
 - [ ] Campanha `CAMP-Q4-2026` com D+5 e D+7 visíveis.
 - [ ] Login testado com admin, sponsor, aprovador, CISO e auditor.
+- [ ] Aba **Administração** visível apenas para ADMIN e link one-time validado.
+- [ ] `/setup.html` e `/api/setup` retornam 404 em produção.
 - [ ] Solicitação normal e privilegiada testadas.
 - [ ] SoD validada.
 - [ ] Decisão, ABAC, ciclo de vida, órfãos e SLA validados.
@@ -416,6 +433,10 @@ Os testes cobrem utilitários e regras puras. O smoke test cobre o fluxo E2E.
 - Migração e seed executadas no PostgreSQL 16.
 - Smoke test E2E verde localmente e na URL pública.
 - Login em duas etapas com TOTP individual dos cinco perfis principais.
+- Enrolment seguro validado localmente e no navegador: seed pendente, link
+  one-time no fragmento, confirmação de senha, QR, recovery codes, uso único,
+  reset de MFA, RBAC da aba ADMIN e auditoria.
+- `/setup.html` e `/api/setup` bloqueados em produção (404).
 - Persistência confirmada após reinício do container.
 - SPA sem CDN, com CSP restritiva.
 - Portal de documentação gerado em `public/docs` e servido estaticamente.

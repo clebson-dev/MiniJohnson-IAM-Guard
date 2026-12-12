@@ -6,6 +6,8 @@ Esta página separa o que é real, o que é simulado e o que fica para a próxim
 
 - Backend Fastify com rotas, validação Zod, transações e PostgreSQL 16.
 - Login em duas etapas com Argon2id, TOTP individual, códigos de recuperação, sessões persistidas e cookie `HttpOnly`.
+- Aba **Administração** para `ADMIN`, com lista de contas, link one-time de enrolment e reset assistido de MFA.
+- Enrolment por link one-time com token no fragmento da URL, hash no banco, validade curta, uso único e confirmação de senha.
 - RBAC, segregação de funções, ownership e dupla aprovação para privilégio.
 - Solicitações, aprovações, provisionamento, TTL e campanha persistidos.
 - Motor ABAC executado e persistido no servidor.
@@ -68,6 +70,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 24. **Sem observabilidade dedicada.** Logs do Docker e `/healthz`.
 25. **Sem testes de carga.**
 26. **Sem acessibilidade certificada.** Há skip link, foco, contraste e responsividade, mas não uma auditoria WCAG formal.
+27. **Sem envio automático de e-mail.** O ADMIN copia o link ou usa a ação `mailto:`; a entrega por SMTP fica para uma próxima fase.
 
 ## O que o produto não é
 
@@ -84,7 +87,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 
 - SSO/SAML/OIDC com MFA individual.
 - FIDO2/WebAuthn.
-- Painel administrativo na SPA: usuários, NHI, contratos, conectores, cofre, jobs e branding.
+- Painel administrativo expandido na SPA: usuários, NHI, contratos, conectores, cofre, jobs e branding.
 - Criação, rotação e revogação de NHI com proprietário humano responsável.
 - Catálogo real de entitlements.
 - Delegação e ausência de aprovadores.
@@ -124,6 +127,17 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - Auditoria de acessibilidade WCAG.
 
 ## Changelog
+
+### v2.1.1 — dezembro/2026 (enrolment seguro e links one-time)
+
+- `/setup.html` e `/api/setup` passam a ser exclusivos de desenvolvimento (`SETUP_ENABLED=false` por padrão); em produção retornam 404.
+- Seed de produção em `SEED_TOTP_MODE=pending`: contas nascem sem segredo e configuram o autenticador no primeiro login.
+- Aba **Administração** restrita a `ADMIN`, com lista de contas, geração de link one-time e reset de TOTP.
+- Links de enrolment com 256 bits, hash no banco, validade de 15 minutos (5–60), uso único, 5 tentativas e confirmação de senha.
+- Token do link no fragmento (`/enroll.html#token=...`), fora dos logs de servidor e proxy; o segredo só aparece após a senha.
+- Reset de MFA apaga TOTP/recovery, invalida links pendentes e revoga sessões.
+- Novos eventos de auditoria para geração de link, enrolment por link e reset administrativo.
+- Schema `2026.12.3`: tabela `enrollment_tokens`, `password_verified_at` e `totp_pending_created_at`.
 
 ### v2.1.0 — dezembro/2026 (TOTP individual e login em duas etapas)
 
@@ -177,7 +191,7 @@ O selo **Integrações dry-run** aparece na interface. Nenhuma credencial corpor
 - **Minor** — nova funcionalidade compatível.
 - **Patch** — correção, documentação ou ajuste interno.
 
-A versão atual do app é `2.1.0`; o schema é `2026.12.2`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
+A versão atual do app é `2.1.1`; o schema é `2026.12.3`; a política XAI é `2026.12-v1`. Mudanças de política devem atualizar a versão e o changelog.
 
 ## Próximas leituras
 

@@ -46,7 +46,7 @@ curl -sS -b cookies.txt \
   https://minijohnsoniamguard.clebson.dev.br/api/state
 ```
 
-O código TOTP muda a cada 30 segundos. Em automação, gere-o com a semente **daquele usuário**; nunca coloque a semente no código-fonte. Cada conta tem um segredo próprio, configurável em `/setup.html?token=...` ou pelo enrolment no primeiro login.
+O código TOTP muda a cada 30 segundos. Em automação, gere-o com a semente **daquele usuário**; nunca coloque a semente no código-fonte. Cada conta tem um segredo próprio, configurado no primeiro login ou por um link one-time gerado pelo ADMIN. O endpoint de bootstrap `/api/setup` existe apenas em desenvolvimento (`SETUP_ENABLED=true`).
 
 ### Origem e CSRF
 
@@ -68,12 +68,18 @@ O cookie `SameSite=Lax` é a primeira camada; a validação de origem é a camad
 | --- | --- | --- | --- |
 | `GET` | `/healthz` | Público | Prontidão do processo (sem banco) |
 | `GET` | `/api/health` | Público | Saúde da API e do banco |
-| `GET` | `/api/setup?token=...` | Token de setup | Bootstrap operacional: QR Codes e segredos TOTP individuais |
+| `GET` | `/api/setup?token=...` | Token de setup (dev) | Bootstrap de desenvolvimento; 404 em produção |
 | `POST` | `/api/auth/login` | Público | Etapa 1: valida e-mail + senha e cria o desafio de MFA |
 | `POST` | `/api/auth/login/totp` | Público + desafio | Etapa 2: valida TOTP/recovery e cria a sessão |
 | `POST` | `/api/auth/enroll/verify` | Público + desafio | Confirma o enrolment e devolve recovery codes |
+| `POST` | `/api/enrollment/inspect` | Público | Valida o link one-time e mascara o e-mail |
+| `POST` | `/api/enrollment/start` | Público | Confirma a senha e revela o QR/segredo pendente |
+| `POST` | `/api/enrollment/verify` | Público | Ativa o TOTP, cria sessão e devolve recovery codes |
 | `POST` | `/api/auth/logout` | Público | Encerra a sessão |
 | `GET` | `/api/auth/session` | Público | Usuário da sessão atual ou `null` |
+| `GET` | `/api/admin/users` | `ADMIN` | Lista contas e estado de MFA |
+| `POST` | `/api/admin/users/:id/enrollment-link` | `ADMIN` | Gera link one-time de enrolment |
+| `POST` | `/api/admin/users/:id/reset-totp` | `ADMIN` | Apaga TOTP/recovery e revoga sessões |
 | `GET` | `/api/config` | Público | Modo da aplicação e configuração visível |
 | `GET` | `/api/state` | Autenticado | Estado completo usado pela interface |
 | `GET` | `/api/requests` | Autenticado | Lista solicitações |
@@ -145,7 +151,7 @@ Resposta quando a conta ainda não tem TOTP (enrolment):
 {
   "status": "enrollment_required",
   "email": "seu.email@example.com",
-  "issuer": "MJ IAM Guard",
+  "issuer": "MiniJohnson IAM Guard",
   "challengeExpiresAt": "2026-12-11T12:05:00.000Z",
   "enrollment": {
     "secret": "BASE32SECRET",
@@ -189,6 +195,68 @@ Resposta:
 ```
 
 Os códigos de recuperação são exibidos **uma única vez**; o banco guarda apenas o hash SHA-256 de cada um. O evento `AUTH_TOTP_ENROLLED` é auditado.
+
+### `POST /api/enrollment/inspect`
+
+Valida um link one-time de enrolment gerado pelo ADMIN. O token de 256 bits é
+enviado no corpo, nunca na URL do servidor.
+
+```json
+{
+  "token": "TOKEN_ONE_TIME"
+}
+```
+
+Resposta: `{ "emailMasked": "fe***@minijohnson.local", "expiresAt": "..." }`.
+O e-mail completo não é revelado. Link inválido, expirado ou já usado retorna
+404; tentativas excessivas retornam 429.
+
+### `POST /api/enrollment/start`
+
+Confirma a senha atual do próprio usuário e inicia o enrolment.
+
+```json
+{
+  "token": "TOKEN_ONE_TIME",
+  "password": "SUA_SENHA"
+}
+```
+
+Resposta: `{ "status": "totp_required", "enrollment": { "secret": "...", "uri": "...", "qrDataUrl": "data:image/png;base64,..." } }`.
+O segredo só aparece depois da senha correta. Cada token aceita no máximo 5
+tentativas e expira em `ENROLLMENT_LINK_MINUTES` (15 por padrão).
+
+### `POST /api/enrollment/verify`
+
+Ativa o TOTP com o primeiro código do autenticador.
+
+```json
+{
+  "token": "TOKEN_ONE_TIME",
+  "code": "123456"
+}
+```
+
+Resposta: `{ "user": { ... }, "recoveryCodes": ["ABCD-EFGH", "..."] }`. O token
+é consumido, as sessões antigas são revogadas, uma nova sessão é criada e o
+evento é auditado. O link é de uso único.
+
+### `GET /api/admin/users`
+
+Lista contas com papel, título, estado de MFA, data de enrolment e validade do
+link ativo. Exige `ADMIN`; qualquer outro papel autenticado recebe 403.
+
+### `POST /api/admin/users/:id/enrollment-link`
+
+Gera um link one-time `/enroll.html#token=...`. O token fica no fragmento da URL
+e não é enviado ao servidor nem registrado em logs de proxy. A resposta inclui
+`link`, `expiresAt` e os dados públicos do usuário. Requer `ADMIN`.
+
+### `POST /api/admin/users/:id/reset-totp`
+
+Apaga o segredo TOTP, os códigos de recuperação e os links pendentes do usuário,
+revoga todas as sessões e registra auditoria. O próximo login volta ao enrolment.
+Requer `ADMIN`.
 
 ### `POST /api/auth/logout`
 

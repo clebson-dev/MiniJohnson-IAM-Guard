@@ -31,7 +31,7 @@
           <span>IAM Guard · Docs</span>
         </span>
       </a>
-      <span class="doc-version">MVP v2.1.0</span>
+      <span class="doc-version">MVP v2.1.1</span>
 
       <div class="doc-header-actions">
         <button type="button" class="doc-search-trigger" id="search-open" aria-label="Buscar na documentação">
@@ -64,7 +64,7 @@
       <div class="doc-sidebar-inner">
         <div class="doc-sidebar-note">
           <span class="doc-sidebar-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
-          <p><strong>Documentação oficial</strong><br />MVP v2.1.0 · 2026</p>
+          <p><strong>Documentação oficial</strong><br />MVP v2.1.1 · 2026</p>
         </div>
         <nav class="doc-nav">
         <div class="doc-nav-section">
@@ -127,7 +127,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <span>7 min de leitura</span>
             <span class="doc-meta-dot" aria-hidden="true"></span>
-            <span>Atualizado em 11 de dezembro de 2026</span>
+            <span>Atualizado em 12 de dezembro de 2026</span>
           </div>
         </header>
 
@@ -187,6 +187,11 @@ app_meta (metadados de schema/seed)
 <td><code>token_hash</code></td>
 </tr>
 <tr>
+<td><code>enrollment_tokens</code></td>
+<td>Links one-time de enrolment gerados pelo ADMIN</td>
+<td><code>token_hash</code></td>
+</tr>
+<tr>
 <td><code>vendors</code></td>
 <td>Fornecedores terceiros e seu tipo</td>
 <td><code>uuid</code></td>
@@ -239,10 +244,17 @@ app_meta (metadados de schema/seed)
 </tbody></table></div>
 <h3 id="users" class="anchor-heading"><a class="anchor-link" href="#users" aria-label="Link direto para users">#</a><code>users</code></h3>
 <p>Campos principais: <code>name</code>, <code>email</code> (único), <code>password_hash</code>, <code>role</code>, <code>title</code>, <code>totp_secret</code>, <code>totp_pending_secret</code>, <code>totp_enabled</code>, <code>totp_enrolled_at</code>, <code>recovery_codes</code>, <code>disabled</code>, <code>created_at</code>.</p>
-<p>O hash de senha usa <strong>Argon2id</strong> com memória de 19.456 KiB, 2 iterações e paralelismo 1. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser gravado. <code>totp_pending_secret</code> guarda o segredo temporário do enrolment; <code>recovery_codes</code> guarda apenas hashes SHA-256 dos códigos de recuperação.</p>
+<p>O hash de senha usa <strong>Argon2id</strong> com memória de 19.456 KiB, 2 iterações e paralelismo 1. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser gravado. <code>totp_pending_secret</code> guarda o segredo temporário do enrolment; <code>recovery_codes</code> guarda apenas hashes SHA-256 dos códigos de recuperação. Com <code>SEED_TOTP_MODE=pending</code>, as contas nascem sem segredo e só o recebem no primeiro login ou por link one-time.</p>
 <h3 id="auth-challenges" class="anchor-heading"><a class="anchor-link" href="#auth-challenges" aria-label="Link direto para auth_challenges">#</a><code>auth_challenges</code></h3>
 <p>Desafio emitido após a senha correta e antes do segundo fator. Campos: <code>token_hash</code>, <code>user_id</code>, <code>purpose</code> (<code>LOGIN</code> ou <code>ENROLL</code>), <code>attempts</code>, <code>ip</code>, <code>user_agent</code>, <code>created_at</code>, <code>expires_at</code>.</p>
 <p>O token opaco vai no cookie <code>HttpOnly</code> <code>mj_mfa</code>; o banco guarda apenas o hash. O desafio expira em 5 minutos, aceita no máximo 5 tentativas e é apagado após o uso.</p>
+<h3 id="enrollment-tokens" class="anchor-heading"><a class="anchor-link" href="#enrollment-tokens" aria-label="Link direto para enrollment_tokens">#</a><code>enrollment_tokens</code></h3>
+<p>Links one-time de configuração de autenticador gerados pelo ADMIN. Campos:
+<code>user_id</code>, <code>token_hash</code>, <code>created_by</code>, <code>created_at</code>, <code>expires_at</code>, <code>used_at</code>,
+<code>attempts</code>, <code>password_verified_at</code>. O token de 256 bits só existe no link
+entregue ao usuário; o banco guarda o hash SHA-256. A validade padrão é de 15
+minutos (<code>ENROLLMENT_LINK_MINUTES</code>, entre 5 e 60), o uso é único, o limite é de 5
+tentativas e a confirmação da senha atual é obrigatória antes de revelar o QR.</p>
 <h3 id="sessions" class="anchor-heading"><a class="anchor-link" href="#sessions" aria-label="Link direto para sessions">#</a><code>sessions</code></h3>
 <p>O token opaco fica apenas no cookie; o banco guarda <code>sha256(token)</code> em <code>token_hash</code>. Campos: <code>user_id</code>, <code>created_at</code>, <code>expires_at</code>, <code>ip</code>, <code>user_agent</code>, <code>revoked_at</code>.</p>
 <p>A sessão padrão dura 8 horas (<code>SESSION_HOURS</code>). Sessões expiradas ou revogadas são rejeitadas na resolução. O job diário das 06:45 remove sessões expiradas há mais de 7 dias e desafios de MFA vencidos.</p>
@@ -348,7 +360,7 @@ app_meta (metadados de schema/seed)
 <p>Trilha append-only com <code>event_type</code>, rótulos de identidade e ator, ação, justificativa, evidência, <code>payload</code> JSONB, <code>prev_hash</code> e <code>hash</code>.</p>
 <p>Um trigger bloqueia <code>UPDATE</code> e <code>DELETE</code>. A inserção usa trava de advisory para manter a cadeia serializada.</p>
 <h3 id="app-meta" class="anchor-heading"><a class="anchor-link" href="#app-meta" aria-label="Link direto para app_meta">#</a><code>app_meta</code></h3>
-<p>Metadados chave-valor: <code>schema_version</code>, <code>seed_version</code>, <code>demo_seed_at</code>. O schema atual é <code>2026.12.2</code>.</p>
+<p>Metadados chave-valor: <code>schema_version</code>, <code>seed_version</code>, <code>demo_seed_at</code>. O schema atual é <code>2026.12.3</code>.</p>
 <h2 id="enums-e-estados" class="anchor-heading"><a class="anchor-link" href="#enums-e-estados" aria-label="Link direto para Enums e estados">#</a>Enums e estados</h2>
 <h3 id="papeis-users-role" class="anchor-heading"><a class="anchor-link" href="#papeis-users-role" aria-label="Link direto para Papéis ( users.role )">#</a>Papéis (<code>users.role</code>)</h3>
 <p><code>ADMIN</code>, <code>SPONSOR</code>, <code>THIRD_PARTY</code>, <code>IAM_ANALYST</code>, <code>APPROVER</code>, <code>AUDITOR</code>, <code>CISO</code>.</p>
@@ -595,7 +607,7 @@ app_meta (metadados de schema/seed)
               <p class="doc-toc-title">Nesta página</p>
               
     <ul class="doc-toc-list">
-      <li class="doc-toc-item doc-toc-level-2"><a href="#visao-geral">Visão geral</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#tabelas">Tabelas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#users">users</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auth-challenges">auth_challenges</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sessions">sessions</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#vendors-e-contracts">vendors e contracts</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#systems">systems</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identities">identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#requests">requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#approvals">approvals</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#abac-evaluations">abac_evaluations</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#audit-log">audit_log</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#app-meta">app_meta</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#enums-e-estados">Enums e estados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#papeis-users-role">Papéis ( users.role )</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-contrato">Status de contrato</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#criticidade-de-sistema">Criticidade de sistema</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-campanha">Status de campanha</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-identidade">Status de identidade</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#risco">Risco</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#recomendacao-do-agente">Recomendação do agente</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#decisao-de-recertificacao">Decisão de recertificação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-solicitacao">Status de solicitação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#etapas-e-decisoes-de-aprovacao">Etapas e decisões de aprovação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#convencoes-de-identificadores">Convenções de identificadores</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#baseline-da-seed">Baseline da seed</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#campos-derivados-na-api">Campos derivados na API</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#indices-e-integridade">Índices e integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#retencao">Retenção</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
+      <li class="doc-toc-item doc-toc-level-2"><a href="#visao-geral">Visão geral</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#tabelas">Tabelas</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#users">users</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#auth-challenges">auth_challenges</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#enrollment-tokens">enrollment_tokens</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#sessions">sessions</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#vendors-e-contracts">vendors e contracts</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#systems">systems</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#identities">identities</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#requests">requests</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#approvals">approvals</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#abac-evaluations">abac_evaluations</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#audit-log">audit_log</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#app-meta">app_meta</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#enums-e-estados">Enums e estados</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#papeis-users-role">Papéis ( users.role )</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-contrato">Status de contrato</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#criticidade-de-sistema">Criticidade de sistema</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-campanha">Status de campanha</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-identidade">Status de identidade</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#risco">Risco</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#recomendacao-do-agente">Recomendação do agente</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#decisao-de-recertificacao">Decisão de recertificação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#status-de-solicitacao">Status de solicitação</a></li><li class="doc-toc-item doc-toc-level-3"><a href="#etapas-e-decisoes-de-aprovacao">Etapas e decisões de aprovação</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#convencoes-de-identificadores">Convenções de identificadores</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#baseline-da-seed">Baseline da seed</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#campos-derivados-na-api">Campos derivados na API</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#indices-e-integridade">Índices e integridade</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#retencao">Retenção</a></li><li class="doc-toc-item doc-toc-level-2"><a href="#proximas-leituras">Próximas leituras</a></li>
     </ul>
     <a class="doc-toc-top" href="#topo">Voltar ao topo</a>
   
@@ -607,7 +619,7 @@ app_meta (metadados de schema/seed)
     <div class="doc-footer-inner">
       <div>
         <strong>MiniJohnson IAM Guard</strong>
-        <span>Documentação pública do MVP v2.1.0</span>
+        <span>Documentação pública do MVP v2.1.1</span>
       </div>
       <div class="doc-footer-meta">
         <span>Dados sintéticos · Integrações dry-run</span>

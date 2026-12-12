@@ -176,6 +176,104 @@ export async function deleteChallenge(token) {
   await query('DELETE FROM auth_challenges WHERE token_hash = $1', [sha256(token)]);
 }
 
+/**
+ * Gera um link de enrolment/recuperação de autenticador. O token em claro é
+ * retornado uma única vez; o banco guarda apenas o hash. Links anteriores não
+ * usados do mesmo usuário são invalidados.
+ */
+export async function createEnrollmentToken(
+  userId,
+  createdBy,
+  request,
+  ttlMinutes = config.enrollmentLinkMinutes,
+) {
+  const token = randomToken(32);
+  const minutes = Math.max(5, Math.min(60, Number(ttlMinutes) || config.enrollmentLinkMinutes));
+  const expiresAt = new Date(Date.now() + minutes * 60_000);
+
+  await query('DELETE FROM enrollment_tokens WHERE expires_at < now()');
+  await query('UPDATE enrollment_tokens SET used_at = now() WHERE user_id = $1 AND used_at IS NULL', [
+    userId,
+  ]);
+  await query(
+    `INSERT INTO enrollment_tokens (token_hash, user_id, created_by, expires_at, ip, user_agent)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      sha256(token),
+      userId,
+      createdBy ?? null,
+      expiresAt,
+      request.ip ?? null,
+      String(request.headers['user-agent'] ?? '').slice(0, 300),
+    ],
+  );
+
+  return { token, expiresAt };
+}
+
+export async function resolveEnrollmentToken(token) {
+  if (!token) return null;
+  const row = await one(
+    `SELECT e.token_hash, e.attempts, e.expires_at, e.used_at, e.password_verified_at,
+            u.id, u.name, u.email, u.password_hash, u.role, u.title,
+            u.totp_pending_secret, u.totp_pending_created_at,
+            u.totp_enabled, u.disabled
+       FROM enrollment_tokens e
+       JOIN users u ON u.id = e.user_id
+      WHERE e.token_hash = $1`,
+    [sha256(token)],
+  );
+
+  if (!row || row.disabled || row.used_at) return null;
+  if (new Date(row.expires_at).getTime() <= Date.now()) return null;
+  return row;
+}
+
+export async function markEnrollmentPasswordVerified(token) {
+  if (!token) return;
+  await query(
+    `UPDATE enrollment_tokens
+        SET password_verified_at = now()
+      WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()`,
+    [sha256(token)],
+  );
+}
+
+export async function registerEnrollmentTokenAttempt(token) {
+  if (!token) return null;
+  const row = await one(
+    'UPDATE enrollment_tokens SET attempts = attempts + 1 WHERE token_hash = $1 RETURNING attempts',
+    [sha256(token)],
+  );
+  return row?.attempts ?? null;
+}
+
+export async function invalidateEnrollmentToken(token) {
+  if (!token) return;
+  await query('UPDATE enrollment_tokens SET used_at = now() WHERE token_hash = $1 AND used_at IS NULL', [
+    sha256(token),
+  ]);
+}
+
+export async function consumeEnrollmentToken(token) {
+  if (!token) return null;
+  const row = await one(
+    `UPDATE enrollment_tokens
+        SET used_at = now()
+      WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()
+      RETURNING user_id`,
+    [sha256(token)],
+  );
+  return row?.user_id ?? null;
+}
+
+export async function revokeUserSessions(userId) {
+  if (!userId) return;
+  await query('UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL', [
+    userId,
+  ]);
+}
+
 export function setChallengeCookie(reply, token, expiresAt) {
   reply.setCookie(CHALLENGE_COOKIE, token, {
     path: '/',
@@ -290,4 +388,5 @@ export function assertSameOrigin(request) {
 export async function pruneSessions() {
   await query('DELETE FROM sessions WHERE expires_at < now() - interval \'7 days\'');
   await query('DELETE FROM auth_challenges WHERE expires_at < now()');
+  await query('DELETE FROM enrollment_tokens WHERE expires_at < now() - interval \'7 days\'');
 }

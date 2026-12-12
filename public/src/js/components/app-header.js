@@ -28,7 +28,7 @@ export function createAppHeader() {
                   <div class="brand-name">MiniJohnson <span class="brand-suffix">IAM Guard</span></div>
                   <p class="brand-tagline">Governança, Certificação e Recertificação de Acessos de Terceiros (ABAC + PAM + Agente Autônomo)</p>
                   <div class="header-badges">
-                    <span class="chip chip-neutral">MVP v2.1.0</span>
+                    <span class="chip chip-neutral">MVP v2.1.1</span>
                     <span id="connectors-badge" class="chip chip-brand" title="Integrações Jira, Entra ID, PAM e ERP simuladas nesta fase">Integrações dry-run</span>
                   </div>
                 </div>
@@ -79,6 +79,9 @@ export function createAppHeader() {
                 <i data-lucide="file-search" class="w-3.5 h-3.5"></i> Auditoria & Exceções
                 <span id="badge-orphans" class="tab-count tab-count-alert">0</span>
               </button>
+              <button type="button" role="tab" aria-selected="false" data-tab="admin" id="nav-tab-admin" class="nav-tab tab-inactive hidden">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i> Administração
+              </button>
             </nav>
           </div>
         </header>
@@ -119,6 +122,9 @@ export function createAppHeader() {
       const canCreate = ['ADMIN', 'SPONSOR', 'IAM_ANALYST'].includes(user?.role);
       const createButton = qs('#btn-new-request');
       if (createButton) createButton.classList.toggle('hidden', !canCreate);
+
+      const adminTab = qs('#nav-tab-admin');
+      if (adminTab) adminTab.classList.toggle('hidden', user?.role !== 'ADMIN');
 
       const connectors = qs('#connectors-badge');
       if (connectors && state.meta?.connectors) {

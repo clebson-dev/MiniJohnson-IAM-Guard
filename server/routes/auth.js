@@ -8,6 +8,7 @@ import {
   SESSION_COOKIE,
   clearChallengeCookie,
   clearSessionCookie,
+  consumeEnrollmentToken,
   createChallenge,
   createSession,
   decryptTotpSecret,
@@ -17,10 +18,15 @@ import {
   generateRecoveryCodes,
   generateTotpSecret,
   hashRecoveryCode,
+  invalidateEnrollmentToken,
+  markEnrollmentPasswordVerified,
   normalizeEmail,
   registerChallengeAttempt,
+  registerEnrollmentTokenAttempt,
   resolveChallenge,
+  resolveEnrollmentToken,
   resolveSession,
+  revokeUserSessions,
   setChallengeCookie,
   setSessionCookie,
   totpProvisioningUri,
@@ -28,7 +34,7 @@ import {
   verifyTotp,
 } from '../auth.js';
 import { appendAudit } from '../audit.js';
-import { httpError, mapUser, roleLabel, writerName } from '../utils.js';
+import { httpError, mapUser, maskEmail, roleLabel, writerName } from '../utils.js';
 
 const loginSchema = z.object({
   email: z.string().email().max(200),
@@ -39,7 +45,22 @@ const mfaSchema = z.object({
   token: z.string().trim().min(6).max(20),
 });
 
+const enrollmentTokenSchema = z.object({
+  token: z.string().trim().min(20).max(200),
+});
+
+const enrollmentPasswordSchema = z.object({
+  token: z.string().trim().min(20).max(200),
+  password: z.string().min(8).max(200),
+});
+
+const enrollmentVerifySchema = z.object({
+  token: z.string().trim().min(20).max(200),
+  code: z.string().trim().min(6).max(20),
+});
+
 const MFA_MAX_ATTEMPTS = 5;
+const PENDING_SECRET_MINUTES = 20;
 
 function safeEqual(left, right) {
   const a = Buffer.from(String(left));
@@ -48,11 +69,23 @@ function safeEqual(left, right) {
 }
 
 async function createEnrollmentChallenge(user, request, reply) {
-  const secret = generateTotpSecret();
-  await query('UPDATE users SET totp_pending_secret = $1, totp_enabled = false WHERE id = $2', [
-    encryptTotpSecret(secret),
-    user.id,
-  ]);
+  const pendingSecret = decryptTotpSecret(user.totp_pending_secret);
+  const pendingAge = user.totp_pending_created_at
+    ? Date.now() - new Date(user.totp_pending_created_at).getTime()
+    : Number.POSITIVE_INFINITY;
+  const canReuse = pendingSecret && pendingAge < PENDING_SECRET_MINUTES * 60_000;
+  const secret = canReuse ? pendingSecret : generateTotpSecret();
+
+  if (!canReuse) {
+    await query(
+      `UPDATE users
+          SET totp_pending_secret = $1,
+              totp_pending_created_at = now(),
+              totp_enabled = false
+        WHERE id = $2`,
+      [encryptTotpSecret(secret), user.id],
+    );
+  }
 
   const challenge = await createChallenge(user, 'ENROLL', request);
   setChallengeCookie(reply, challenge.token, challenge.expiresAt);
@@ -70,6 +103,29 @@ async function createEnrollmentChallenge(user, request, reply) {
       qrDataUrl,
     },
   };
+}
+
+async function loadEnrollmentToken(token) {
+  const row = await resolveEnrollmentToken(token);
+  if (!row) {
+    throw httpError(
+      404,
+      'Link de configuração inválido ou expirado. Solicite um novo link ao administrador.',
+      'ENROLLMENT_LINK_INVALID',
+    );
+  }
+
+  const attempts = await registerEnrollmentTokenAttempt(token);
+  if (attempts !== null && attempts > MFA_MAX_ATTEMPTS) {
+    await invalidateEnrollmentToken(token);
+    throw httpError(
+      429,
+      'Muitas tentativas neste link. Solicite um novo link ao administrador.',
+      'ENROLLMENT_TOO_MANY_ATTEMPTS',
+    );
+  }
+
+  return row;
 }
 
 async function loadChallenge(request, reply, purpose) {
@@ -248,6 +304,7 @@ export default async function authRoutes(app) {
         `UPDATE users
             SET totp_secret = $1,
                 totp_pending_secret = NULL,
+                totp_pending_created_at = NULL,
                 totp_enabled = true,
                 totp_enrolled_at = now(),
                 recovery_codes = $2::jsonb
@@ -273,6 +330,176 @@ export default async function authRoutes(app) {
       }).catch((error) => app.log.error({ err: error }, 'falha ao auditar enrolment'));
 
       return { user: mapUser(challenge), recoveryCodes };
+    },
+  );
+
+  /**
+   * Link one-time de configuração (gerado por um ADMIN): etapa 1 apenas
+   * identifica a conta de forma mascarada. O token vai no fragmento da URL e
+   * nunca é registrado em logs de servidor.
+   */
+  app.post(
+    '/api/enrollment/inspect',
+    { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
+    async (request) => {
+      const parsed = enrollmentTokenSchema.safeParse(request.body);
+      if (!parsed.success) {
+        throw httpError(404, 'Link de configuração inválido ou expirado.', 'ENROLLMENT_LINK_INVALID');
+      }
+
+      const row = await resolveEnrollmentToken(parsed.data.token);
+      if (!row) {
+        throw httpError(
+          404,
+          'Link de configuração inválido ou expirado. Solicite um novo link ao administrador.',
+          'ENROLLMENT_LINK_INVALID',
+        );
+      }
+
+      return {
+        status: 'password_required',
+        emailMasked: maskEmail(row.email),
+        expiresAt: row.expires_at,
+      };
+    },
+  );
+
+  /**
+   * Etapa 2 do link: confirma a senha atual e revela o QR/segredo pendente.
+   * O segredo só é exibido depois da senha, mesmo com o link em mãos.
+   */
+  app.post(
+    '/api/enrollment/start',
+    { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
+    async (request) => {
+      const parsed = enrollmentPasswordSchema.safeParse(request.body);
+      if (!parsed.success) {
+        throw httpError(400, 'Informe o link e a senha atual.', 'INVALID_ENROLLMENT');
+      }
+
+      const row = await loadEnrollmentToken(parsed.data.token);
+      const passwordOk = await verifyPassword(row.password_hash, parsed.data.password);
+      if (!passwordOk) {
+        throw httpError(401, 'Senha incorreta.', 'INVALID_CREDENTIALS');
+      }
+
+      let secret = decryptTotpSecret(row.totp_pending_secret);
+      if (!secret) {
+        secret = generateTotpSecret();
+        await query(
+          `UPDATE users
+              SET totp_pending_secret = $1,
+                  totp_pending_created_at = now(),
+                  totp_enabled = false
+            WHERE id = $2`,
+          [encryptTotpSecret(secret), row.id],
+        );
+      }
+
+      await markEnrollmentPasswordVerified(parsed.data.token);
+
+      const uri = totpProvisioningUri(row.email, secret);
+      const qrDataUrl = await QRCode.toDataURL(uri, { margin: 1, width: 320 });
+
+      await appendAudit({
+        eventType: 'AUTH_ENROLLMENT_LINK_OPENED',
+        identityLabel: row.name,
+        actorId: row.id,
+        actorLabel: writerName(row),
+        action: 'Link de configuração de autenticador aberto',
+        justification: 'Senha atual confirmada antes de exibir o QR Code do novo TOTP.',
+        evidence: `ENROLL-LINK-${row.id.slice(0, 8)}`,
+        payload: { ip: request.ip, method: 'ENROLLMENT_LINK' },
+      }).catch((error) => app.log.error({ err: error }, 'falha ao auditar abertura de link'));
+
+      return {
+        status: 'totp_required',
+        email: row.email,
+        issuer: config.totpIssuer,
+        expiresAt: row.expires_at,
+        enrollment: { secret, uri, qrDataUrl },
+      };
+    },
+  );
+
+  /**
+   * Etapa 3 do link: valida o primeiro código TOTP, ativa o autenticador,
+   * consome o link, revoga sessões antigas e devolve os códigos de recuperação.
+   */
+  app.post(
+    '/api/enrollment/verify',
+    { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
+    async (request, reply) => {
+      const parsed = enrollmentVerifySchema.safeParse(request.body);
+      if (!parsed.success) {
+        throw httpError(400, 'Informe o código de 6 dígitos do autenticador.', 'INVALID_MFA');
+      }
+
+      const row = await loadEnrollmentToken(parsed.data.token);
+      if (!row.password_verified_at) {
+        throw httpError(
+          401,
+          'Confirme sua senha novamente antes de ativar o autenticador.',
+          'ENROLLMENT_PASSWORD_REQUIRED',
+        );
+      }
+
+      const secret = decryptTotpSecret(row.totp_pending_secret);
+      if (!secret || !verifyTotp(parsed.data.code, secret)) {
+        throw httpError(401, 'Código inválido. Gere um novo código no autenticador.', 'INVALID_MFA');
+      }
+
+      const recoveryCodes = generateRecoveryCodes();
+      const hashedCodes = recoveryCodes.map(hashRecoveryCode);
+
+      const consumedUserId = await consumeEnrollmentToken(parsed.data.token);
+      if (!consumedUserId) {
+        throw httpError(
+          404,
+          'Link de configuração inválido ou expirado. Solicite um novo link ao administrador.',
+          'ENROLLMENT_LINK_INVALID',
+        );
+      }
+
+      const updated = await one(
+        `UPDATE users
+            SET totp_secret = $1,
+                totp_pending_secret = NULL,
+                totp_pending_created_at = NULL,
+                totp_enabled = true,
+                totp_enrolled_at = now(),
+                recovery_codes = $2::jsonb
+          WHERE id = $3 AND disabled = false
+          RETURNING id, name, email, role, title, totp_enabled`,
+        [encryptTotpSecret(secret), JSON.stringify(hashedCodes), consumedUserId],
+      );
+
+      if (!updated) {
+        throw httpError(404, 'Conta indisponível.', 'ENROLLMENT_USER_UNAVAILABLE');
+      }
+
+      await revokeUserSessions(updated.id);
+      const session = await createSession(updated, request);
+      setSessionCookie(reply, session.token, session.expiresAt);
+      clearChallengeCookie(reply);
+
+      await appendAudit({
+        eventType: 'AUTH_TOTP_ENROLLED',
+        identityLabel: updated.name,
+        actorId: updated.id,
+        actorLabel: writerName(updated),
+        action: 'Enrolment de TOTP individual via link one-time',
+        justification: 'Autenticador configurado pelo próprio usuário após confirmação de senha.',
+        evidence: `MFA-${updated.id.slice(0, 8)}`,
+        payload: {
+          role: updated.role,
+          ip: request.ip,
+          recoveryCodes: recoveryCodes.length,
+          method: 'ENROLLMENT_LINK',
+        },
+      }).catch((error) => app.log.error({ err: error }, 'falha ao auditar enrolment por link'));
+
+      return { ok: true, user: mapUser(updated), recoveryCodes };
     },
   );
 
@@ -335,6 +562,9 @@ export default async function authRoutes(app) {
    * autenticador pela primeira vez.
    */
   app.get('/api/setup', async (request) => {
+    if (!config.setupEnabled) {
+      throw httpError(404, 'Não encontrado.', 'NOT_FOUND');
+    }
     if (!config.setupToken || !safeEqual(request.query?.token ?? '', config.setupToken)) {
       throw httpError(404, 'Não encontrado.', 'NOT_FOUND');
     }

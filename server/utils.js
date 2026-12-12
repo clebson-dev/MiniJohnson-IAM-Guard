@@ -124,6 +124,16 @@ export function writerName(user) {
   return `${user.name}${user.title ? ` (${user.title})` : ''}`;
 }
 
+export function maskEmail(email) {
+  const value = String(email ?? '');
+  const at = value.indexOf('@');
+  if (at <= 0) return 'conta protegida';
+  const local = value.slice(0, at);
+  const domain = value.slice(at + 1);
+  const visible = local.slice(0, Math.min(2, local.length));
+  return `${visible}${'*'.repeat(Math.max(3, local.length - visible.length))}@${domain}`;
+}
+
 export function mapUser(row) {
   if (!row) return null;
   return {

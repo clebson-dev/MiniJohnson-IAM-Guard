@@ -36,6 +36,7 @@ app_meta (metadados de schema/seed)
 | `users` | Contas humanas da plataforma, com papel, TOTP individual e recovery codes | `uuid` |
 | `sessions` | Sessões opacas; guarda o hash do token | `token_hash` |
 | `auth_challenges` | Desafios curtos entre senha e TOTP/enrolment | `token_hash` |
+| `enrollment_tokens` | Links one-time de enrolment gerados pelo ADMIN | `token_hash` |
 | `vendors` | Fornecedores terceiros e seu tipo | `uuid` |
 | `contracts` | Contratos por fornecedor, com vigência e status | `uuid` |
 | `systems` | Sistemas internos, criticidade e proprietário | `uuid` |
@@ -51,13 +52,22 @@ app_meta (metadados de schema/seed)
 
 Campos principais: `name`, `email` (único), `password_hash`, `role`, `title`, `totp_secret`, `totp_pending_secret`, `totp_enabled`, `totp_enrolled_at`, `recovery_codes`, `disabled`, `created_at`.
 
-O hash de senha usa **Argon2id** com memória de 19.456 KiB, 2 iterações e paralelismo 1. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser gravado. `totp_pending_secret` guarda o segredo temporário do enrolment; `recovery_codes` guarda apenas hashes SHA-256 dos códigos de recuperação.
+O hash de senha usa **Argon2id** com memória de 19.456 KiB, 2 iterações e paralelismo 1. Cada usuário tem um segredo TOTP próprio, cifrado com AES-256-GCM antes de ser gravado. `totp_pending_secret` guarda o segredo temporário do enrolment; `recovery_codes` guarda apenas hashes SHA-256 dos códigos de recuperação. Com `SEED_TOTP_MODE=pending`, as contas nascem sem segredo e só o recebem no primeiro login ou por link one-time.
 
 ### `auth_challenges`
 
 Desafio emitido após a senha correta e antes do segundo fator. Campos: `token_hash`, `user_id`, `purpose` (`LOGIN` ou `ENROLL`), `attempts`, `ip`, `user_agent`, `created_at`, `expires_at`.
 
 O token opaco vai no cookie `HttpOnly` `mj_mfa`; o banco guarda apenas o hash. O desafio expira em 5 minutos, aceita no máximo 5 tentativas e é apagado após o uso.
+
+### `enrollment_tokens`
+
+Links one-time de configuração de autenticador gerados pelo ADMIN. Campos:
+`user_id`, `token_hash`, `created_by`, `created_at`, `expires_at`, `used_at`,
+`attempts`, `password_verified_at`. O token de 256 bits só existe no link
+entregue ao usuário; o banco guarda o hash SHA-256. A validade padrão é de 15
+minutos (`ENROLLMENT_LINK_MINUTES`, entre 5 e 60), o uso é único, o limite é de 5
+tentativas e a confirmação da senha atual é obrigatória antes de revelar o QR.
 
 ### `sessions`
 
@@ -131,7 +141,7 @@ Um trigger bloqueia `UPDATE` e `DELETE`. A inserção usa trava de advisory para
 
 ### `app_meta`
 
-Metadados chave-valor: `schema_version`, `seed_version`, `demo_seed_at`. O schema atual é `2026.12.2`.
+Metadados chave-valor: `schema_version`, `seed_version`, `demo_seed_at`. O schema atual é `2026.12.3`.
 
 ## Enums e estados
 

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#D71600" />
+  <title>Configurar autenticador — MiniJohnson IAM Guard</title>
+  <link rel="stylesheet" href="/src/css/tailwind.css" />
+  <link rel="stylesheet" href="/src/css/fonts.css" />
+  <link rel="stylesheet" href="/src/css/styles.css" />
+</head>
+<body class="auth-page enroll-page">
+  <main class="auth-shell">
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">&amp;</span>
+      <div class="brand-copy">
+        <div class="brand-name">MiniJohnson <span class="brand-suffix">IAM Guard</span></div>
+        <div class="brand-tagline">Configuração segura de MFA</div>
+      </div>
+    </div>
+
+    <div id="enroll-loading" class="auth-card meta">
+      Validando link de configuração...
+    </div>
+
+    <div id="enroll-error" class="auth-card hidden">
+      <h1 class="panel-title">Não foi possível abrir o link</h1>
+      <p id="enroll-error-message" class="panel-subtitle">Link inválido ou expirado.</p>
+      <a href="/login.html" class="btn btn-secondary mt-4">Voltar ao login</a>
+    </div>
+
+    <form id="enroll-password-form" class="auth-card hidden" method="post" action="/api/enrollment/start">
+      <h1 class="panel-title">Configurar autenticador</h1>
+      <p class="panel-subtitle">
+        Link one-time para a conta <strong id="enroll-account">—</strong>.
+      </p>
+      <div class="alert alert-warning mt-4">
+        <strong>Confirme sua identidade.</strong>
+        Informe sua senha atual para ver o QR Code. O link expira em
+        <span id="enroll-expiry">—</span> e só pode ser usado uma vez.
+      </div>
+
+      <div class="mt-4">
+        <label for="enroll-password" class="field-label">Senha atual</label>
+        <input id="enroll-password" name="password" type="password" autocomplete="current-password"
+          class="input input-lg" required placeholder="Sua senha" />
+      </div>
+
+      <div id="enroll-password-error" class="alert alert-danger mt-4 hidden"></div>
+
+      <button type="submit" id="enroll-password-submit" class="btn btn-primary btn-lg btn-block mt-4">
+        <i data-lucide="key-round" class="w-4 h-4"></i>
+        <span>Continuar</span>
+      </button>
+      <p class="field-hint mt-3">
+        O link não contém o segredo TOTP. Ele só é exibido depois da confirmação da senha.
+      </p>
+    </form>
+
+    <form id="enroll-qr-form" class="auth-card hidden" method="post" action="/api/enrollment/verify">
+      <h1 class="panel-title">Escaneie o QR Code</h1>
+      <p class="panel-subtitle">
+        Conta <strong id="enroll-qr-email">—</strong>. Use Google Authenticator, Microsoft Authenticator,
+        1Password ou Bitwarden.
+      </p>
+
+      <div class="login-enroll-qr">
+        <img id="enroll-qr" alt="QR code do novo TOTP individual" width="220" height="220" />
+      </div>
+
+      <div class="login-enroll-secret">
+        <span class="field-label">Segredo manual</span>
+        <code id="enroll-secret" class="mono break-all text-xs">—</code>
+        <button type="button" id="enroll-copy-secret" class="btn btn-ghost btn-xs">Copiar</button>
+      </div>
+
+      <div class="mt-4">
+        <label for="enroll-code" class="field-label">Código de 6 dígitos do autenticador</label>
+        <input id="enroll-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+          pattern="[0-9]{6}" maxlength="6" required class="input input-lg mono tracking-[0.35em]"
+          placeholder="000000" />
+      </div>
+
+      <div id="enroll-qr-error" class="alert alert-danger mt-4 hidden"></div>
+
+      <button type="submit" id="enroll-verify" class="btn btn-primary btn-lg btn-block mt-4">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>Ativar autenticador</span>
+      </button>
+      <div class="login-form-actions">
+        <button type="button" id="enroll-back" class="link">Voltar</button>
+      </div>
+    </form>
+
+    <div id="enroll-recovery-panel" class="auth-card hidden">
+      <h1 class="panel-title">Autenticador ativado</h1>
+      <div class="alert alert-warning mt-3">
+        <strong>Guarde estes códigos de recuperação.</strong>
+        Eles são exibidos uma única vez e substituem o TOTP se você perder o autenticador.
+      </div>
+      <ul id="enroll-recovery-codes" class="login-recovery-codes"></ul>
+      <button type="button" id="enroll-copy-codes" class="btn btn-secondary btn-sm mt-3">Copiar códigos</button>
+      <a href="/" class="btn btn-primary btn-lg btn-block mt-4">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <span>Acessar a plataforma</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/src/js/enroll.js"></script>
+</body>
+</html>

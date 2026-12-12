@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { config } from './config.js';
 import { pool, withTransaction } from './db.js';
@@ -16,6 +16,14 @@ const DEMO_PASSWORD = config.demoPassword;
 const FORCE = process.env.FORCE_SEED === 'true';
 const ALLOW_DESTRUCTIVE =
   config.nodeEnv !== 'production' || process.env.ALLOW_DESTRUCTIVE_SEED === 'true';
+const TOTP_MODE =
+  process.env.SEED_TOTP_MODE || (config.nodeEnv === 'production' ? 'pending' : 'individual');
+
+if (!['pending', 'individual'].includes(TOTP_MODE)) {
+  throw new Error('SEED_TOTP_MODE deve ser "pending" ou "individual".');
+}
+
+const PENDING_ENROLLMENT = TOTP_MODE === 'pending';
 
 const USERS = [
   {
@@ -305,15 +313,15 @@ async function seedDemo() {
   await withTransaction(async (db) => {
     if (FORCE) {
       await db.query(`TRUNCATE approvals, requests, abac_evaluations, identities, systems,
-        contracts, vendors, campaigns, sessions, auth_challenges, users, audit_log, app_meta RESTART IDENTITY CASCADE`);
+        contracts, vendors, campaigns, sessions, auth_challenges, enrollment_tokens, users, audit_log, app_meta RESTART IDENTITY CASCADE`);
     }
 
     for (const user of USERS) {
-      const totpSecret = generateTotpSecret();
+      const totpSecret = PENDING_ENROLLMENT ? null : generateTotpSecret();
       const result = await db.query(
         `INSERT INTO users
            (name, email, password_hash, role, title, totp_secret, totp_enabled, totp_enrolled_at)
-         VALUES ($1, $2, $3, $4, $5, $6, true, now())
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          RETURNING id`,
         [
           user.name,
@@ -321,18 +329,22 @@ async function seedDemo() {
           passwordHash,
           user.role,
           user.title,
-          encryptTotpSecret(totpSecret),
+          totpSecret ? encryptTotpSecret(totpSecret) : null,
+          !PENDING_ENROLLMENT,
+          PENDING_ENROLLMENT ? null : new Date(),
         ],
       );
       userIds[user.key] = result.rows[0].id;
-      totpAccounts.push({
-        name: user.name,
-        email: normalizeEmail(user.email),
-        role: user.role,
-        title: user.title,
-        totpSecret,
-        provisioningUri: totpProvisioningUri(normalizeEmail(user.email), totpSecret),
-      });
+      if (totpSecret) {
+        totpAccounts.push({
+          name: user.name,
+          email: normalizeEmail(user.email),
+          role: user.role,
+          title: user.title,
+          totpSecret,
+          provisioningUri: totpProvisioningUri(normalizeEmail(user.email), totpSecret),
+        });
+      }
     }
 
     for (const vendor of VENDORS) {
@@ -549,7 +561,7 @@ async function seedDemo() {
 
     await db.query(
       `INSERT INTO app_meta (key, value) VALUES
-        ('seed_version', '{"version":"2026.12.2"}'::jsonb),
+        ('seed_version', '{"version":"2026.12.3"}'::jsonb),
         ('demo_seed_at', jsonb_build_object('at', now()))
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
     );
@@ -559,13 +571,17 @@ async function seedDemo() {
     ...account,
     password: DEMO_PASSWORD,
   }));
+  const setupFile = path.join(config.root, 'demo', 'setup.json');
 
-  if (config.nodeEnv !== 'production') {
+  if (PENDING_ENROLLMENT) {
+    // Evita deixar credenciais antigas de uma seed anterior em desenvolvimento.
+    await rm(setupFile, { force: true }).catch(() => {});
+  } else if (config.nodeEnv !== 'production') {
     try {
-      const demoDir = path.join(config.root, 'demo');
+      const demoDir = path.dirname(setupFile);
       await mkdir(demoDir, { recursive: true });
       await writeFile(
-        path.join(demoDir, 'setup.json'),
+        setupFile,
         JSON.stringify(
           {
             generatedAt: new Date().toISOString(),
@@ -584,9 +600,19 @@ async function seedDemo() {
 
   console.log('[seed] concluído.');
   console.log(`[seed] ${USERS.length} usuários, ${IDENTITIES.length} identidades, ${VENDORS.length} fornecedores.`);
-  console.log(`[seed] senha de demonstração: ${DEMO_PASSWORD}`);
-  console.log(`[seed] TOTP individual gerado para ${totpAccounts.length} usuários.`);
-  console.log('[seed] Use /setup.html?token=<SETUP_TOKEN> para exibir os QR codes individuais.');
+  if (config.nodeEnv !== 'production') {
+    console.log(`[seed] senha de demonstração: ${DEMO_PASSWORD}`);
+  } else {
+    console.log('[seed] senha de demonstração definida por DEMO_PASSWORD (não exibida em produção).');
+  }
+
+  if (PENDING_ENROLLMENT) {
+    console.log('[seed] contas criadas pendentes de primeiro-login; nenhum segredo TOTP foi gerado.');
+    console.log('[seed] cada usuário configura o autenticador no primeiro acesso ou por link one-time gerado pelo ADMIN.');
+  } else {
+    console.log(`[seed] TOTP individual gerado para ${totpAccounts.length} usuários.`);
+    console.log('[seed] Use /setup.html?token=<SETUP_TOKEN> (somente desenvolvimento) para exibir os QR codes.');
+  }
 
   await pool.end();
 }

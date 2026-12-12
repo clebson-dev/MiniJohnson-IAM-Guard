@@ -39,7 +39,7 @@ O MiniJohnson IAM Guard combina quatro ideias:
 
 ## O que o MVP entrega
 
-O MVP v2.1.0 é uma aplicação full-stack com:
+O MVP v2.1.1 é uma aplicação full-stack com:
 
 - cinco abas funcionais: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC, Campanha e Auditoria & Exceções;
 - login local em duas etapas: Argon2id + TOTP individual, com códigos de recuperação e sessões persistidas em PostgreSQL;
@@ -53,7 +53,7 @@ O MVP v2.1.0 é uma aplicação full-stack com:
 - deploy em Docker Compose atrás de Cloudflare Tunnel.
 
 <div class="callout callout-info">
-<p><strong>Escopo desta documentação.</strong> Ela descreve o MVP v2.1.0 e é pública. Credenciais de demonstração, tokens, chaves e endereços internos não são publicados aqui; são entregues separadamente aos operadores.</p>
+<p><strong>Escopo desta documentação.</strong> Ela descreve o MVP v2.1.1 e é pública. Credenciais de demonstração, tokens, chaves e endereços internos não são publicados aqui; são entregues separadamente aos operadores.</p>
 </div>
 
 ## O que é dry-run

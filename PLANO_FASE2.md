@@ -39,10 +39,46 @@
 - [x] **Testes**: `test/auth.test.js` cobre segredos, recovery codes e TOTP; `npm test` com 19 testes verdes
 
 ### Critérios de aceitação
-- [ ] Login funciona em duas etapas visivelmente no navegador (validar no deploy)
-- [ ] Dois usuários diferentes conseguem usar TOTPs diferentes simultaneamente (validar no deploy)
+- [x] Login funciona em duas etapas visivelmente no navegador (validado localmente e em produção)
+- [ ] Dois usuários diferentes conseguem usar TOTPs diferentes simultaneamente (validado localmente; produção depende do re-seed para gerar segredos individuais)
 - [x] Sem segredo TOTP compartilhado hardcoded no código ou no `.env` público
-- [x] `npm test` continua passando (19 testes)
+- [x] `npm test` continua passando (20 testes)
+- [x] Deploy em produção com schema `2026.12.2`, seed preservada e smoke de login em duas etapas aprovado
+
+---
+
+## Fase 1.5 — Enrolment seguro e links one-time (implementada, deploy pendente)
+
+**Objetivo:** Eliminar o risco operacional do `/setup.html?token=...` (token estático com acesso a todos os segredos) antes do re-seed de produção.
+
+### Decisões
+
+- `/setup.html` e `/api/setup` são **exclusivos de desenvolvimento**. Em produção ficam desabilitados por padrão (`SETUP_ENABLED=false`).
+- A seed de produção cria contas **pendentes de primeiro-login**: sem `totp_secret`, sem recovery codes e sem segredos em arquivo. Cada usuário configura o autenticador no próprio login.
+- O ADMIN pode gerar um **link one-time por usuário** (hash no banco, token no fragmento da URL, validade de 15 min, uso único, confirmação da senha atual).
+- O link nunca contém o segredo no e-mail/URL: o QR e o segredo só aparecem depois da senha. O e-mail, quando usado, leva apenas o link.
+- Reset assistido pelo ADMIN apaga o TOTP e os recovery codes e revoga as sessões; o próximo login volta ao enrolment.
+
+### Tarefas
+
+- [x] `SETUP_ENABLED` e bloqueio de `/setup.html` + `/api/setup` fora de desenvolvimento
+- [x] Tabela `enrollment_tokens` com hash, expiração, tentativas, `password_verified_at` e `used_at`
+- [x] Seed `SEED_TOTP_MODE=pending` em produção (dev mantém `individual` + `demo/setup.json`)
+- [x] Endpoints `POST /api/enrollment/inspect`, `/start` e `/verify` com rate limit e auditoria
+- [x] Endpoints ADMIN `GET /api/admin/users`, `POST /api/admin/users/:id/enrollment-link` e `POST /api/admin/users/:id/reset-totp`
+- [x] Aba **Administração** na SPA, visível apenas para `ADMIN`, com geração de link, cópia, e-mail pré-preenchido e reset de MFA
+- [x] Página `/enroll.html#token=...` com senha, QR, confirmação TOTP e recovery codes
+- [x] Reutilização segura do segredo pendente por até 20 min (evita invalidar o QR ao recarregar)
+- [x] E2E local: 18 verificações aprovadas (seed pendente, link, senha, TOTP, uso único, reset, RBAC e auditoria)
+- [ ] Deploy em produção com schema `2026.12.3` e validação do fluxo no navegador
+
+### Critérios de aceitação
+- [x] `/setup.html` e `/api/setup` retornam 404 em produção
+- [x] Nenhum segredo TOTP é exposto ao ADMIN ou em URL/e-mail
+- [x] Link expira, é de uso único e exige a senha do próprio usuário
+- [x] Reset revoga sessões e volta ao primeiro-login
+- [x] Apenas `ADMIN` acessa as rotas e a aba administrativa
+- [ ] Deploy validado em produção
 
 ---
 
@@ -144,9 +180,10 @@
 ## Ordem sugerida de execução
 
 1. **Fase 1 (Auth/TOTP individual)** — Fundamento de segurança; afeta login e sessão.
-2. **Fase 2 (Rebranding)** — Baixa complexidade, alto impacto visual; facilita open source futuro.
-3. **Fase 3 (Painel Admin)** — Depende da auth já estar sólida (para proteger rotas de admin).
-4. **Fase 4 (Cofre abstrato)** — Depende do painel admin existir para expor a configuração.
+2. **Fase 1.5 (Enrolment seguro)** — Fecha o risco do `/setup` antes do re-seed; entrega a primeira área ADMIN.
+3. **Fase 2 (Rebranding)** — Baixa complexidade, alto impacto visual; facilita open source futuro.
+4. **Fase 3 (Painel Admin)** — Expande a aba já criada na Fase 1.5.
+5. **Fase 4 (Cofre abstrato)** — Depende do painel admin existir para expor a configuração.
 
 ---
 
@@ -163,5 +200,5 @@
 
 ## Próximo passo imediato
 
-Sair do **Plan mode** e começar a implementar pela **Fase 1 (TOTP individual e fluxo de login em 2 etapas)**, seguida do rebranding.
+Publicar a Fase 1.5 em produção (schema `2026.12.3`, sem re-seed destrutivo) e validar o link one-time no navegador. Em seguida, iniciar a **Fase 2 (rebranding)**. O re-seed destrutivo continua pendente de confirmação explícita do usuário.
 

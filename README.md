@@ -27,14 +27,17 @@ sessões, auditoria persistida e deploy em produção.
 | Item | Valor |
 | --- | --- |
 | Senha de todos os usuários | `MiniJohnson#2026` |
-| Segredo TOTP | Individual por usuário, gerado pela seed |
-| QR Code / configuração do autenticador | `/setup.html?token=<SETUP_TOKEN>` |
+| Segredo TOTP | Individual por usuário, configurado no primeiro login |
+| Configuração do autenticador | Enrolment no primeiro login ou link one-time gerado pelo ADMIN |
 
-O `SETUP_TOKEN` fica no `.env` do servidor e não deve ser divulgado. A página de
-setup mostra um QR Code e o segredo individual de cada conta. O login acontece
-em duas etapas: primeiro e-mail e senha; depois o código de 6 dígitos do
-autenticador daquela conta. No primeiro acesso sem TOTP configurado, a própria
-tela de login conduz o enrolment e exibe os códigos de recuperação uma única vez.
+O login acontece em duas etapas: primeiro e-mail e senha; depois o código de 6
+dígitos do autenticador daquela conta. Em produção, as contas nascem pendentes
+de primeiro-login: o próprio login conduz ao QR Code e exibe os códigos de
+recuperação uma única vez. O ADMIN também pode gerar um link one-time de 15
+minutos na aba **Administração**, sem nunca ver o segredo.
+
+O `/setup.html?token=<SETUP_TOKEN>` existe apenas em desenvolvimento
+(`SETUP_ENABLED=true`) e é desabilitado por padrão em produção.
 
 | Usuário | E-mail | Papel | Uso |
 | --- | --- | --- | --- |
@@ -51,9 +54,12 @@ tela de login conduz o enrolment e exibe os códigos de recuperação uma única
 
 - Cinco abas funcionais: Visão Geral, Inventário & Matriz, Ciclo de Vida & ABAC,
   Campanha e Auditoria & Exceções.
+- Aba **Administração** restrita ao papel `ADMIN`, com lista de contas, geração
+  de link one-time para enrolment e reset assistido de TOTP.
 - Login local em duas etapas: e-mail + senha Argon2id e, depois, TOTP individual
   de 6 dígitos; sessão em banco e cookie `HttpOnly`, `SameSite=Lax` e `Secure`
-  atrás de HTTPS. Enrolment individual com códigos de recuperação.
+  atrás de HTTPS. Enrolment individual com códigos de recuperação e links
+  one-time com hash no banco, validade curta e confirmação de senha.
 - PostgreSQL 16 com migrações idempotentes e seed de demonstração.
 - Solicitações de acesso com ticket Jira (dry-run), aprovação do proprietário e
   aprovação adicional do CISO para acesso privilegiado.
@@ -109,7 +115,7 @@ flowchart LR
 | Autenticação | Argon2id, TOTP (`otplib`), sessões em PostgreSQL |
 | Banco | PostgreSQL 16 |
 | Deploy | Docker Compose, Cloudflare Tunnel, Debian 12 em CT LXC |
-| Testes | 13 testes unitários com `node:test` + smoke test E2E com `otplib` |
+| Testes | 20 testes unitários com `node:test` + smoke test E2E com `otplib` |
 
 ## Como executar localmente
 
@@ -119,7 +125,8 @@ Pré-requisitos: Docker com Compose.
 
 ```bash
 cp .env.example .env
-# Edite o .env: POSTGRES_PASSWORD, TOTP_ENCRYPTION_KEY, SETUP_TOKEN e APP_ORIGIN
+# Edite o .env: POSTGRES_PASSWORD, TOTP_ENCRYPTION_KEY e APP_ORIGIN
+# Para usar o bootstrap /setup.html em desenvolvimento: SETUP_ENABLED=true e SETUP_TOKEN
 docker compose up -d --build
 ```
 
@@ -130,14 +137,16 @@ APP_ORIGIN=http://127.0.0.1:3000
 COOKIE_SECURE=false
 ```
 
-Depois acesse `http://127.0.0.1:3000/login.html` e configure o autenticador em
-`http://127.0.0.1:3000/setup.html?token=<SETUP_TOKEN>`.
+Depois acesse `http://127.0.0.1:3000/login.html`. O primeiro login de cada conta
+conduz ao enrolment do autenticador. Em desenvolvimento, o ADMIN também pode
+gerar links one-time na aba **Administração**; o `/setup.html` continua
+disponível apenas com `SETUP_ENABLED=true`.
 
 Para gerar segredos:
 
 ```bash
 openssl rand -base64 32   # TOTP_ENCRYPTION_KEY (32 bytes)
-openssl rand -hex 32      # SETUP_TOKEN
+openssl rand -hex 32      # SETUP_TOKEN (somente desenvolvimento)
 openssl rand -hex 24      # POSTGRES_PASSWORD
 ```
 
@@ -193,17 +202,19 @@ $env:SMOKE_BASE_URL='https://sua-url-publica.example'; npm run smoke
 ├── public/
 │   ├── index.html              # Shell da aplicação autenticada
 │   ├── login.html              # Login em duas etapas (senha + TOTP)
-│   ├── setup.html              # QR Code do autenticador (token privado)
+│   ├── enroll.html             # Enrolment por link one-time (token no fragmento)
+│   ├── setup.html              # Bootstrap TOTP (somente desenvolvimento)
 │   ├── 404.html                # Página de erro estática
 │   ├── src/css/                # Tailwind compilado + estilos
 │   ├── src/js/
 │   │   ├── main.js             # Bootstrap autenticado
 │   │   ├── login.js            # Fluxo de login
-│   │   ├── setup.js            # Fluxo de configuração TOTP
+│   │   ├── enroll.js           # Enrolment por link one-time
+│   │   ├── setup.js            # Bootstrap TOTP de desenvolvimento
 │   │   ├── services/api.js     # Cliente HTTP e tratamento de 401
 │   │   ├── services/store.js   # Snapshot da API + ações assíncronas
 │   │   ├── components/         # Cabeçalho, cards, gráficos e modais
-│   │   └── pages/              # As cinco abas
+│   │   └── pages/              # Cinco abas + Administração (ADMIN)
 │   ├── simulator/              # Simulador visual estático (HTML/CSS/JS)
 │   ├── docs/                   # Portal de documentação gerado
 │   ├── vendor/                 # Chart.js e Lucide locais

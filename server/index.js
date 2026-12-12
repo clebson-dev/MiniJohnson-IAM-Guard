@@ -10,6 +10,7 @@ import { assertSameOrigin } from './auth.js';
 import { startJobs, stopJobs } from './jobs.js';
 import authRoutes from './routes/auth.js';
 import coreRoutes from './routes/core.js';
+import adminRoutes from './routes/admin.js';
 
 const app = Fastify({
   logger: {
@@ -53,7 +54,11 @@ await app.register(rateLimit, {
   allowList: [],
 });
 
-app.addHook('onRequest', async (request) => {
+app.addHook('onRequest', async (request, reply) => {
+  const pathname = request.url.split('?')[0];
+  if (!config.setupEnabled && pathname === '/setup.html') {
+    return reply.callNotFound();
+  }
   if (request.url.startsWith('/api/')) {
     assertSameOrigin(request);
   }
@@ -61,7 +66,11 @@ app.addHook('onRequest', async (request) => {
 
 app.addHook('onSend', async (request, reply, payload) => {
   reply.header('X-Content-Type-Options', 'nosniff');
-  if (request.url.startsWith('/api/auth') || request.url.startsWith('/api/setup')) {
+  if (
+    request.url.startsWith('/api/auth') ||
+    request.url.startsWith('/api/setup') ||
+    request.url.startsWith('/api/enrollment')
+  ) {
     reply.header('Cache-Control', 'no-store');
   } else if (!request.url.startsWith('/api/')) {
     reply.header('Cache-Control', 'no-cache');
@@ -83,6 +92,7 @@ app.setErrorHandler((error, request, reply) => {
 
 await app.register(authRoutes);
 await app.register(coreRoutes);
+await app.register(adminRoutes);
 
 await app.register(fastifyStatic, {
   root: path.join(config.root, 'public'),

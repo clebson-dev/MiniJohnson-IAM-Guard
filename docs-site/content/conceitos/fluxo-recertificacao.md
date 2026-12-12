@@ -1,6 +1,6 @@
 # Fluxo de Recertificação (Campanha + XAI)
 
-Este fluxo descreve o ciclo de recertificação de acessos no MiniJohnson IAM Guard MVP v2.1.0: da campanha à decisão humana, passando pela recomendação do agente XAI e pelos jobs automáticos de TTL, órfãos e SLA.
+Este fluxo descreve o ciclo de recertificação de acessos no MiniJohnson IAM Guard MVP v2.1.1: da campanha à decisão humana, passando pela recomendação do agente XAI e pelos jobs automáticos de TTL, órfãos e SLA.
 
 ## Diagrama do fluxo
 

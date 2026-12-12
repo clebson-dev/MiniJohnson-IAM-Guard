@@ -44,7 +44,9 @@ o navegador vai para `/` ou para o parâmetro `next`.
 
 ### `public/setup.html` + `src/js/setup.js`
 
-Página protegida por token para configurar o autenticador.
+Página de **bootstrap de desenvolvimento** para configurar o autenticador.
+Exige `SETUP_ENABLED=true`; em produção retorna 404. Nunca deve ser exposta
+publicamente.
 
 | ID | Uso |
 | --- | --- |
@@ -52,7 +54,24 @@ Página protegida por token para configurar o autenticador.
 | `#setup-warning` | Aviso sobre segredos individuais e token privado |
 | `#setup-accounts` | Container com um cartão por conta (QR Code, segredo, URI e botão copiar) |
 
-A página chama `GET /api/setup?token=...` e monta os cartões dinamicamente. Sem token válido, retorna 404.
+A página chama `GET /api/setup?token=...` e monta os cartões dinamicamente. Sem
+token válido, retorna 404. Em produção o fluxo recomendado é o enrolment no
+primeiro login ou o link one-time gerado pelo ADMIN em `/enroll.html#token=...`.
+
+### `public/enroll.html` + `src/js/enroll.js`
+
+Página de enrolment por link one-time. O token vem no fragmento
+(`/enroll.html#token=...`), é removido da barra de endereço após a leitura e
+nunca é enviado ao servidor como parte da URL. A página pede a senha atual,
+exibe o QR Code e o segredo somente após a confirmação, valida o primeiro código
+TOTP e mostra os códigos de recuperação uma única vez.
+
+| ID | Uso |
+| --- | --- |
+| `#enroll-loading`, `#enroll-error` | Validação do link e mensagens de erro |
+| `#enroll-password-form`, `#enroll-password` | Confirmação da senha atual |
+| `#enroll-qr-form`, `#enroll-qr`, `#enroll-secret`, `#enroll-code` | QR, segredo e confirmação TOTP |
+| `#enroll-recovery-panel`, `#enroll-recovery-codes` | Códigos de recuperação exibidos uma única vez |
 
 ### `public/simulator/`
 
@@ -234,10 +253,16 @@ Ações do store:
 | POST | `/api/auth/login` | Público, 10/min | Valida e-mail + senha e cria o desafio de MFA |
 | POST | `/api/auth/login/totp` | Público + desafio, 10/min | Valida TOTP/recovery e cria a sessão |
 | POST | `/api/auth/enroll/verify` | Público + desafio, 10/min | Confirma o enrolment e devolve recovery codes |
+| POST | `/api/enrollment/inspect` | Público, 10/min | Valida o link one-time e mascara o e-mail |
+| POST | `/api/enrollment/start` | Público, 10/min | Confirma a senha e revela o QR/segredo pendente |
+| POST | `/api/enrollment/verify` | Público, 10/min | Ativa o TOTP, cria sessão e devolve recovery codes |
 | POST | `/api/auth/logout` | Público | Revoga sessão e limpa cookie |
 | GET | `/api/auth/session` | Público | Retorna usuário da sessão ou `null` |
 | GET | `/api/config` | Público | Modo, dicas e contas demo |
-| GET | `/api/setup` | Token | QR Codes e segredos TOTP individuais |
+| GET | `/api/setup` | Token | Bootstrap de desenvolvimento (404 fora de dev) |
+| GET | `/api/admin/users` | ADMIN | Lista contas e estado de MFA |
+| POST | `/api/admin/users/:id/enrollment-link` | ADMIN | Gera link one-time de enrolment |
+| POST | `/api/admin/users/:id/reset-totp` | ADMIN | Apaga TOTP/recovery e revoga sessões |
 
 ### 8.2 Rotas de negócio
 

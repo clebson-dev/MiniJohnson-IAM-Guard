@@ -53,7 +53,10 @@ explicável e auditoria encadeada.
 ## Credenciais de demonstração
 
 - Senha: `MiniJohnson#2026`
-- TOTP: individual por usuário; configure em `/setup.html?token=<SETUP_TOKEN>`
+- TOTP: individual por usuário; configurado no primeiro login ou por link
+  one-time gerado pelo ADMIN
+- Bootstrap `/setup.html?token=<SETUP_TOKEN>`: somente desenvolvimento
+  (`SETUP_ENABLED=true`)
 - Códigos de recuperação: exibidos uma única vez no enrolment
 
 As contas e seus papéis estão no [README](../README.md#credenciais-de-demonstração).

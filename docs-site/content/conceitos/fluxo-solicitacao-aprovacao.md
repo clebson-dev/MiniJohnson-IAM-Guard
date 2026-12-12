@@ -1,6 +1,6 @@
 # Fluxo de Solicitação e Aprovação de Acesso
 
-Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.1.0: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.
+Este fluxo descreve o ciclo completo de concessão de acesso de terceiros no MiniJohnson IAM Guard MVP v2.1.1: da solicitação à aprovação, passando pela segregação de funções (SoD) e pelo provisionamento com TTL.
 
 ## Diagrama do fluxo
 
