@@ -125,41 +125,6 @@ async function redirectIfAuthenticated() {
   return false;
 }
 
-async function loadDemoHints() {
-  try {
-    const config = await api.get('/api/config');
-    if (!config.demoHints) return;
-
-    const hints = document.getElementById('demo-hints');
-    const password = document.getElementById('demo-password');
-    const list = document.getElementById('demo-accounts');
-    if (!hints || !list) return;
-
-    hints.classList.remove('hidden');
-    if (password) password.textContent = config.demoPassword || '—';
-
-    list.innerHTML = '';
-    for (const account of config.demoAccounts || []) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'login-demo-account';
-      const left = document.createElement('span');
-      left.className = 'truncate min-w-0';
-      left.textContent = `${account.name} — ${account.email}`;
-      const right = document.createElement('span');
-      right.className = 'account-role';
-      right.textContent = account.roleLabel || account.role;
-      button.append(left, right);
-      button.addEventListener('click', () => {
-        emailInput.value = account.email;
-        passwordInput.focus();
-      });
-      list.appendChild(button);
-    }
-  } catch {
-    // Dicas são opcionais.
-  }
-}
 
 document.getElementById('toggle-password')?.addEventListener('click', () => {
   const isPassword = passwordInput.type === 'password';
@@ -282,5 +247,4 @@ document.getElementById('copy-enroll-secret')?.addEventListener('click', async (
 });
 
 await redirectIfAuthenticated();
-await loadDemoHints();
 refreshIcons();
