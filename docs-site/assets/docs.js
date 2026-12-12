@@ -25,6 +25,7 @@
       }
     }
     themeLabel();
+    window.dispatchEvent(new CustomEvent('mj:theme-change', { detail: { theme } }));
   }
 
   themeLabel();
