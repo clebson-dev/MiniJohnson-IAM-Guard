@@ -36,7 +36,7 @@
 - [x] **Ajustar seed**: segredo TOTP único por usuário; `demo/setup.json` só em desenvolvimento
 - [x] **Backend**: login em duas etapas (`/api/auth/login` → `/api/auth/login/totp`), desafio `mj_mfa`, enrolment (`/api/auth/enroll/verify`) e `/api/setup` com QR Codes individuais
 - [x] **Frontend**: tela 1 (e-mail + senha), tela 2 (TOTP/recovery), enrolment com QR e códigos de recuperação
-- [x] **Testes**: `test/auth.test.js` cobre segredos, recovery codes e TOTP; `npm test` com 19 testes verdes
+- [x] **Testes**: `test/auth.test.js` cobre segredos, recovery codes, TOTP e `maskEmail`; `npm test` com 20 testes verdes
 
 ### Critérios de aceitação
 - [x] Login funciona em duas etapas visivelmente no navegador (validado localmente e em produção)
@@ -47,7 +47,7 @@
 
 ---
 
-## Fase 1.5 — Enrolment seguro e links one-time (implementada, deploy pendente)
+## Fase 1.5 — Enrolment seguro e links one-time (concluída e em produção)
 
 **Objetivo:** Eliminar o risco operacional do `/setup.html?token=...` (token estático com acesso a todos os segredos) antes do re-seed de produção.
 
@@ -70,7 +70,8 @@
 - [x] Página `/enroll.html#token=...` com senha, QR, confirmação TOTP e recovery codes
 - [x] Reutilização segura do segredo pendente por até 20 min (evita invalidar o QR ao recarregar)
 - [x] E2E local: 18 verificações aprovadas (seed pendente, link, senha, TOTP, uso único, reset, RBAC e auditoria)
-- [ ] Deploy em produção com schema `2026.12.3` e validação do fluxo no navegador
+- [x] Deploy em produção com schema `2026.12.3`; `/setup.html` e `/api/setup` em 404; login em duas etapas e aba ADMIN validados no navegador
+- [x] Link one-time validado em produção com e-mail mascarado, confirmação de senha e QR; link de teste invalidado após a validação
 
 ### Critérios de aceitação
 - [x] `/setup.html` e `/api/setup` retornam 404 em produção
@@ -78,7 +79,7 @@
 - [x] Link expira, é de uso único e exige a senha do próprio usuário
 - [x] Reset revoga sessões e volta ao primeiro-login
 - [x] Apenas `ADMIN` acessa as rotas e a aba administrativa
-- [ ] Deploy validado em produção
+- [x] Deploy validado em produção
 
 ---
 
@@ -200,5 +201,5 @@
 
 ## Próximo passo imediato
 
-Publicar a Fase 1.5 em produção (schema `2026.12.3`, sem re-seed destrutivo) e validar o link one-time no navegador. Em seguida, iniciar a **Fase 2 (rebranding)**. O re-seed destrutivo continua pendente de confirmação explícita do usuário.
+A Fase 1.5 está em produção com schema `2026.12.3` e sem re-seed destrutivo. O próximo passo é o **re-seed de produção em modo `pending`**, que depende de confirmação explícita do usuário porque apaga os dados atuais e a auditoria acumulada. Após o re-seed, cada conta configura o autenticador no primeiro login ou por link one-time do ADMIN. Em seguida, iniciar a **Fase 2 (rebranding)**.
 
